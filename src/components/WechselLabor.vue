@@ -178,7 +178,7 @@ const fIndex = computed(() => FREQUENCIES.indexOf(mode.value.f));
         :hell="0"
       />
       <Bauteil v-else art="wechsel" :x="50" :y="95" :senkrecht="true" :richtung="1" :hell="0" />
-      <text x="74" y="100" class="beschriftung">{{ sourceLabel }}</text>
+      <text x="6" y="66" class="beschriftung">{{ sourceLabel }}</text>
       <Bauteil art="led" :x="A_X" :y="95" :senkrecht="true" :richtung="1" :hell="light.a" />
       <Bauteil art="led" :x="B_X" :y="95" :senkrecht="true" :richtung="-1" :hell="light.b" />
       <text :x="A_X + 12" y="62" class="beschriftung">{{ texts.ledA }}</text>
@@ -195,11 +195,11 @@ const fIndex = computed(() => FREQUENCIES.indexOf(mode.value.f));
       <text x="2" y="340" class="beschriftung">{{ texts.axisVolt }}</text>
       <g v-for="s in ticks" :key="s">
         <path class="achse" :d="`M${graphX(s)} ${GRAPH.y0 - 4}V${GRAPH.y0 + 4}`" />
-        <text :x="graphX(s) + (s === 0 ? 6 : 0)" :y="GRAPH.y0 + 22" text-anchor="middle" class="beschriftung">
+        <text :x="graphX(s) + (s === 0 ? 6 : 0)" :y="GRAPH.y0 + 56" text-anchor="middle" class="beschriftung">
           {{ s }}
         </text>
       </g>
-      <text :x="graphX(SWEEP) - 4" :y="GRAPH.y0 + 40" text-anchor="end" class="beschriftung">{{ texts.seconds }}</text>
+      <text :x="graphX(SWEEP) - 4" :y="GRAPH.y0 + 72" text-anchor="end" class="beschriftung">{{ texts.seconds }}</text>
       <path class="kurve" :d="path" />
       <circle :cx="graphX(t)" :cy="graphY(u)" r="5" class="punkt" />
     </svg>

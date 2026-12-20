@@ -75,7 +75,8 @@ export const LED_X = 270;
 export function pieces(b: Behaviour): Piece[] {
   if (b.current === 0) return [];
   const down = b.current === 1;
-  const all = Math.min(1, b.lamp + b.led);
+  // the beads run at one pace everywhere: this picture is about the direction, not about how strong the current is
+  const all = 1;
   const order = <T>(list: T[]): T[] => (down ? list : [...list].reverse());
   const pts = (list: Point[]): Point[] => order(list);
   const arrow = (a: Point, c: Point) =>
@@ -91,7 +92,7 @@ export function pieces(b: Behaviour): Piece[] {
         [LAMP_X, RAIL_TOP],
         [LAMP_X, RAIL_BOTTOM],
       ]),
-      stufe: b.lamp,
+      stufe: 1,
       arrow: arrow([LAMP_X, 60], [LAMP_X, 100]),
     },
     {
@@ -107,7 +108,7 @@ export function pieces(b: Behaviour): Piece[] {
           [LAMP_X, RAIL_TOP],
           [LED_X, RAIL_TOP],
         ]),
-        stufe: b.led,
+        stufe: 1,
         arrow: arrow([LAMP_X, RAIL_TOP], [LED_X, RAIL_TOP]),
       },
       {
@@ -115,7 +116,7 @@ export function pieces(b: Behaviour): Piece[] {
           [LED_X, RAIL_TOP],
           [LED_X, RAIL_BOTTOM],
         ]),
-        stufe: b.led,
+        stufe: 1,
         arrow: arrow([LED_X, 60], [LED_X, 100]),
       },
       {
@@ -123,7 +124,7 @@ export function pieces(b: Behaviour): Piece[] {
           [LED_X, RAIL_BOTTOM],
           [LAMP_X, RAIL_BOTTOM],
         ]),
-        stufe: b.led,
+        stufe: 1,
         arrow: arrow([LED_X, RAIL_BOTTOM], [LAMP_X, RAIL_BOTTOM]),
       },
     );

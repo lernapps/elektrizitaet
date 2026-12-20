@@ -207,7 +207,7 @@ const boardCurves = computed(
           :hell="0"
         />
         <Bauteil v-else art="wechsel" :x="50" :y="95" :senkrecht="true" :richtung="1" :hell="0" />
-        <text v-if="leds.alternating" x="70" y="100">{{ sourceShort }}</text>
+        <text v-if="leds.alternating" x="6" y="66">{{ sourceShort }}</text>
         <Bauteil art="led" :x="A_X" :y="95" :senkrecht="true" :richtung="leds.triangles[0]" :hell="level(0)" />
         <Bauteil art="led" :x="B_X" :y="95" :senkrecht="true" :richtung="leds.triangles[1]" :hell="level(1)" />
         <text :x="A_X + 12" y="62">{{ ledLabel(0) }}</text>

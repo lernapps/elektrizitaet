@@ -17,11 +17,11 @@ blocks:
         text:
           de: >-
             In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt
-            seine Richtung ständig, 100-mal in jeder Sekunde (50 Schwingungen, bei jeder wechselt er zweimal). Im Wasserbild: Eine Pumpe schiebt
+            seine Richtung ständig, 100-mal in jeder Sekunde: 50-mal hin und 50-mal zurück. Im Wasserbild: Eine Pumpe schiebt
             das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
           en: >-
             In a torch the current always flows in the same direction. At the socket it is different: the current changes its
-            direction all the time, 100 times every second (50 cycles, in each it changes twice). In the water picture: a pump always pushes
+            direction all the time, 100 times every second: 50 times there and 50 times back. In the water picture: a pump always pushes
             the water one way, a piston pump pushes it forward and back. The picture has limits.
   - type: section
     id: ausprobieren
@@ -62,8 +62,8 @@ blocks:
               de: Batterie umdrehen
               en: Turn the battery around
             frequency:
-              de: Frequenz
-              en: Frequency
+              de: Frequenz (0,25 bis 1,5 Hz)
+              en: Frequency (0.25 to 1.5 Hz)
             hertz:
               de: Hz
               en: Hz
@@ -83,23 +83,23 @@ blocks:
               de: V
               en: V
             ledA:
-              de: LED A
-              en: LED A
+              de: LED 1
+              en: LED 1
             ledB:
-              de: LED B
-              en: LED B
+              de: LED 2
+              en: LED 2
             board:
               de: "Stromkreis mit einer Quelle links und zwei LEDs mit entgegengesetzten Dreiecken, darunter ein Zeigerinstrument mit der Nullstellung in der Mitte und eine Kurve der Spannung über der Zeit."
               en: "Circuit with a source on the left and two LEDs with opposite triangles, below it a pointer instrument with the zero in the middle and a curve of the voltage over time."
             statusDirectA:
-              de: Gleichspannung. Der Strom behält seine Richtung. LED A leuchtet immer, LED B bleibt dunkel. Die Kurve ist eine Linie.
-              en: Direct voltage. The current keeps its direction. LED A lights all the time, LED B stays dark. The curve is a line.
+              de: Gleichspannung. Der Strom behält seine Richtung. LED 1 leuchtet immer, LED 2 bleibt dunkel. Die Kurve ist eine Linie.
+              en: Direct voltage. The current keeps its direction. LED 1 lights all the time, LED 2 stays dark. The curve is a line.
             statusDirectB:
-              de: Gleichspannung. Der Strom behält seine Richtung. LED B leuchtet immer, LED A bleibt dunkel. Die Kurve ist eine Linie.
-              en: Direct voltage. The current keeps its direction. LED B lights all the time, LED A stays dark. The curve is a line.
+              de: Gleichspannung. Der Strom behält seine Richtung. LED 2 leuchtet immer, LED 1 bleibt dunkel. Die Kurve ist eine Linie.
+              en: Direct voltage. The current keeps its direction. LED 2 lights all the time, LED 1 stays dark. The curve is a line.
             statusAlternating:
-              de: Wechselspannung mit {f} Hz. Der Strom wechselt immer wieder die Richtung. LED A und LED B leuchten abwechselnd, der Zeiger pendelt, die Kurve ist eine Welle.
-              en: Alternating voltage of {f} Hz. The current changes direction again and again. LED A and LED B light in turn, the pointer swings, the curve is a wave.
+              de: Wechselspannung mit {f} Hz. Der Strom wechselt immer wieder die Richtung. LED 1 und LED 2 leuchten abwechselnd, der Zeiger pendelt, die Kurve ist eine Welle.
+              en: Alternating voltage of {f} Hz. The current changes direction again and again. LED 1 and LED 2 light in turn, the pointer swings, the curve is a wave.
             sourceDirect:
               de: 4,5 V
               en: 4.5 V
@@ -567,8 +567,8 @@ blocks:
               en: That is the number of cycles. In every cycle the current changes direction twice, there and back.
           - value: 2 * f
             message:
-              de: Das gilt für eine Sekunde. Die Frage nennt eine andere Zeit.
-              en: That holds for one second. The question names another time.
+              de: Die Frage nennt eine andere Zeit als eine Sekunde.
+              en: The question names another time than one second.
         hint:
           de: Wie viele Schwingungen sind es in der Zeit, und wie oft wechselt die Richtung bei einer Schwingung?
           en: How many cycles are there in that time, and how often does the direction change in one cycle?

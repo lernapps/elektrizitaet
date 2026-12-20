@@ -56,6 +56,22 @@ Funde, behoben:
 - Seite B: `gw-ladegeraet` und `gw-batterie` lagen fast wörtlich im Merke und waren aus dem Alltag lösbar: `gw-ladegeraet` fragt jetzt nach dem
   Grund (Wechsel- gegen Gleichspannung und Größe), `gw-batterie` nach einer Spannung, die auf einer Seite der Nulllinie wellt.
 
+## Runde 3 (Seite A und Seite B getrennt, frische Prüfer)
+
+Funde, behoben:
+
+- Seite A: „technische Stromrichtung“ und „Gleichspannung“ standen in den Texten der Ausprobieren-Zeichnung vor der Erklärung: umformuliert („wie der Strom fließt“).
+  Die zwei Batteriebilder (Kasten im Versuch, Schaltzeichen im Merke) sind verbunden: Ein Satz im Ausprobieren sagt es.
+- Seite A: Die Punkte in den zwei Zweigen liefen ungleich schnell (sah nach „schneller = mehr Strom“ aus): alle Punkte laufen mit einem Tempo.
+- Seite B: Das Schild der Quelle („1,5 Hz“) berührte den Lichtstrahl der LED und steht jetzt links über der Quelle. Die Zahlen der Zeitachse standen im Weg der
+  Kurve und stehen unter dem Kurvenfeld. Die LEDs heißen im Versuch wie in den Übungen LED 1 und LED 2. Der Regler nennt seinen Bereich
+  („Frequenz (0,25 bis 1,5 Hz)“). „Schwingung“ stand in der Idee vor der Erklärung: „50-mal hin und 50-mal zurück“.
+  Die Rückmeldung bei `gw-richtungswechsel` für „2 · f“ sagte „gilt für eine Sekunde“ und verriet die Regel: Sie nennt nur noch die andere Zeit.
+
+Bewusst gelassen (zu den Einträgen der Tabelle unten): Die Rückmeldungen nennen Fehler und Weg (Dreieck, Nulllinie, zwei Wechsel je Schwingung). Das
+schreibt der Auftrag vor (Regel 6); wer nach einem Fehlversuch die Regel kennt, hat sie aus der Rückmeldung gelernt. Bei zwei Batterien liegen immer genau
+zwei gegeneinander (sonst wäre die Summe aller richtig): Die Aufgabe mit drei Batterien ist die Abwechslung.
+
 ## Bewusst gelassen, mit Grund
 
 | Aufgabe | Grund |
@@ -74,4 +90,4 @@ Funde, behoben:
 ## Stand
 
 `lernapps check`: keine Fehler, keine Hinweise zu den neuen Seiten (14 Hinweise wie vorher, alle zu älteren Seiten). Tests: 168 grün
-(Komponenten, naiver Löser je Aufgabenart und für `gw-richtungswechsel`, Echtzeit). Eine dritte Runde des Laientests steht aus.
+(Komponenten, naiver Löser je Aufgabenart und für `gw-richtungswechsel`, Echtzeit). Drei Runden Laientest sind durch. Offen sind nur die Einträge der Tabelle oben.

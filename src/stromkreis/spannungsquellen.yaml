@@ -34,9 +34,9 @@ blocks:
       - type: text
         text:
           de: >-
-            Wähle eine Quelle und dreh sie um. Was machen die Lampe und die LED (eine kleine Leuchtdiode)?
+            Wähle eine Quelle und dreh sie um. Was machen die Lampe und die LED (eine kleine Leuchtdiode)? Hier ist die Quelle ein Kasten. Ihr Schaltzeichen siehst du bei „Das merkst du dir“.
           en: >-
-            Choose a source and turn it around. What do the lamp and the LED (a small light-emitting diode) do?
+            Choose a source and turn it around. What do the lamp and the LED (a small light-emitting diode) do? Here the source is a box. You see its circuit symbol under “What to remember”.
       - type: vue-component
         component: Quellen
         props:
@@ -112,14 +112,14 @@ blocks:
               de: Eine Batterie liefert Spannung aus gespeicherter chemischer Energie, bis sie leer ist. Eine feste Spannung, kein Regler.
               en: A battery gives voltage from stored chemical energy until it is empty. A fixed voltage, no dial.
             infoNetzgeraet:
-              de: Ein Netzgerät steckt in der Steckdose. Es macht daraus eine kleine Spannung, die du einstellst. Hier treibt es den Strom immer in dieselbe Richtung an (Gleichspannung).
-              en: A power supply plugs into the socket. It turns it into a small, harmless voltage that you set. Here it always drives the current in the same direction (direct voltage).
+              de: Ein Netzgerät steckt in der Steckdose. Es macht daraus eine kleine Spannung, die du einstellst. Hier treibt es den Strom immer in dieselbe Richtung an.
+              en: A power supply plugs into the socket. It turns it into a small, harmless voltage that you set. Here it always drives the current in the same direction.
             infoSolar:
               de: Ein Solarmodul wandelt Lichtenergie in elektrische Energie um. Ohne Licht liefert es nichts.
               en: A solar module turns light energy into electrical energy. Without light it gives nothing.
             direction:
-              de: Die Pfeilspitzen und die Punkte zeigen die technische Stromrichtung, vom Pluspol durch die Teile zum Minuspol.
-              en: The arrowheads and the dots show the technical current direction, from the plus pole through the parts to the minus pole.
+              de: "Die Pfeilspitzen und die Punkte zeigen, wie der Strom fließt: vom Pluspol durch die Teile zum Minuspol."
+              en: "The arrowheads and the dots show how the current flows: from the plus pole through the parts to the minus pole."
         nojs:
           de: >-
             Ein Stromkreis mit einer Quelle links, einer Lampe und einer LED. Du wählst die Batterie (4,5 V), das Netzgerät
@@ -201,11 +201,11 @@ blocks:
       - type: text
         text:
           de: >-
-            Auf jeder Quelle steht ihre **Spannung** in Volt (V), zum Beispiel 4,5 V. Je größer sie ist, desto stärker treibt die
+            Jede Quelle hat eine **Spannung** in Volt (V), zum Beispiel 4,5 V. Je größer sie ist, desto stärker treibt die
             Quelle an und desto heller leuchtet die Lampe. Was Spannung genau ist, lernst du auf der Seite
             [Die Spannung](/groessen/spannung/).
           en: >-
-            Every source has its **voltage** in volts (V) written on it, for example 4.5 V. The larger it is, the more strongly
+            Every source has a **voltage** in volts (V), for example 4.5 V. The larger it is, the more strongly
             the source drives and the brighter the lamp shines. What voltage is exactly, you learn on the page
             [Voltage](/groessen/spannung/).
       - type: note
