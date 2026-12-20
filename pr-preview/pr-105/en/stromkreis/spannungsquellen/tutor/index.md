@@ -54,7 +54,7 @@ The lamp in the torch lights up. But what drives the current? A **voltage source
 
 ### Try it
 
-Choose a source and turn it around. What do the lamp and the LED (a small light-emitting diode) do?
+Choose a source and turn it around. What do the lamp and the LED (a small light-emitting diode) do? Here the source is a box. You see its circuit symbol under “What to remember”.
 
 Interactive: A circuit with a source on the left, a lamp and an LED. You choose the battery (4.5 V), the power supply (3, 4.5 or 6 V) or the solar module (6 V with light, otherwise 0 V) and turn the source around. The current flows from the plus pole through the lamp and the LED to the minus pole. The lamp lights in either position. The LED lights only when the plus pole is at the top, because its triangle points down. With more voltage the lamp shines more brightly.
 
@@ -76,7 +76,7 @@ Three voltage sources and what they are good for:
 - Power supply | Turns the socket into a small, harmless voltage, often adjustable in the physics room. For experiments and as a charger.
 - Solar module | Turns light energy into electrical energy. Without light there is no voltage. For garden lamps and calculators.
 
-Every source has its **voltage** in volts (V) written on it, for example 4.5 V. The larger it is, the more strongly the source drives and the brighter the lamp shines. What voltage is exactly, you learn on the page Voltage.
+Every source has a **voltage** in volts (V), for example 4.5 V. The larger it is, the more strongly the source drives and the brighter the lamp shines. What voltage is exactly, you learn on the page Voltage.
 
 **Remember: Batteries in series**
 

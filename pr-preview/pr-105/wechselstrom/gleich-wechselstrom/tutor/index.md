@@ -50,7 +50,7 @@ Eine Batterie hält die Richtung des Stroms, die Steckdose wechselt sie ständig
 
 ### Die Idee
 
-In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt seine Richtung ständig, 100-mal in jeder Sekunde (50 Schwingungen, bei jeder wechselt er zweimal). Im Wasserbild: Eine Pumpe schiebt das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
+In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt seine Richtung ständig, 100-mal in jeder Sekunde: 50-mal hin und 50-mal zurück. Im Wasserbild: Eine Pumpe schiebt das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
 
 ### Ausprobieren
 
@@ -242,7 +242,7 @@ Nr. | Kurve1 (verdeckt) | Kurve2 (verdeckt) | Kurve3 (verdeckt) | Kurve4 (verdec
   - Schwingungen: ${f} \cdot {t}$. Je Schwingung zwei Wechsel: $2 \cdot {f} \cdot {t} = {answer}$.
 - Typische Fehler und was die App sagt:
   - F1: „Das sind die Schwingungen. Bei jeder Schwingung wechselt der Strom zweimal die Richtung, hin und zurück.“
-  - F2: „Das gilt für eine Sekunde. Die Frage nennt eine andere Zeit.“
+  - F2: „Die Frage nennt eine andere Zeit als eine Sekunde.“
 - Link zu Nummer n: `../?gw-richtungswechsel=n&via=tutor#gw-richtungswechsel`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 

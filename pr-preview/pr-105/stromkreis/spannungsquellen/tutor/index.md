@@ -54,7 +54,7 @@ Die Lampe in der Taschenlampe leuchtet. Aber was treibt den Strom an? Das tut ei
 
 ### Ausprobieren
 
-Wähle eine Quelle und dreh sie um. Was machen die Lampe und die LED (eine kleine Leuchtdiode)?
+Wähle eine Quelle und dreh sie um. Was machen die Lampe und die LED (eine kleine Leuchtdiode)? Hier ist die Quelle ein Kasten. Ihr Schaltzeichen siehst du bei „Das merkst du dir“.
 
 Interaktiv: Ein Stromkreis mit einer Quelle links, einer Lampe und einer LED. Du wählst die Batterie (4,5 V), das Netzgerät (3, 4,5 oder 6 V) oder das Solarmodul (6 V mit Licht, sonst 0 V) und drehst die Quelle um. Der Strom fließt vom Pluspol durch Lampe und LED zum Minuspol. Die Lampe leuchtet in jeder Lage. Die LED leuchtet nur, wenn der Pluspol oben ist, weil ihr Dreieck nach unten zeigt. Mit mehr Spannung leuchtet die Lampe heller.
 
@@ -76,7 +76,7 @@ Drei Spannungsquellen und wofür sie sich eignen:
 - Netzgerät | Macht aus der Steckdose eine kleine, ungefährliche Spannung, im Physikraum oft einstellbar. Für Versuche und als Ladegerät.
 - Solarmodul | Wandelt Lichtenergie in elektrische Energie um. Ohne Licht gibt es keine Spannung. Für Gartenlampen und Taschenrechner.
 
-Auf jeder Quelle steht ihre **Spannung** in Volt (V), zum Beispiel 4,5 V. Je größer sie ist, desto stärker treibt die Quelle an und desto heller leuchtet die Lampe. Was Spannung genau ist, lernst du auf der Seite Die Spannung.
+Jede Quelle hat eine **Spannung** in Volt (V), zum Beispiel 4,5 V. Je größer sie ist, desto stärker treibt die Quelle an und desto heller leuchtet die Lampe. Was Spannung genau ist, lernst du auf der Seite Die Spannung.
 
 **Merke: Batterien hintereinander**
 

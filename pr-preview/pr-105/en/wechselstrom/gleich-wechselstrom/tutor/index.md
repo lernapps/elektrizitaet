@@ -50,7 +50,7 @@ A battery keeps the direction of the current, the socket changes it all the time
 
 ### The idea
 
-In a torch the current always flows in the same direction. At the socket it is different: the current changes its direction all the time, 100 times every second (50 cycles, in each it changes twice). In the water picture: a pump always pushes the water one way, a piston pump pushes it forward and back. The picture has limits.
+In a torch the current always flows in the same direction. At the socket it is different: the current changes its direction all the time, 100 times every second: 50 times there and 50 times back. In the water picture: a pump always pushes the water one way, a piston pump pushes it forward and back. The picture has limits.
 
 ### Try it
 
@@ -242,7 +242,7 @@ No. | Kurve1 (hidden) | Kurve2 (hidden) | Kurve3 (hidden) | Kurve4 (hidden) | So
   - Cycles: ${f} \cdot {t}$. Two changes per cycle: $2 \cdot {f} \cdot {t} = {answer}$.
 - Typical mistakes and what the app says:
   - F1: „That is the number of cycles. In every cycle the current changes direction twice, there and back.“
-  - F2: „That holds for one second. The question names another time.“
+  - F2: „The question names another time than one second.“
 - Link to number n: `../?gw-richtungswechsel=n&via=tutor#gw-richtungswechsel`
 - Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there. `{answer}` is the solution.
 
