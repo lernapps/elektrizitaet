@@ -1,0 +1,626 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Gleich- und Wechselstrom
+  en: Direct and alternating current
+description:
+  de: Eine Batterie hält die Richtung des Stroms, die Steckdose wechselt sie ständig. So unterscheidest du Gleich- und Wechselspannung.
+  en: A battery keeps the direction of the current, the socket changes it all the time. This is how you tell direct and alternating voltage apart.
+competencies: [gleich-wechselstrom]
+blocks:
+  - type: section
+    id: idee
+    title:
+      de: Die Idee
+      en: The idea
+    blocks:
+      - type: text
+        text:
+          de: >-
+            In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt
+            seine Richtung ständig, 100-mal in jeder Sekunde: 50-mal hin und 50-mal zurück. Im Wasserbild: Eine Pumpe schiebt
+            das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
+          en: >-
+            In a torch the current always flows in the same direction. At the socket it is different: the current changes its
+            direction all the time, 100 times every second: 50 times there and 50 times back. In the water picture: a pump always pushes
+            the water one way, a piston pump pushes it forward and back. The picture has limits.
+  - type: section
+    id: ausprobieren
+    title:
+      de: Ausprobieren
+      en: Try it
+    blocks:
+      - type: text
+        text:
+          de: >-
+            Die zwei LEDs zeigen die Stromrichtung: Jede lässt den Strom nur in Richtung ihres Dreiecks durch. Der Strom verlässt die Quelle am Pluspol (bei der Batterie die lange dünne Platte) und läuft durch die Teile zum Minuspol, siehe [Spannungsquellen](/stromkreis/spannungsquellen/). Wähle die Batterie
+            und dreh sie um. Wähle dann die Wechselspannungsquelle und stelle ihre Frequenz ein: wie viele Schwingungen sie in jeder Sekunde macht, in Hertz (Hz). Der Zeiger zeigt die Spannung in Volt, seine Null steht in der Mitte. Darunter steht die Kurve der
+            Spannung über der Zeit. Die Linie bei 0 ist die Nulllinie: Über ihr ist die Spannung positiv, unter ihr negativ. Der
+            Regler geht nur bis 1,5 Hz, damit du jede Schwingung siehst. Die Steckdose (50 Schwingungen in jeder Sekunde) wäre zu schnell.
+          en: >-
+            The two LEDs show the current direction: each passes current only in the direction of its triangle. The current leaves the source at its plus pole (the long thin plate of the battery) and runs through the parts to the minus pole; see [Voltage sources](/stromkreis/spannungsquellen/). Choose the
+            battery and turn it around. Then choose the alternating-voltage source and set its frequency: how many cycles it makes
+            in every second, in hertz (Hz). The pointer shows the voltage in volts, its zero is in the middle. Below it is the curve of the
+            voltage over time. The line at 0 is the zero line: above it the voltage is positive, below it negative. The
+            slider goes only up to 1.5 Hz, so that you see every cycle. The socket (50 cycles a second) would be too fast.
+      - type: vue-component
+        component: WechselLabor
+        props:
+          texts:
+            decimal:
+              de: ","
+              en: .
+            chooseSource:
+              de: Quelle wählen
+              en: Choose a source
+            direct:
+              de: Batterie (Gleichspannung)
+              en: Battery (direct voltage)
+            alternating:
+              de: Wechselspannungsquelle
+              en: Alternating-voltage source
+            turn:
+              de: Batterie umdrehen
+              en: Turn the battery around
+            frequency:
+              de: Frequenz (0,25 bis 1,5 Hz)
+              en: Frequency (0.25 to 1.5 Hz)
+            hertz:
+              de: Hz
+              en: Hz
+            pause:
+              de: Anhalten
+              en: Pause
+            resume:
+              de: Fortsetzen
+              en: Resume
+            time:
+              de: Zeitpunkt
+              en: Time
+            seconds:
+              de: s
+              en: s
+            volt:
+              de: V
+              en: V
+            ledA:
+              de: LED 1
+              en: LED 1
+            ledB:
+              de: LED 2
+              en: LED 2
+            board:
+              de: "Stromkreis mit einer Quelle links und zwei LEDs mit entgegengesetzten Dreiecken, darunter ein Zeigerinstrument mit der Nullstellung in der Mitte und eine Kurve der Spannung über der Zeit."
+              en: "Circuit with a source on the left and two LEDs with opposite triangles, below it a pointer instrument with the zero in the middle and a curve of the voltage over time."
+            statusDirectA:
+              de: Gleichspannung. Der Strom behält seine Richtung. LED 1 leuchtet immer, LED 2 bleibt dunkel. Die Kurve ist eine Linie.
+              en: Direct voltage. The current keeps its direction. LED 1 lights all the time, LED 2 stays dark. The curve is a line.
+            statusDirectB:
+              de: Gleichspannung. Der Strom behält seine Richtung. LED 2 leuchtet immer, LED 1 bleibt dunkel. Die Kurve ist eine Linie.
+              en: Direct voltage. The current keeps its direction. LED 2 lights all the time, LED 1 stays dark. The curve is a line.
+            statusAlternating:
+              de: Wechselspannung mit {f} Hz. Der Strom wechselt immer wieder die Richtung. LED 1 und LED 2 leuchten abwechselnd, der Zeiger pendelt, die Kurve ist eine Welle.
+              en: Alternating voltage of {f} Hz. The current changes direction again and again. LED 1 and LED 2 light in turn, the pointer swings, the curve is a wave.
+            sourceDirect:
+              de: 4,5 V
+              en: 4.5 V
+            sourceAlternating:
+              de: "{f} Hz"
+              en: "{f} Hz"
+            axisVolt:
+              de: U in V
+              en: U in V
+        nojs:
+          de: >-
+            Ein Stromkreis mit einer Quelle und zwei LEDs mit entgegengesetzten Dreiecken, ein Zeigerinstrument für die
+            Spannung mit der Null in der Mitte und eine Kurve der Spannung über der Zeit. Mit der Batterie bleibt die
+            Spannung auf einer Seite der Nulllinie: Eine LED leuchtet immer, die andere bleibt dunkel, der Zeiger steht still, die
+            Kurve ist eine waagerechte Linie. Dreht man die Batterie um, tauschen die LEDs ihre Rollen. Mit der
+            Wechselspannungsquelle schwingt die Spannung über und unter die Nulllinie: Die LEDs leuchten abwechselnd, der Zeiger
+            pendelt, die Kurve ist eine Welle. Die Frequenz stellt man zwischen 0,25 und 1,5 Hz ein.
+          en: >-
+            A circuit with a source and two LEDs with opposite triangles, a pointer instrument for the voltage with the zero in
+            the middle and a curve of the voltage over time. With the battery the voltage stays on one side of the zero line: one
+            LED lights all the time, the other stays dark, the pointer stands still, the curve is a horizontal line. If you turn
+            the battery around, the LEDs swap roles. With the alternating-voltage source the voltage swings above and below the zero
+            line: the LEDs light in turn, the pointer swings, the curve is a wave. You set the frequency between 0.25 and 1.5 Hz.
+  - type: section
+    id: merke
+    title:
+      de: Das merkst du dir
+      en: What to remember
+    blocks:
+      - type: definition
+        term:
+          de: Gleichspannung und Gleichstrom
+          en: Direct voltage and direct current
+        explanation:
+          de: Bei Gleichspannung behält der Strom seine Richtung. Die Spannung darf dabei schwanken oder langsam sinken, wie bei einer Batterie, die leer wird, solange sie nicht die Seite der Nulllinie wechselt. Schwankt sie immer auf einer Seite, heißt sie pulsierende Gleichspannung.
+          en: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies always on one side, it is called pulsating direct voltage.
+      - type: definition
+        term:
+          de: Wechselspannung und Wechselstrom
+          en: Alternating voltage and alternating current
+        explanation:
+          de: Bei Wechselspannung wechselt die Spannung immer wieder ihre Seite der Nulllinie, und der Strom wechselt mit ihr die Richtung.
+          en: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it.
+      - type: definition
+        term:
+          de: Frequenz
+          en: Frequency
+        explanation:
+          de: "Die Frequenz $f$ sagt, wie viele Schwingungen die Wechselspannung in einer Sekunde macht. Sie wird in Hertz (Hz) gemessen. Bei jeder Schwingung wechselt der Strom zweimal die Richtung: hin und zurück."
+          en: "The frequency $f$ tells how many cycles the alternating voltage makes in one second. It is measured in hertz (Hz). In every cycle the current changes direction twice: there and back."
+      - type: table
+        caption:
+          de: Gleichspannung und Wechselspannung im Vergleich
+          en: Direct and alternating voltage compared
+        header:
+          - de: Gleichspannung
+            en: Direct voltage
+          - de: Wechselspannung
+            en: Alternating voltage
+        rows:
+          - - de: Der Strom behält seine Richtung.
+              en: The current keeps its direction.
+            - de: Der Strom wechselt immer wieder die Richtung.
+              en: The current changes direction again and again.
+          - - de: Die Kurve bleibt auf einer Seite der Nulllinie.
+              en: The curve stays on one side of the zero line.
+            - de: Die Kurve geht über und unter die Nulllinie.
+              en: The curve goes above and below the zero line.
+          - - de: Batterie, Akku, Solarmodul, Ausgang eines Ladegeräts.
+              en: Battery, rechargeable battery, solar module, output of a charger.
+            - de: Steckdose, Fahrraddynamo.
+              en: Socket, bicycle dynamo.
+      - type: note
+        title:
+          de: Ladegerät
+          en: Charger
+        blocks:
+          - type: text
+            text:
+              de: >-
+                Ein Handy-Ladegerät macht aus der Wechselspannung der Steckdose eine kleine Gleichspannung.
+              en: >-
+                A phone charger turns the alternating voltage of the socket into a small direct voltage.
+      - type: note
+        title:
+          de: Sicherheit
+          en: Safety
+        blocks:
+          - type: text
+            text:
+              de: >-
+                Die Steckdose liefert Wechselspannung mit 230 V und 50 Hz. Das ist lebensgefährlich. Experimentiere nie mit ihr.
+                Versuche mit Wechselspannung machst du nur mit deiner Lehrkraft und mit einem Netzgerät aus dem Physikraum, das auf eine kleine Wechselspannung gestellt ist.
+              en: >-
+                The socket gives alternating voltage of 230 V and 50 Hz. That can kill. You never experiment with it. You do
+                experiments with alternating voltage only with your teacher and with a power supply from the physics room set to a small alternating voltage.
+  - type: section
+    id: beispiel
+    title:
+      de: Beispiel
+      en: Example
+    blocks:
+      - type: example
+        title:
+          de: Der Fahrraddynamo
+          en: The bicycle dynamo
+        blocks:
+          - type: text
+            text:
+              de: >-
+                Der Dynamo am Fahrrad liefert Wechselspannung. Wer schneller fährt, bekommt mehr Schwingungen in jeder Sekunde.
+
+              en: >-
+                The dynamo on a bicycle gives alternating voltage. The faster you ride, the more cycles you get in every
+                second.
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Practice
+    blocks:
+      - type: vue-component
+        component: WechselAufgabe
+        props:
+          art: leds
+          texts:
+            task:
+              de: Eine Quelle treibt den Strom durch zwei LEDs. Was macht jede LED?
+              en: A source drives the current through two LEDs. What does each LED do?
+            decimal:
+              de: ","
+              en: .
+            ledName:
+              de: LED
+              en: LED
+            immer:
+              de: leuchtet ständig
+              en: lights all the time
+            wechselnd:
+              de: leuchtet nur zeitweise
+              en: lights only part of the time
+            dunkel:
+              de: bleibt dunkel
+              en: stays dark
+            mark:
+              de: Welche Kurven zeigen Wechselspannung?
+              en: Which curves show alternating voltage?
+            isAlt:
+              de: Wechselspannung
+              en: alternating voltage
+            notAlt:
+              de: nicht markiert
+              en: not marked
+            curve:
+              de: Kurve
+              en: Curve
+            boardLeds:
+              de: "Eine Quelle links und zwei LEDs zwischen der oberen und der unteren Leitung."
+              en: "A source on the left and two LEDs between the top and the bottom wire."
+            boardCurves:
+              de: "Vier Kurven der Spannung über der Zeit, mit einer Nulllinie:"
+              en: "Four curves of a voltage over time, each with a zero line:"
+            sourceDirect:
+              de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
+              en: "The source is a battery. The long thin plate is"
+            sourceAlternating:
+              de: "Quelle mit Wellenzeichen, {f} Hz"
+              en: "Source with a wave sign, {f} Hz"
+            sourceShort:
+              de: "{f} Hz"
+              en: "{f} Hz"
+            down:
+              de: Dreieck nach unten
+              en: triangle down
+            up:
+              de: Dreieck nach oben
+              en: triangle up
+            plateTop:
+              de: oben.
+              en: at the top.
+            plateBottom:
+              de: unten.
+              en: at the bottom.
+            above:
+              de: über
+              en: above
+            below:
+              de: unter
+              en: below
+            kindKonstant:
+              de: eine waagerechte Linie {where} der Nulllinie
+              en: a horizontal line {where} the zero line
+            kindFallend:
+              de: eine langsam sinkende Linie {where} der Nulllinie
+              en: a slowly sinking line {where} the zero line
+            kindPulsierend:
+              de: eine Welle, die immer über der Nulllinie bleibt
+              en: a wave that always stays above the zero line
+            kindSinus:
+              de: eine Welle, die über und unter die Nulllinie geht
+              en: a wave that goes above and below the zero line
+            kindRechteck:
+              de: ein Rechteck, das über und unter die Nulllinie springt
+              en: a rectangle that jumps above and below the zero line
+            pause:
+              de: Anhalten
+              en: Pause
+            resume:
+              de: Fortsetzen
+              en: Resume
+            axisVolt:
+              de: U
+              en: U
+            axisTime:
+              de: t
+              en: t
+            whyBothOn:
+              de: Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch. Überlege für jede LED, in welche Richtung der Strom bei dieser Quelle fließt.
+              en: An LED passes current only in the direction of its triangle. For each LED think about which way the current flows with this source.
+            whyDirectBlinks:
+              de: Bei dieser Quelle bleibt die Stromrichtung immer gleich. Was heißt das für jede LED mit ihrem Dreieck?
+              en: With this source the current direction stays the same all the time. What does that mean for each LED with its triangle?
+            whyAlternatingSteady:
+              de: Bei dieser Quelle wechselt die Stromrichtung immer wieder. Wann lässt jede LED den Strom durch, und wann nicht?
+              en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
+            whySwapped:
+              de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
+              en: That is swapped. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole. Check which triangle points that way.
+            whyMixed:
+              de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
+              en: At least one LED is wrong. Go through each on its own and watch the direction of the current.
+            whyWavy:
+              de: Nicht jede Welle wechselt die Richtung. Schau, ob die Kurve die Nulllinie kreuzt. Nur dann wechselt auch der Strom die Richtung.
+              en: Not every wave changes direction. Look at whether the curve crosses the zero line. Only then does the current change direction, too.
+            whyChanging:
+              de: Eine Spannung, die sich ändert, muss nicht die Richtung wechseln. Entscheidend ist, ob die Kurve über und unter die Nulllinie geht.
+              en: A voltage that changes does not have to change direction. What counts is whether the curve goes above and below the zero line.
+            whyNegative:
+              de: Eine Kurve unter der Nulllinie hat nur die andere Richtung. Wechselspannung wechselt zwischen beiden Seiten.
+              en: A curve below the zero line only has the other direction. Alternating voltage changes between both sides.
+            whyCurves:
+              de: Mindestens eine Kurve stimmt nicht. Prüfe bei jeder, ob sie auf beiden Seiten der Nulllinie liegt.
+              en: At least one curve is wrong. For each, check whether it lies on both sides of the zero line.
+            solutionDirect:
+              de: Die Stromrichtung bleibt immer gleich.
+              en: The current direction always stays the same.
+            solutionAlternating:
+              de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
+              en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+        examples:
+          accepted:
+            - seed: 1
+              answer: [dunkel, immer]
+            - seed: 7
+              answer: [wechselnd, wechselnd]
+          rejected:
+            - answer: [immer, immer]
+            - answer: [dunkel, dunkel]
+      - type: vue-component
+        component: WechselAufgabe
+        props:
+          art: kurven
+          texts:
+            task:
+              de: Welche der vier Kurven zeigen Wechselspannung?
+              en: Which of the four curves show alternating voltage?
+            decimal:
+              de: ","
+              en: .
+            ledName:
+              de: LED
+              en: LED
+            immer:
+              de: leuchtet ständig
+              en: lights all the time
+            wechselnd:
+              de: leuchtet nur zeitweise
+              en: lights only part of the time
+            dunkel:
+              de: bleibt dunkel
+              en: stays dark
+            mark:
+              de: Welche Kurven zeigen Wechselspannung?
+              en: Which curves show alternating voltage?
+            isAlt:
+              de: Wechselspannung
+              en: alternating voltage
+            notAlt:
+              de: nicht markiert
+              en: not marked
+            curve:
+              de: Kurve
+              en: Curve
+            boardLeds:
+              de: "Eine Quelle links und zwei LEDs zwischen der oberen und der unteren Leitung."
+              en: "A source on the left and two LEDs between the top and the bottom wire."
+            boardCurves:
+              de: "Vier Kurven der Spannung über der Zeit, mit einer Nulllinie:"
+              en: "Four curves of a voltage over time, each with a zero line:"
+            sourceDirect:
+              de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
+              en: "The source is a battery. The long thin plate is"
+            sourceAlternating:
+              de: "Quelle mit Wellenzeichen, {f} Hz"
+              en: "Source with a wave sign, {f} Hz"
+            sourceShort:
+              de: "{f} Hz"
+              en: "{f} Hz"
+            down:
+              de: Dreieck nach unten
+              en: triangle down
+            up:
+              de: Dreieck nach oben
+              en: triangle up
+            plateTop:
+              de: oben.
+              en: at the top.
+            plateBottom:
+              de: unten.
+              en: at the bottom.
+            above:
+              de: über
+              en: above
+            below:
+              de: unter
+              en: below
+            kindKonstant:
+              de: eine waagerechte Linie {where} der Nulllinie
+              en: a horizontal line {where} the zero line
+            kindFallend:
+              de: eine langsam sinkende Linie {where} der Nulllinie
+              en: a slowly sinking line {where} the zero line
+            kindPulsierend:
+              de: eine Welle, die immer über der Nulllinie bleibt
+              en: a wave that always stays above the zero line
+            kindSinus:
+              de: eine Welle, die über und unter die Nulllinie geht
+              en: a wave that goes above and below the zero line
+            kindRechteck:
+              de: ein Rechteck, das über und unter die Nulllinie springt
+              en: a rectangle that jumps above and below the zero line
+            pause:
+              de: Anhalten
+              en: Pause
+            resume:
+              de: Fortsetzen
+              en: Resume
+            axisVolt:
+              de: U
+              en: U
+            axisTime:
+              de: t
+              en: t
+            whyBothOn:
+              de: Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch. Überlege für jede LED, in welche Richtung der Strom bei dieser Quelle fließt.
+              en: An LED passes current only in the direction of its triangle. For each LED think about which way the current flows with this source.
+            whyDirectBlinks:
+              de: Bei dieser Quelle bleibt die Stromrichtung immer gleich. Was heißt das für jede LED mit ihrem Dreieck?
+              en: With this source the current direction stays the same all the time. What does that mean for each LED with its triangle?
+            whyAlternatingSteady:
+              de: Bei dieser Quelle wechselt die Stromrichtung immer wieder. Wann lässt jede LED den Strom durch, und wann nicht?
+              en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
+            whySwapped:
+              de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
+              en: That is swapped. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole. Check which triangle points that way.
+            whyMixed:
+              de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
+              en: At least one LED is wrong. Go through each on its own and watch the direction of the current.
+            whyWavy:
+              de: Nicht jede Welle wechselt die Richtung. Schau, ob die Kurve die Nulllinie kreuzt. Nur dann wechselt auch der Strom die Richtung.
+              en: Not every wave changes direction. Look at whether the curve crosses the zero line. Only then does the current change direction, too.
+            whyChanging:
+              de: Eine Spannung, die sich ändert, muss nicht die Richtung wechseln. Entscheidend ist, ob die Kurve über und unter die Nulllinie geht.
+              en: A voltage that changes does not have to change direction. What counts is whether the curve goes above and below the zero line.
+            whyNegative:
+              de: Eine Kurve unter der Nulllinie hat nur die andere Richtung. Wechselspannung wechselt zwischen beiden Seiten.
+              en: A curve below the zero line only has the other direction. Alternating voltage changes between both sides.
+            whyCurves:
+              de: Mindestens eine Kurve stimmt nicht. Prüfe bei jeder, ob sie auf beiden Seiten der Nulllinie liegt.
+              en: At least one curve is wrong. For each, check whether it lies on both sides of the zero line.
+            solutionDirect:
+              de: Die Stromrichtung bleibt immer gleich.
+              en: The current direction always stays the same.
+            solutionAlternating:
+              de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
+              en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+        examples:
+          accepted:
+            - seed: 1
+              answer: [true, true, false, false]
+            - seed: 3
+              answer: [true, false, false, true]
+          rejected:
+            - answer: [false, false, false, false]
+            - answer: [true, true, true, true]
+      - type: multiple-choice
+        id: gw-quellen
+        text:
+          de: Welche Quellen liefern Wechselspannung?
+          en: Which sources give alternating voltage?
+        options:
+          - text:
+              de: Die Steckdose im Haus.
+              en: The socket in the house.
+            correct: true
+            info:
+              de: Die Steckdose liefert Wechselspannung mit 50 Hz.
+              en: The socket gives alternating voltage of 50 Hz.
+          - text:
+              de: Der Dynamo am Fahrrad.
+              en: The dynamo on a bicycle.
+            correct: true
+            info:
+              de: Der Dynamo wird gedreht, und seine Spannung wechselt dabei ständig die Richtung.
+              en: The dynamo is turned, and its voltage keeps changing direction.
+          - text:
+              de: Das Kabelende eines Handy-Ladegeräts, das ins Handy steckt.
+              en: The cable end of a phone charger that goes into the phone.
+            correct: false
+            info:
+              de: Das Ladegerät macht aus der Wechselspannung der Steckdose eine kleine Gleichspannung.
+              en: The charger turns the alternating voltage of the socket into a small direct voltage.
+          - text:
+              de: Das Solarmodul auf dem Dach.
+              en: The solar module on the roof.
+            correct: false
+            info:
+              de: Ein Solarmodul liefert Gleichspannung, solange Licht darauf fällt.
+              en: A solar module gives direct voltage as long as light falls on it.
+          - text:
+              de: Die Batterie in der Fernbedienung.
+              en: The battery in the remote control.
+            correct: false
+            info:
+              de: Eine Batterie liefert immer Gleichspannung.
+              en: A battery always gives direct voltage.
+        explanation:
+          de: Wechselspannung kommt aus der Steckdose und vom Dynamo. Batterie, Solarmodul und Ladegerät liefern Gleichspannung.
+          en: Alternating voltage comes from the socket and from the dynamo. Battery, solar module and charger give direct voltage.
+        links:
+          - title:
+              de: Wechselspannung (Wikipedia)
+              en: Wechselspannung (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Wechselspannung
+      - type: generated
+        id: gw-richtungswechsel
+        given:
+          f:
+            oneOf: [2, 5, 10, 25, 50]
+          t:
+            oneOf: [2, 3, 4]
+        task:
+          text:
+            de: Eine Wechselspannung hat die Frequenz {{f}} Hz. Wie oft wechselt der Strom in {{t}} Sekunden seine Richtung?
+            en: An alternating voltage has the frequency {{f}} Hz. How many times does the current change direction in {{t}} seconds?
+        answer:
+          value: 2 * f * t
+          compare:
+            number:
+              format: integer
+        mistakes:
+          - value: f * t
+            message:
+              de: Das sind die Schwingungen. Bei jeder Schwingung wechselt der Strom zweimal die Richtung, hin und zurück.
+              en: That is the number of cycles. In every cycle the current changes direction twice, there and back.
+          - value: 2 * f
+            message:
+              de: Die Frage nennt eine andere Zeit als eine Sekunde.
+              en: The question names another time than one second.
+        hint:
+          de: Wie viele Schwingungen sind es in der Zeit, und wie oft wechselt die Richtung bei einer Schwingung?
+          en: How many cycles are there in that time, and how often does the direction change in one cycle?
+        steps:
+          - de: 'Schwingungen: ${{f}} \cdot {{t}}$. Je Schwingung zwei Wechsel: $2 \cdot {{f}} \cdot {{t}} = {{answer}}$.'
+            en: 'Cycles: ${{f}} \cdot {{t}}$. Two changes per cycle: $2 \cdot {{f}} \cdot {{t}} = {{answer}}$.'
+      - type: single-choice
+        id: gw-ladegeraet
+        text:
+          de: Warum braucht ein Handy-Ladegerät ein Bauteil, das die Spannung der Steckdose umwandelt?
+          en: Why does a phone charger need a part that converts the voltage of the socket?
+        options:
+          - text:
+              de: Die Steckdose gibt Gleichspannung mit 230 V ab, das Handy braucht 5 V Wechselspannung.
+              en: The socket gives direct voltage of 230 V, the phone needs 5 V alternating voltage.
+            correct: false
+            info:
+              de: Es ist umgekehrt. Die Steckdose liefert Wechselspannung, und das Handy lädt mit Gleichspannung.
+              en: It is the other way round. The socket gives alternating voltage, and the phone charges with direct voltage.
+          - text:
+              de: Die Steckdose gibt zu wenig Strom ab, das Ladegerät verstärkt ihn.
+              en: The socket gives too little current, and the charger boosts it.
+            correct: false
+            info:
+              de: Die Steckdose liefert genug Strom. Das Problem ist die Art und die Größe der Spannung.
+              en: The socket gives enough current. The problem is the kind and the size of the voltage.
+          - text:
+              de: Die Steckdose gibt Wechselspannung mit 230 V ab, das Handy braucht kleine Gleichspannung.
+              en: The socket gives alternating voltage of 230 V, the phone needs a small direct voltage.
+            correct: true
+            info:
+              de: Das Ladegerät macht aus der Wechselspannung der Steckdose eine kleine Gleichspannung.
+              en: The charger turns the alternating voltage of the socket into a small direct voltage.
+        explanation:
+          de: Ein Ladegerät macht aus der Wechselspannung der Steckdose eine kleine Gleichspannung.
+          en: A charger turns the alternating voltage of the socket into a small direct voltage.
+        links:
+          - title:
+              de: Netzteil (Wikipedia)
+              en: Netzteil (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Netzteil
+      - type: true-false
+        id: gw-batterie
+        text:
+          de: Eine Spannung wird ständig größer und kleiner, bleibt aber immer über der Nulllinie. Sie ist eine Wechselspannung.
+          en: A voltage keeps getting larger and smaller, but always stays above the zero line. It is an alternating voltage.
+        answer: false
+        explanation:
+          de: Wechselspannung wechselt die Seite der Nulllinie. Bleibt die Spannung auf einer Seite, behält der Strom seine Richtung. Das ist weiter Gleichspannung.
+          en: Alternating voltage changes sides of the zero line. If the voltage stays on one side, the current keeps its direction. It is still direct voltage.
+        links:
+          - title:
+              de: Gleichspannung (Wikipedia)
+              en: Gleichspannung (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Gleichspannung
