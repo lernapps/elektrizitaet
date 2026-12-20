@@ -22,8 +22,9 @@ nennen kein Land und keinen Lehrplan; das Zitat steht nur hier und im Plan.
   Widerständen, Kurzschluss, Haushaltsinstallation. Das ohmsche Gesetz steht dort nicht ausdrücklich (nur „ohmscher und
   nicht-ohmscher Widerstand“); es ist aufgenommen, weil andere Länder es in diesen Jahrgängen behandeln (nicht geprüft). Die
   Jahrgangsstufe ist je nach Land verschieden (Bayern: 8); die App sagt deshalb „Klasse 7 und 8“.
-- **Später**: Wechselstrom als eigenes Kapitel `wechselstrom` hinter `schaltungen-messen` (Wechselspannung, Steckdose,
-  Generator, Transformator); danach Leistung und Energie, Magnetismus und Elektromagnet. Die Kapitel dieser Klassen heißen nach
+- **Wechselstrom**: Kapitel `wechselstrom` hinter `schaltungen-messen`, bisher eine Seite (`gleich-wechselstrom`, Baustein der
+  Karte 7-8: Gleich- und Wechselspannung unterscheiden, Beispiele nennen). Später dort: Generator, Transformator.
+- **Später**: danach Leistung und Energie, Magnetismus und Elektromagnet. Die Kapitel dieser Klassen heißen nach
   dem Thema, nicht „Gleichstrom“, weil die Größen auch für Wechselstrom gelten; die Einleitung sagt, dass es um Gleichstrom
   geht.
 
@@ -35,6 +36,11 @@ Kapitel `stromkreis` (Der Stromkreis)
   geschlossen sein muss. Seite `stromkreis/einfacher-stromkreis`; Übungen `sk-geschlossen`, `sk-teile`, `sk-offen`.
 - Ich kann Stoffe als Leiter oder Nichtleiter einordnen. Seite `stromkreis/leiter-nichtleiter`; `ln-leiter`,
   `ln-huelle`, `ln-wasser`.
+
+Kapitel `stromkreis`, dritte Seite
+- Ich kann Spannungsquellen (Batterie, Netzgerät, Solarmodul) nennen, ihre Pole und die technische Stromrichtung beschreiben und
+  sagen, wofür sie sich eignen. Seite `stromkreis/spannungsquellen` (Baustein `spannungsquellen`, 5-6); Komponenten `Quellen`
+  (ausprobieren) und `QuellenAufgabe` (`led`, `kette`), `sq-pol`, `sq-richtung`, `sq-umdrehen`, `sq-quellen`, `sq-steckdose`.
 
 Kapitel `schaltungen` (Schaltungen)
 - Ich kann die Schaltzeichen für Batterie, Lampe und Schalter lesen und die Wirkung eines Schalters erklären. Seite
@@ -72,12 +78,19 @@ Kapitel `schaltungen-messen` (Schaltungen mit Messgeräten)
   `pr-gesamtstrom`, `pr-zweigstrom` (beide `generated`), `pr-spannung`.
 
 
+Kapitel `wechselstrom` (Gleich- und Wechselstrom)
+- Ich kann Gleich- und Wechselspannung unterscheiden und Beispiele für beide nennen. Seite `wechselstrom/gleich-wechselstrom`
+  (Baustein `gleich-wechselstrom`, 7-8); Komponenten `WechselLabor` (ausprobieren) und `WechselAufgabe` (`leds`, `kurven`),
+  `gw-richtungswechsel` (`generated`), `gw-quellen`, `gw-ladegeraet`, `gw-batterie`.
+
+
 ## Content structure
 
 Jede Seite hat dieselben vier Sektionen in dieser Reihenfolge: `idee` (Die Idee: 2 bis 4 Sätze, Alltagsbezug),
 `merke` (Das merkst du dir: `definition`-Blöcke für Fachwörter, Tabelle oder Figur, Regeln als Liste), `beispiel`
 (ein `example`-Kasten) und `uebung` (3 Quizübungen und, wo die Kompetenz es verlangt, dazu eine Komponente als erste Übung: seit Klasse 7 und 8 hat jede Seite der
-Kapitel `groessen` und `schaltungen-messen` eine; die Seiten von Klasse 5 und 6 haben eine für das Bauen). Eine Seite
+Kapitel `groessen` und `schaltungen-messen` eine; die Seiten von Klasse 5 und 6 haben eine für das Bauen). Seiten mit einer Bedienkomponente zum Ausprobieren (`spannungsquellen`, `gleich-wechselstrom`) haben zwischen `idee` und `merke` die Sektion
+`ausprobieren`. Eine Seite
 umfasst eine Kompetenz und passt auf einen Bildschirm voll Text. Kapitel haben 2 bis 4 Seiten.
 
 
@@ -157,6 +170,32 @@ diagram, series circuit, parallel circuit, short circuit, fuse, conductor, insul
 Eine Datendatei in `src/data/` gibt es noch nicht; sobald Stoffe oder Bauteile in mehreren Übungen vorkommen, entsteht
 `src/data/stoffe.yaml`.
 
+
+- **Quellen, Richtung, Wechselstrom** (neue Seiten, seit der Erweiterung um `spannungsquellen` und `gleich-wechselstrom`): Die Aufgaben
+  prüfen, was nur die Seite lehrt, nicht Alltagswissen.
+  - `QuellenAufgabe`, Art `led`: vier LEDs zwischen zwei Leitungen, Dreiecke nach oben oder unten, die Quelle mit der langen dünnen
+    Platte (Pluspol) oben oder unten; man sagt, welche LEDs leuchten (technische Stromrichtung, die LED sperrt gegen ihr Dreieck).
+  - `QuellenAufgabe`, Art `kette`: zwei oder drei Zellen hintereinander, manche umgedreht, die Spannungen stehen an den Zellen, nicht im
+    Text; man wählt die Spannung zwischen den freien Enden (gleich liegende addieren, eine umgedrehte zieht ab). Die vier Werte sind
+    Lesarten der Pole, die Summe aller ist immer dabei, die Reihenfolge ist zufällig.
+  - `WechselAufgabe`, Art `leds`: Quelle (Batterie oder Wechselspannung) und zwei LEDs mit gegensinnigen Dreiecken; je LED „leuchtet
+    immer“, „blinkt im Takt der Quelle“ oder „bleibt dunkel“. Nach einer richtigen Antwort läuft das Bild in Echtzeit weiter.
+  - `WechselAufgabe`, Art `kurven`: vier Kurven der Spannung über der Zeit, man markiert die Wechselspannung. Immer dabei: eine Welle, die
+    über der Nulllinie bleibt (Gleichspannung), und eine sinkende oder waagerechte Linie, auch unter der Nulllinie.
+  - `gw-richtungswechsel` (`generated`): Richtungswechsel in t Sekunden bei f Hz = 2 · f · t. Der naive Löser (f · t) steht in
+    `test/naiv/neue-seiten.ts`; `test/naiv.test.ts` verlangt, dass er auf mindestens 70 % der Seeds 1 bis 67 falsch liegt, und
+    prüft jeden `generated`-Block der beiden neuen Seiten auf einen Löser. Die Aufgabenkomponenten haben ihren naiven Löser (`naiv`)
+    in der `.ts` und testen ihn selbst.
+- Alle neuen Komponenten: Farben nur aus den Seitenvariablen (`--page-text`, `--page-surface`, …), Bedeutung durch Form, Strich und
+  Beschriftung (der Strom: Perlen mit Pfeilspitze, damit die Richtung auch im Standbild gilt). Schrift in den Zeichnungen 14 im
+  `viewBox` von 360 Breite (bei 360 px mindestens 11,5 px). Messgeräte (`Skalenzeiger`) haben Zeiger und Skala, keine Digitalanzeige.
+- Echtzeit: `WechselLabor` und die Vorführung in `WechselAufgabe` laufen mit der Uhr (`performance.now()`, `sweepTime` in `Strom.ts`), eine
+  Sekunde je Sekunde, und bleiben stehen, bis die Lernenden „Anhalten“ drücken oder eine neue Aufgabe wählen. Bei `prefers-reduced-motion`
+  steht ein Standbild; `WechselLabor` bietet dann einen Zeitregler. Die Frequenz der Wechselspannungsquelle ist höchstens 1,5 Hz (die
+  zwei LEDs zusammen leuchten höchstens dreimal je Sekunde, WCAG 2.3.1); 50 Hz der Steckdose stehen nur als Zahl im Text.
+- Die Steckdose kommt nur als Warnung und als Beispiel für Wechselspannung vor (230 V, 50 Hz), nie als Quelle für Versuche. Die
+  technische Stromrichtung (außerhalb der Quelle vom Pluspol durch die Verbraucher zum Minuspol) gilt in allen Bildern; im Wasserbild
+  ist der Pluspol der Ausgang der Pumpe; Gleichstrom ist die Pumpe mit einer Richtung, Wechselstrom die Kolbenpumpe.
 
 ## Figures
 

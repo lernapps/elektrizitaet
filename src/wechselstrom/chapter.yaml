@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Gleich- und Wechselstrom
+  en: Direct and alternating current
+summary:
+  de: Eine Batterie hält die Richtung des Stroms. Die Steckdose wechselt sie ständig. Hier siehst du den Unterschied.
+  en: A battery keeps the direction of the current. The socket changes it all the time. Here you see the difference.
+pages:
+  - gleich-wechselstrom
