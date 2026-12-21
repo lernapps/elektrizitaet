@@ -32,7 +32,9 @@ interface Texts {
   netzgeraet: string;
   solar: string;
   setVoltage: string;
-  light: string;
+  /** The label of the light button while the light is on, and while it is off. */
+  lightOn: string;
+  lightOff: string;
   turn: string;
   board: string;
   lamp: string;
@@ -91,7 +93,8 @@ const volt = computed(() => fmt(volts(state.value), 1, sep.value));
 const boardLabel = computed(() => `${props.texts.board} ${plusText.value} ${statusText.value}`);
 
 function pick(source: Source) {
-  state.value = { ...initial(source), setting: state.value.setting };
+  // the position of the source stays: changing the source does not turn it back
+  state.value = { ...initial(source), setting: state.value.setting, turned: state.value.turned };
 }
 // the pointer of the power supply's dial: 3 V to the left, 6 V to the right
 const dial = computed(() => ((state.value.setting - 4.5) / 1.5) * 60);
@@ -118,7 +121,7 @@ const plusUp = computed(() => !state.value.turned);
     </div>
     <div v-if="state.source === 'solar'" class="qu-bar">
       <button type="button" :aria-pressed="state.light" @click="state = { ...state, light: !state.light }">
-        {{ texts.light }}
+        {{ state.light ? texts.lightOn : texts.lightOff }}
       </button>
     </div>
     <div class="qu-bar">
@@ -178,7 +181,7 @@ const plusUp = computed(() => !state.value.turned);
       <text :x="LED_X + 38" y="145" class="name">{{ texts.led }}</text>
     </svg>
 
-    <p>{{ plusText }} {{ texts.direction }}</p>
+    <p>{{ plusText }} {{ b.current === 0 ? "" : texts.direction }}</p>
     <p role="status">{{ statusText }}</p>
     <p class="qu-info">{{ info }}</p>
   </div>

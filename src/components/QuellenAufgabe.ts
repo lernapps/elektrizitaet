@@ -172,7 +172,7 @@ function generateZiel(rand: () => number, turn: number): ZielTask {
     const task: ZielTask = { art: "ziel", cells, target, turn };
     // a shortcut (the largest battery, the one lying the other way, the one whose voltage is the change) may hit only
     // now and then: the task needs the count of the page
-    const shortcut = [largest(task), odd(task), once(task)].includes(turn);
+    const shortcut = [largest(task), odd(task), once(task), sumMinus(task)].includes(turn);
     if (shortcut && rand() > 0.15) continue;
     return task;
   }
@@ -224,6 +224,12 @@ function odd(t: ZielTask): number {
   const i = t.cells.findIndex((c) => c.plus === minority);
   return i < 0 ? 1 : i + 1;
 }
+/** ziel: "all add, the turned one is taken off once": the first battery with sum − its voltage = target. */
+function sumMinus(t: ZielTask): number {
+  const sum = sumVolts(t.cells);
+  const i = t.cells.findIndex((c) => same(sum - c.volts, t.target, 1));
+  return i < 0 ? largest(t) : i + 1;
+}
 /** ziel: the battery whose voltage is the change asked for, forgetting that turning it counts it twice. */
 function once(t: ZielTask): number {
   const change = Math.abs(round(Math.abs(chainVolts(t.cells)), 1) - t.target);
@@ -246,7 +252,7 @@ export const naiveMore: Record<Art, ((task: Task) => Answer)[]> = {
   led: [],
   kette: [],
   zweig: [() => [true, true, true, true], (t) => eachAlone(t as ZweigTask).map((l) => !l)],
-  ziel: [(t) => odd(t as ZielTask), (t) => once(t as ZielTask), () => 1],
+  ziel: [(t) => odd(t as ZielTask), (t) => once(t as ZielTask), (t) => sumMinus(t as ZielTask), () => 1],
 };
 
 /** The mistake an answer shows, or null when it is right. */

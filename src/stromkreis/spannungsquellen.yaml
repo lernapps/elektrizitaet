@@ -88,9 +88,12 @@ blocks:
             setVoltage:
               de: Spannung am Netzgerät einstellen
               en: Set the voltage of the power supply
-            light:
-              de: Licht an
-              en: Light on
+            lightOn:
+              de: "Licht: an"
+              en: "Light: on"
+            lightOff:
+              de: "Licht: aus"
+              en: "Light: off"
             turn:
               de: Quelle umdrehen
               en: Turn the source around
