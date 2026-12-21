@@ -10,6 +10,7 @@ import {
   mistakes,
   naiv,
   naivVeraenderlich,
+  naiveFrequenz,
   params,
   reason,
   show,
@@ -19,13 +20,15 @@ import {
   type Answer,
   type Art,
   type Does,
+  type FrequenzTask,
   type KurvenTask,
   type LedsTask,
+  type Task,
 } from "./WechselAufgabe.ts";
 
 const SEEDS = Array.from({ length: 200 }, (_, i) => i + 1);
-const ARTS: Art[] = ["leds", "kurven"];
-const share = (art: Art, answer: (t: LedsTask | KurvenTask) => Answer) =>
+const ARTS: Art[] = ["leds", "kurven", "frequenz"];
+const share = (art: Art, answer: (t: Task) => Answer) =>
   SEEDS.filter((seed) => {
     const task = generate(seed, { art });
     return check(task, answer(task));
@@ -80,7 +83,7 @@ describe("generate", () => {
 
 describe("naive solvers", () => {
   it("are wrong on all seeds: 'lamps on a source light', 'wavy is alternating', 'changing is alternating'", () => {
-    for (const art of ARTS) expect(share(art, naiv)).toBeLessThan(0.3);
+    for (const art of ["leds", "kurven"] as const) expect(share(art, naiv)).toBeLessThan(0.3);
     expect(share("kurven", (t) => naivVeraenderlich(t as KurvenTask))).toBeLessThan(0.3);
   });
   it("cannot be beaten by one fixed answer", () => {
@@ -88,6 +91,40 @@ describe("naive solvers", () => {
     for (let mask = 0; mask < 16; mask++) {
       const pattern = [0, 1, 2, 3].map((i) => (mask & (1 << i)) !== 0);
       expect(share("kurven", () => pattern)).toBeLessThan(0.3);
+    }
+  });
+});
+
+describe("frequenz over the 67 task numbers", () => {
+  const TASKS = Array.from({ length: 67 }, (_, i) => i + 1);
+  const hits = (answer: (t: FrequenzTask) => number) =>
+    TASKS.filter((seed) => {
+      const task = generate(seed, { art: "frequenz" }) as FrequenzTask;
+      return check(task, answer(task));
+    }).length / TASKS.length;
+  it("each answer without the page is wrong on at least 70 % of the tasks", () => {
+    expect(hits((t) => naiv(t) as number)).toBeLessThanOrEqual(0.3);
+    naiveFrequenz.forEach((solver, i) => expect(hits(solver), String(i)).toBeLessThanOrEqual(0.3));
+  });
+  it("no fixed frequency and no fixed place among the options is right on more than 30 %", () => {
+    for (const f of [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2])
+      expect(
+        hits(() => f),
+        String(f),
+      ).toBeLessThanOrEqual(0.3);
+    for (const place of [0, 1, 2, 3])
+      expect(
+        hits((t) => t.options[place]!),
+        String(place),
+      ).toBeLessThanOrEqual(0.3);
+  });
+  it("offers four different frequencies, the right one among them, and a whole number of cycles", () => {
+    for (const seed of TASKS) {
+      const task = generate(seed, { art: "frequenz" }) as FrequenzTask;
+      expect(new Set(task.options).size).toBe(4);
+      expect(task.options).toContain(task.f);
+      expect(Number.isInteger(task.f * task.seconds)).toBe(true);
+      expect(Math.min(...task.options)).toBeLessThan(task.f);
     }
   });
 });
@@ -106,6 +143,9 @@ const texts = {
   whyCurves: "curves",
   solutionDirect: "Die Richtung bleibt.",
   solutionAlternating: "Die Richtung wechselt.",
+  whyCycles: "cycles",
+  whyPeriod: "period",
+  whyFrequency: "frequency",
 };
 const props = (art: Art) => ({ art, texts });
 
@@ -145,6 +185,14 @@ describe("tutor table", () => {
         expect(show(solution(task), task, props(art), "de")).not.toBe("");
       }
       expect(template(props(art), "de")).toBe("Aufgabe.");
+    }
+  });
+  it("frequenz: names the mistake, never the frequency", () => {
+    for (const seed of SEEDS) {
+      const task = generate(seed, { art: "frequenz" }) as FrequenzTask;
+      expect(reason(task, task.f * task.seconds, props("frequenz"))).toBe("cycles");
+      if (task.f !== 1 && 1 / task.f !== task.f * task.seconds)
+        expect(reason(task, 1 / task.f, props("frequenz"))).toBe("period");
     }
   });
 });
