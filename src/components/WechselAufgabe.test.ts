@@ -58,16 +58,22 @@ describe("generate", () => {
       }
     }
   });
-  it("gives the two LEDs opposite triangles; a direct source lights one of them, an alternating source both blink", () => {
+  it("lights the LEDs whose triangle points the current's way; an alternating source makes both blink", () => {
     for (const seed of SEEDS) {
       const task = generate(seed, { art: "leds" }) as LedsTask;
-      expect(task.triangles[0]).toBe(-task.triangles[1]);
       if (task.alternating) expect(task.does).toEqual(["wechselnd", "wechselnd"]);
-      else expect([...task.does].sort()).toEqual(["dunkel", "immer"]);
+      else task.triangles.forEach((t, i) => expect(task.does[i]).toBe(t === task.sign ? "immer" : "dunkel"));
     }
-    const alternating = SEEDS.filter((s) => (generate(s, { art: "leds" }) as LedsTask).alternating).length;
-    expect(alternating / SEEDS.length).toBeGreaterThan(0.2);
-    expect(alternating / SEEDS.length).toBeLessThan(0.5);
+  });
+  it("has five answers that are each right on about a fifth of the 67 task numbers", () => {
+    const TASKS = Array.from({ length: 67 }, (_, i) => i + 1);
+    const count = new Map<string, number>();
+    for (const seed of TASKS) {
+      const key = (generate(seed, { art: "leds" }) as LedsTask).does.join();
+      count.set(key, (count.get(key) ?? 0) + 1);
+    }
+    expect(count.size).toBe(5);
+    for (const n of count.values()) expect(n / TASKS.length).toBeLessThanOrEqual(0.3);
   });
   it("always includes a wave that stays above the zero line and one or two that cross it", () => {
     for (const seed of SEEDS) {
@@ -87,7 +93,7 @@ describe("naive solvers", () => {
     expect(share("kurven", (t) => naivVeraenderlich(t as KurvenTask))).toBeLessThan(0.3);
   });
   it("cannot be beaten by one fixed answer", () => {
-    for (const a of DOES) for (const b of DOES) expect(share("leds", () => [a, b])).toBeLessThan(0.45);
+    for (const a of DOES) for (const b of DOES) expect(share("leds", () => [a, b])).toBeLessThanOrEqual(0.3);
     for (let mask = 0; mask < 16; mask++) {
       const pattern = [0, 1, 2, 3].map((i) => (mask & (1 << i)) !== 0);
       expect(share("kurven", () => pattern)).toBeLessThan(0.3);

@@ -421,8 +421,8 @@ blocks:
             - seed: 7
               answer: [wechselnd, wechselnd]
           rejected:
-            - answer: [immer, immer]
-            - answer: [dunkel, dunkel]
+            - answer: [wechselnd, immer]
+            - answer: [dunkel, wechselnd]
       - type: vue-component
         component: WechselAufgabe
         props:

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The exercises on the page "Gleich- und Wechselstrom". The component is only the input of its task: it draws the circuit or
 // the curves and emits the answer; "Prüfen", the feedback and "Neue Aufgabe" come from the explainer. Logic: WechselAufgabe.ts.
-//  - art "leds": a source and two LEDs with opposite triangles; the learner says what each LED does.
+//  - art "leds": a source and two LEDs, triangles the same way or opposite; the learner says what each LED does.
 //  - art "kurven": four curves of a voltage over time; the learner marks the alternating ones.
 //  - art "frequenz": one curve of an alternating voltage over 2 or 4 seconds; the learner chooses its frequency. It stands
 //    still: the time axis with its seconds is what the learner reads.
@@ -133,13 +133,18 @@ const u = computed(() =>
   play.value ? sourceVolts(leds.value.alternating, t.value, leds.value.f, leds.value.sign) : 0,
 );
 const level = (i: 0 | 1) => (play.value ? ledLevel(u.value, leds.value.triangles[i]) : 0);
-const xs = computed(() => (leds.value.triangles[0] === 1 ? [A_X, B_X] : [B_X, A_X]));
+// the current runs through every LED whose triangle points the way it flows now
+const open = computed(() =>
+  [A_X, B_X].filter((_, i) => (u.value > 0 ? leds.value.triangles[i] === 1 : leds.value.triangles[i] === -1)),
+);
 const wires = computed(() =>
-  pieces(u.value, xs.value[0]!, xs.value[1]!).map((p) => ({
-    d: pathOf(p),
-    stufe: p.stufe,
-    ...pfeil(p.arrow[0], p.arrow[1], p.arrow[2], p.arrow[3]),
-  })),
+  open.value
+    .flatMap((x) => pieces(u.value, x, x))
+    .map((p) => ({
+      d: pathOf(p),
+      stufe: p.stufe,
+      ...pfeil(p.arrow[0], p.arrow[1], p.arrow[2], p.arrow[3]),
+    })),
 );
 const keyOf = (i: number) => `${i}${u.value > 0 ? "d" : "u"}`;
 watch(play, (on) => {

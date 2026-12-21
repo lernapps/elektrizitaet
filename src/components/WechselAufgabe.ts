@@ -1,5 +1,5 @@
 // Logic of the exercises on the page "Gleich- und Wechselstrom". Two kinds, chosen by the prop art:
-//  - leds: a source drives two LEDs side by side with opposite triangles. For each LED: does it light all the time, does it
+//  - leds: a source drives two LEDs side by side, their triangles the same way or opposite ways. For each LED: does it light all the time, does it
 //    blink with the source, or does it stay dark? A direct voltage keeps its direction: one LED lights, the other stays dark.
 //    An alternating voltage changes it: both LEDs blink, in turn.
 //  - kurven: four curves of a voltage over the time. Which show an alternating voltage? Those that cross the zero line:
@@ -83,11 +83,13 @@ export function doesLed(alternating: boolean, sign: Dir, triangle: Dir): Does {
 }
 
 function generateLeds(rand: () => number): LedsTask {
-  // a third of the tasks have an alternating source
-  const alternating = rand() < 1 / 3;
+  // a fifth of the tasks have an alternating source; the triangles point opposite ways or the same way, so that each of
+  // the five answers (one LED lights, the other, both, none, both blink) is right about equally often
+  const alternating = rand() < 0.2;
   const sign = anyDir(rand);
   const first = anyDir(rand);
-  const triangles: [Dir, Dir] = [first, first === 1 ? -1 : 1];
+  const second: Dir = rand() < 0.5 ? first : first === 1 ? -1 : 1;
+  const triangles: [Dir, Dir] = [first, second];
   const f = alternating ? pick(rand, [0.5, 1, 1.5]) : 0;
   const does: [Does, Does] = [doesLed(alternating, sign, triangles[0]), doesLed(alternating, sign, triangles[1])];
   return { art: "leds", alternating, f, sign, triangles, does };
@@ -170,10 +172,11 @@ export function solution(task: Task): Answer {
   if (task.art === "frequenz") return task.f;
   return task.art === "leds" ? task.does : task.alternating;
 }
-/** A wrong answer: every LED lights all the time; every curve is not alternating; the cycles of the whole time. */
+/** A wrong answer: one LED blinking and one lighting; every curve the other way; the cycles of the whole time. */
 export function wrong(task: Task): Answer {
   if (task.art === "frequenz") return task.f * task.seconds;
-  return task.art === "leds" ? ["immer", "immer"] : task.alternating.map((a) => !a);
+  // one LED blinks and the other lights all the time: never right, whatever the source
+  return task.art === "leds" ? ["wechselnd", "immer"] : task.alternating.map((a) => !a);
 }
 
 /**
@@ -423,7 +426,15 @@ export function params(task: Task, _props: DescribeProps, lang: string): Record<
  * wavy counted as alternating; every curve that changes counted as alternating (many answers otherwise: none).
  */
 export function mistakes(task: Task, _props?: DescribeProps): (Answer | undefined)[] {
-  if (task.art === "leds") return [["immer", "immer"], undefined, undefined, undefined, undefined, undefined];
+  if (task.art === "leds")
+    return [
+      check(task, ["immer", "immer"]) ? undefined : ["immer", "immer"],
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+    ];
   if (task.art === "frequenz") {
     const period = 1 / task.f;
     return [
@@ -449,8 +460,8 @@ export function show(answer: Answer, task: Task, props: DescribeProps, lang: str
 
 export const about = {
   task: {
-    de: "Drei Arten von Aufgaben zu Gleich- und Wechselstrom. Bei „leds“ sieht das Kind eine Quelle und zwei LEDs mit gegensinnigen Dreiecken und sagt für jede LED, ob sie ständig leuchtet, nur zeitweise leuchtet oder dunkel bleibt. Bei „kurven“ sieht es vier Kurven der Spannung über der Zeit und wählt die mit Wechselspannung. Bei „frequenz“ sieht es eine Kurve einer Wechselspannung über 2 oder 4 Sekunden und wählt ihre Frequenz.",
-    en: "Three kinds of exercises on direct and alternating current. In “leds” the child sees a source and two LEDs with opposite triangles and says for each LED whether it lights all the time, lights only part of the time or stays dark. In “kurven” it sees four curves of voltage over time and chooses those with alternating voltage. In “frequenz” it sees one curve of an alternating voltage over 2 or 4 seconds and chooses its frequency.",
+    de: "Drei Arten von Aufgaben zu Gleich- und Wechselstrom. Bei „leds“ sieht das Kind eine Quelle und zwei LEDs, deren Dreiecke gleich oder entgegengesetzt zeigen, und sagt für jede LED, ob sie ständig leuchtet, nur zeitweise leuchtet oder dunkel bleibt. Bei „kurven“ sieht es vier Kurven der Spannung über der Zeit und wählt die mit Wechselspannung. Bei „frequenz“ sieht es eine Kurve einer Wechselspannung über 2 oder 4 Sekunden und wählt ihre Frequenz.",
+    en: "Three kinds of exercises on direct and alternating current. In “leds” the child sees a source and two LEDs whose triangles point the same way or opposite ways, and says for each LED whether it lights all the time, lights only part of the time or stays dark. In “kurven” it sees four curves of voltage over time and chooses those with alternating voltage. In “frequenz” it sees one curve of an alternating voltage over 2 or 4 seconds and chooses its frequency.",
   },
   answer: {
     de: "leds: je LED eine von drei Möglichkeiten („leuchtet ständig“, „leuchtet nur zeitweise“, „bleibt dunkel“). kurven: je Kurve ein Knopf, der sie als Wechselspannung markiert. frequenz: eine von vier Frequenzen. Dann „Prüfen“ unter der Zeichnung.",
