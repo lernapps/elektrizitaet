@@ -198,7 +198,7 @@ const boardZiel = computed(
         <path class="draht" :d="zweigWires" />
         <Leitung v-for="(w, i) in wires" :key="i" v-bind="w" />
         <Bauteil art="zelle" :x="50" :y="130" :senkrecht="true" :richtung="zweig.plus === 1 ? -1 : 1" :hell="0" />
-        <text x="22" :y="zweig.plus === 1 ? 118 : 154" text-anchor="end">+</text>
+        <text x="24" :y="zweig.plus === 1 ? 120 : 156" text-anchor="end" class="plus">+</text>
         <g v-for="(l, i) in zweigPlaces" :key="i">
           <Bauteil
             art="led"
@@ -230,7 +230,7 @@ const boardZiel = computed(
         <circle cx="346" cy="70" r="5" class="ende" />
         <g v-for="(c, i) in ziel.cells" :key="i">
           <Bauteil art="zelle" :x="ZIEL_X[i]!" :y="70" :senkrecht="false" :richtung="c.plus" :hell="0" />
-          <text :x="ZIEL_X[i]! + 13 * c.plus" y="48" text-anchor="middle">+</text>
+          <text :x="ZIEL_X[i]! + 14 * c.plus" y="48" text-anchor="middle" class="plus">+</text>
           <text :x="ZIEL_X[i]!" y="26" text-anchor="middle">{{ fmt(c.volts, 1, sep) }} V</text>
           <text :x="ZIEL_X[i]!" y="110" text-anchor="middle" class="nummer">{{ i + 1 }}</text>
         </g>
@@ -296,6 +296,10 @@ text {
   fill: var(--page-text);
   font-size: 14px;
   font-family: inherit;
+}
+.plus {
+  font-size: 20px;
+  font-weight: bold;
 }
 .nummer {
   font-weight: bold;

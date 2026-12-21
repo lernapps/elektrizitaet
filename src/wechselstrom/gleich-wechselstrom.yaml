@@ -21,7 +21,7 @@ blocks:
             das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
           en: >-
             In a torch the current always flows in the same direction. At the socket it is different: the current changes its
-            direction all the time, 100 times every second: 50 times there and 50 times back. In the water picture: a pump always pushes
+            direction all the time, 100 times every second: 50 times there and 50 times back. In the water model: a pump always pushes
             the water one way, a piston pump pushes it forward and back. The picture has limits.
   - type: section
     id: ausprobieren
@@ -59,7 +59,7 @@ blocks:
             Spannung über der Zeit. Die Linie bei 0 ist die Nulllinie: Über ihr ist die Spannung positiv, unter ihr negativ. Der
             Regler geht nur bis 1,5 Hz, damit du jede Schwingung siehst. Die Steckdose (50 Schwingungen in jeder Sekunde) wäre zu schnell.
           en: >-
-            The two LEDs show the current direction: each passes current only in the direction of its triangle. The current leaves the source at its plus pole (the long thin plate of the battery) and runs through the parts to the minus pole; see [Voltage sources](/stromkreis/spannungsquellen/). Choose the
+            The two LEDs show the current direction: each passes current only in the direction of its triangle. The current leaves the source at its positive terminal (the longer thin line of the battery) and runs through the parts to the negative terminal; see [Voltage sources](/stromkreis/spannungsquellen/). Choose the
             battery and turn it around. Then choose the alternating-voltage source and set its frequency: how many cycles it makes
             in every second, in hertz (Hz). The pointer shows the voltage in volts, its zero is in the middle. Below it is the curve of the
             voltage over time. The line at 0 is the zero line: above it the voltage is positive, below it negative. The
@@ -269,7 +269,7 @@ blocks:
           en: >-
             Imagine circuits with two LEDs standing under a cloth in the physics room, only the source sticks out. Before the
             cloth comes off, you predict what each LED will do. **What you see:** the circuit diagram with the source (a battery
-            with + at the long thin plate, or the wave sign with the frequency) and LED 1 and LED 2. **What you do:** you choose
+            with + at the longer thin line, or the wave sign with the frequency) and LED 1 and LED 2. **What you do:** you choose
             for each LED what it does, then “Check”. If you are right, the picture runs in real time.
       - type: vue-component
         component: WechselAufgabe
@@ -314,7 +314,7 @@ blocks:
               en: "Four curves of a voltage over time, each with a zero line:"
             sourceDirect:
               de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
-              en: "The source is a battery. The long thin plate is"
+              en: "The source is a battery. The longer thin line is"
             sourceAlternating:
               de: "Quelle mit Wellenzeichen, {f} Hz"
               en: "Source with a wave sign, {f} Hz"
@@ -377,7 +377,7 @@ blocks:
               en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
             whySwapped:
               de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
-              en: That is swapped. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole. Check which triangle points that way.
+              en: That is swapped. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal. Check which triangle points that way.
             whyMixed:
               de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
               en: At least one LED is wrong. Go through each on its own and watch the direction of the current.
@@ -466,7 +466,7 @@ blocks:
               en: "Four curves of a voltage over time, each with a zero line:"
             sourceDirect:
               de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
-              en: "The source is a battery. The long thin plate is"
+              en: "The source is a battery. The longer thin line is"
             sourceAlternating:
               de: "Quelle mit Wellenzeichen, {f} Hz"
               en: "Source with a wave sign, {f} Hz"
@@ -529,7 +529,7 @@ blocks:
               en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
             whySwapped:
               de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
-              en: That is swapped. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole. Check which triangle points that way.
+              en: That is swapped. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal. Check which triangle points that way.
             whyMixed:
               de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
               en: At least one LED is wrong. Go through each on its own and watch the direction of the current.
@@ -626,7 +626,7 @@ blocks:
               en: "Four curves of a voltage over time, each with a zero line:"
             sourceDirect:
               de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
-              en: "The source is a battery. The long thin plate is"
+              en: "The source is a battery. The longer thin line is"
             sourceAlternating:
               de: "Quelle mit Wellenzeichen, {f} Hz"
               en: "Source with a wave sign, {f} Hz"
@@ -689,7 +689,7 @@ blocks:
               en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
             whySwapped:
               de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
-              en: That is swapped. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole. Check which triangle points that way.
+              en: That is swapped. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal. Check which triangle points that way.
             whyMixed:
               de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
               en: At least one LED is wrong. Go through each on its own and watch the direction of the current.

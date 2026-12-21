@@ -360,20 +360,20 @@ const WORDS: Record<
     ends: "Between the two free ends",
     none: "none",
     ledTask:
-      "The source has a long thin plate and a short thick plate. The long thin plate is {pos}. Four LEDs sit side by side between the top and the bottom wire. The triangle of LED 1 points {d1}, that of LED 2 {d2}, that of LED 3 {d3}, that of LED 4 {d4}.",
+      "The source has a longer thin line and a short thick plate. The longer thin line is {pos}. Four LEDs sit side by side between the top and the bottom wire. The triangle of LED 1 points {d1}, that of LED 2 {d2}, that of LED 3 {d3}, that of LED 4 {d4}.",
     ketteTask:
       "The batteries are in series from left to right: {cells}. There is a voltage between the two free ends on the outside.",
     ledSolution:
-      "The long thin plate is the plus pole. Outside the source the current runs from the plus pole through the parts to the minus pole, so {way} in the branches. The LEDs whose triangle points that way light: {lit}.",
+      "The longer thin line is the positive terminal. Outside the source the current runs from the positive terminal through the parts to the negative terminal, so {way} in the branches. The LEDs whose triangle points that way light: {lit}.",
     ketteSolution:
       "Batteries in the same position add up, one turned around works against the others: {calc} = {result} V.",
-    cell: "{v} V, long thin plate {side}",
+    cell: "{v} V, longer thin line {side}",
     left: "on the left",
     right: "on the right",
     zweigTask:
-      "The long thin plate of the source is {pos}. Three ways lead side by side from the top wire to the bottom wire. On the {nth} way two LEDs sit one above the other, on the others one each. The triangle of LED 1 points {d1}, that of LED 2 {d2}, that of LED 3 {d3}, that of LED 4 {d4}.",
+      "The longer thin line of the source is {pos}. Three branches lead side by side from the top wire to the bottom wire. On the {nth} branch two LEDs sit one above the other, on the others one each. The triangle of LED 1 points {d1}, that of LED 2 {d2}, that of LED 3 {d3}, that of LED 4 {d4}.",
     zweigSolution:
-      "The current flows {way} in the ways. A way conducts only if every LED on it points that way; otherwise all LEDs of that way stay dark. These light: {lit}.",
+      "The current flows {way} in the branches. A branch conducts only if every LED on it points that way; otherwise all LEDs of that branch stay dark. These light: {lit}.",
     nths: "first|second|third",
     zielTask:
       "Four batteries are in series from left to right: {cells}. Which battery, turned around, gives {T} V between the free ends?",
