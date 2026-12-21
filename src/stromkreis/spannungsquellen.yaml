@@ -547,12 +547,12 @@ blocks:
       - type: single-choice
         id: sq-pol
         text:
-          de: "Im Schaltplan liegt die Batterie senkrecht: Die kurze dicke Platte ist oben, die lange dünne unten. Darüber steht eine LED, ihr Dreieck zeigt nach unten. Tim sagt: „Die LED leuchtet.“ Was stimmt?"
-          en: "In the circuit diagram the battery stands upright: the shorter thick line is at the top, the long thin one at the bottom. Above it sits an LED, its triangle points down. Tim says: “The LED lights.” What is true?"
+          de: "Im Schaltplan steht links die Batterie senkrecht: Die kurze dicke Platte ist oben, die lange dünne unten. Rechts daneben führt ein Weg von der oberen zur unteren Leitung, darauf eine LED, ihr Dreieck zeigt nach unten. Tim sagt: „Die LED leuchtet.“ Was stimmt?"
+          en: "In the circuit diagram the battery stands upright on the left: the shorter thick line is at the top, the longer thin one at the bottom. To its right a branch leads from the top wire to the bottom wire with an LED on it, its triangle points down. Tim says: “The LED lights.” What is true?"
         options:
           - text:
-              de: Tim hat recht, denn der Strom kommt oben aus der Batterie.
-              en: Tim is right, because the current comes out of the top of the battery.
+              de: Tim hat recht, denn der Strom kommt oben aus dem Pluspol.
+              en: Tim is right, because the current comes out of the positive terminal at the top.
             correct: false
             info:
               de: Oben liegt die kurze dicke Platte, der Minuspol. Der Strom verlässt die Batterie am Pluspol.
@@ -565,8 +565,8 @@ blocks:
               de: Die lange dünne Platte unten ist der Pluspol. Der Strom läuft außen von unten nach oben und damit gegen das Dreieck.
               en: The longer thin line at the bottom is the positive terminal. Outside, the current runs from bottom to top and so against the triangle.
           - text:
-              de: Tim hat recht, denn eine LED leuchtet bei jeder Stromrichtung.
-              en: Tim is right, because an LED lights with either current direction.
+              de: Tim hat recht, denn die LED lässt den Strom in beide Richtungen durch.
+              en: Tim is right, because the LED lets the current through both ways.
             correct: false
             info:
               de: Das gilt für die Glühlampe. Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch.
