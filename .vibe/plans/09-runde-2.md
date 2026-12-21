@@ -34,6 +34,7 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 ## Key decisions
 
 - Seiten-IDs, URLs, Kapitel und Tutorregeln bleiben unverändert (bestehende Links und Fortschritt). Auftrag.
+- Übungs-IDs bleiben, auch wenn die Art einer Übung wechselt; ein gespeicherter Stand der alten Art darf die Seite nicht brechen (Test oder Browser-Check mit altem localStorage). Nachtrag des Orchestrators.
 - Ein Messgerät für die ganze App: `Skalenzeiger` (Zeiger und Skala, keine Zahl). `Zeiger.vue` mit Digitalanzeige fällt weg. Regel „Messgeräte“ der Runde 2.
 - Eine Strom-Darstellung: Perlen mit Pfeilspitze (wie `Leitung`), auch in `Fluss` (älteres Orange ohne Pfeil fällt weg). (guess)
 - Die Batterie heißt in jeder Zeichnung gleich: Schaltzeichen mit + an der langen Platte und ihre Spannung daneben („4,5 V“), nicht das Wort „Batterie“. (guess)
