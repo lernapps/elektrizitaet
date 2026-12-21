@@ -8,6 +8,7 @@ import {
   generate,
   mistakes,
   naiv,
+  naiveMore,
   params,
   reason,
   show,
@@ -18,11 +19,18 @@ import {
   type Answer,
   type KetteTask,
   type LedTask,
+  type Task,
+  type ZielTask,
+  type ZweigTask,
+  turned,
+  zweigLeds,
 } from "./QuellenAufgabe.ts";
 import { chainVolts } from "./Strom.ts";
 
 const SEEDS = Array.from({ length: 200 }, (_, i) => i + 1);
-const ARTS: Art[] = ["led", "kette"];
+const ARTS: Art[] = ["led", "kette", "zweig", "ziel"];
+/** The task numbers of a block: 1 to 67. */
+const TASKS = Array.from({ length: 67 }, (_, i) => i + 1);
 
 describe("generate", () => {
   it("is the same for the same seed and differs between seeds", () => {
@@ -58,6 +66,53 @@ describe("generate", () => {
   });
 });
 
+describe("naive solvers of zweig and ziel, over the 67 task numbers", () => {
+  const wrongShare = (art: Art, solver: (t: Task) => Answer) =>
+    TASKS.filter((seed) => {
+      const task = generate(seed, { art });
+      return !check(task, solver(task));
+    }).length / TASKS.length;
+  it("each answer without the page is wrong on at least 70 % of the tasks", () => {
+    for (const art of ["zweig", "ziel"] as const) {
+      expect(wrongShare(art, naiv), `${art} naiv`).toBeGreaterThanOrEqual(0.7);
+      naiveMore[art].forEach((solver, i) => expect(wrongShare(art, solver), `${art} ${i}`).toBeGreaterThanOrEqual(0.7));
+    }
+  });
+  it("no fixed answer is right on more than 30 % of the tasks", () => {
+    for (let mask = 0; mask < 16; mask++) {
+      const pattern = [0, 1, 2, 3].map((i) => (mask & (1 << i)) !== 0);
+      expect(1 - wrongShare("zweig", () => pattern), `zweig ${mask}`).toBeLessThanOrEqual(0.3);
+    }
+    for (const n of [1, 2, 3, 4]) expect(1 - wrongShare("ziel", () => n), `ziel ${n}`).toBeLessThanOrEqual(0.3);
+  });
+  it("zweig: two LEDs on one way light only together, and mostly one of them blocks", () => {
+    let mixed = 0;
+    for (const seed of TASKS) {
+      const task = generate(seed, { art: "zweig" }) as ZweigTask;
+      const leds = zweigLeds(task.pair);
+      const pair = leds.flatMap((l, i) => (l.way === task.pair ? [i] : []));
+      expect(pair).toHaveLength(2);
+      expect(task.lit[pair[0]!]).toBe(task.lit[pair[1]!]);
+      if (task.triangles[pair[0]!] !== task.triangles[pair[1]!]) mixed++;
+    }
+    expect(mixed / TASKS.length).toBeGreaterThanOrEqual(0.7);
+  });
+  it("ziel: exactly one battery gives the target, and the target differs from the voltage now", () => {
+    for (const seed of TASKS) {
+      const task = generate(seed, { art: "ziel" }) as ZielTask;
+      const hits = [1, 2, 3, 4].filter((n) => turned(task.cells, n) === task.target);
+      expect(hits).toEqual([task.turn]);
+      expect(check(task, 4.5)).toBe(false);
+      expect(check(task, 0)).toBe(false);
+    }
+  });
+  it("varies the tasks: ziel has more than 60 different among 67, zweig nearly all its 48 boards", () => {
+    expect(new Set(TASKS.map((s) => JSON.stringify(generate(s, { art: "ziel" })))).size).toBeGreaterThanOrEqual(60);
+    const boards = new Set(SEEDS.map((s) => JSON.stringify(generate(s, { art: "zweig" }))));
+    expect(boards.size).toBeGreaterThanOrEqual(40);
+  });
+});
+
 describe("naive solver", () => {
   it("is wrong on most seeds: the rule 'a LED lights when current flows' and 'voltages add' need the page", () => {
     for (const art of ARTS) {
@@ -69,7 +124,7 @@ describe("naive solver", () => {
     }
   });
   it("cannot be beaten by one fixed answer: a pattern of LEDs, or the same place among the options", () => {
-    const share = (answers: (task: LedTask | KetteTask) => Answer, art: Art) =>
+    const share = (answers: (task: Task) => Answer, art: Art) =>
       SEEDS.filter((seed) => {
         const task = generate(seed, { art });
         return check(task, answers(task));
@@ -102,6 +157,8 @@ const texts = {
   whySingle: "Prüfe jede LED einzeln.",
   whySum: "Du hast alle Spannungen addiert.",
   whyOrientation: "Prüfe bei jeder Zelle die Lage.",
+  whyPair: "Zwei LEDs auf einem Weg.",
+  whyTurn: "Rechne für die Batterie neu.",
 };
 const props = (art: Art) => ({ art, texts });
 
@@ -147,7 +204,7 @@ describe("tutor table", () => {
         for (const m of list) if (m !== undefined) expect(check(task, m)).toBe(false);
         expect(show(solution(task), task, props(art), "de")).not.toBe("");
       }
-      expect(template(props(art), "de")).toBe("Aufgabe.");
+      expect(template(props(art), "de")).toBe(texts.task);
     }
   });
 });
@@ -160,6 +217,26 @@ describe("describe", () => {
         expect(text.task.length).toBeGreaterThan(40);
         expect(text.solution.length).toBeGreaterThan(20);
       }
+  });
+});
+
+describe("zweig and ziel: reasons", () => {
+  it("names the pair, and never the number of the battery", () => {
+    for (const seed of TASKS) {
+      const z = generate(seed, { art: "zweig" }) as ZweigTask;
+      const alone = naiv(z) as boolean[];
+      if (!check(z, alone)) expect(reason(z, alone, props("zweig"))).toBe(texts.whyPair);
+      expect(reason(z, [true, true, true, true], props("zweig"))).toBe(z.lit.every(Boolean) ? undefined : texts.whyAll);
+      const t = generate(seed, { art: "ziel" }) as ZielTask;
+      expect(reason(t, wrong(t), props("ziel"))).toBe(texts.whyTurn);
+    }
+  });
+  it("demo runs only through the open ways", () => {
+    for (const seed of TASKS) {
+      const z = generate(seed, { art: "zweig" }) as ZweigTask;
+      const open = new Set(zweigLeds(z.pair).flatMap((l, i) => (z.lit[i] ? [l.x] : [])));
+      expect(demo(z)).toHaveLength(2 + open.size);
+    }
   });
 });
 

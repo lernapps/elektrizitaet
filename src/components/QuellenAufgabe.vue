@@ -3,6 +3,8 @@
 // the answer; "Prüfen", the feedback and "Neue Aufgabe" come from the explainer. The logic is in QuellenAufgabe.ts.
 //  - art "led": four LEDs between two wires and a source; the learner says for each LED whether it lights.
 //  - art "kette": cells in a row; the learner chooses the voltage between the free ends.
+//  - art "zweig": three ways between two wires, one with two LEDs one above the other; for each LED whether it lights.
+//  - art "ziel": four batteries in a row; the learner picks the one to turn around for the target voltage.
 // After "Prüfen" with a right answer the LED picture runs: beads in the wires, rays at the lit LEDs. A wrong answer shows
 // nothing more than the feedback of the explainer.
 import { computed, ref, watch } from "vue";
@@ -10,7 +12,20 @@ import Bauteil from "./Bauteil.vue";
 import Leitung from "./Leitung.vue";
 import { SPAN, pfeil } from "./Bauteil.ts";
 import { fill, fmt } from "./Fluss.ts";
-import { LED_X, check, demo, generate, type Answer, type Art, type KetteTask, type LedTask } from "./QuellenAufgabe.ts";
+import {
+  LED_X,
+  WAY_X,
+  check,
+  demo,
+  generate,
+  zweigLeds,
+  type Answer,
+  type Art,
+  type KetteTask,
+  type LedTask,
+  type ZielTask,
+  type ZweigTask,
+} from "./QuellenAufgabe.ts";
 import { pathOf } from "./Quellen.ts";
 
 interface Texts {
@@ -37,9 +52,17 @@ interface Texts {
   whyOrientation: string;
   pause: string;
   resume: string;
+  /** zweig and ziel */
+  boardZweig: string;
+  ways: string;
+  whyPair: string;
+  answerZiel: string;
+  boardZiel: string;
+  battery: string;
+  whyTurn: string;
 }
 const props = defineProps<{
-  art: "led" | "kette";
+  art: "led" | "kette" | "zweig" | "ziel";
   seed: number;
   texts: Texts;
   /** Whether the explainer checked the answer that stands now. */
@@ -50,12 +73,18 @@ const emit = defineEmits<{ answer: [Answer | undefined] }>();
 const task = computed(() => generate(props.seed, { art: props.art as Art }));
 const led = computed(() => task.value as LedTask);
 const kette = computed(() => task.value as KetteTask);
+const zweig = computed(() => task.value as ZweigTask);
+const ziel = computed(() => task.value as ZielTask);
+const taskText = computed(() =>
+  props.art === "ziel" ? fill(props.texts.task, { T: fmt(ziel.value.target, 1, sep.value) }) : props.texts.task,
+);
+const lights4 = computed(() => props.art === "led" || props.art === "zweig");
 const sep = computed(() => props.texts.decimal);
 
 const paused = ref(false);
 const lights = ref<boolean[]>([false, false, false, false]);
 const chosen = ref<number | undefined>(undefined);
-const answer = computed<Answer | undefined>(() => (props.art === "led" ? undefined : chosen.value));
+const answer = computed<Answer | undefined>(() => (lights4.value ? undefined : chosen.value));
 function clear() {
   lights.value = [false, false, false, false];
   chosen.value = undefined;
@@ -75,11 +104,13 @@ function choose(v: number) {
 // the picture runs only after a right answer
 const right = computed(() => {
   if (!props.checked) return false;
-  return props.art === "led"
+  return lights4.value
     ? check(task.value, lights.value)
     : answer.value !== undefined && check(task.value, answer.value);
 });
-const running = computed(() => (right.value && props.art === "led" ? demo(led.value) : []));
+const running = computed(() =>
+  right.value && props.art === "led" ? demo(led.value) : right.value && props.art === "zweig" ? demo(zweig.value) : [],
+);
 const wires = computed(() =>
   running.value.map((p) => ({
     d: pathOf(p),
@@ -101,14 +132,37 @@ const links = computed(() => {
   const xs = [14, ...centres.value.flatMap((c) => [c - SPAN, c + SPAN]), 346];
   return Array.from({ length: xs.length / 2 }, (_, i) => `M${xs[2 * i]} 70H${xs[2 * i + 1]}`).join("");
 });
+// zweig: the LEDs on their ways, the board described for a screen reader
+const zweigPlaces = computed(() => zweigLeds(zweig.value.pair));
+const boardZweig = computed(() => {
+  const t = zweig.value;
+  const parts = t.triangles.map((d, i) => `${ledLabel(i)}: ${d === 1 ? props.texts.down : props.texts.up}`);
+  const ways = fill(props.texts.ways, { n: String(t.pair + 1) });
+  return `${props.texts.boardZweig} ${t.plus === 1 ? props.texts.plateTop : props.texts.plateBottom} ${ways} ${parts.join("; ")}`;
+});
+const zweigWires = computed(() => {
+  const ways = WAY_X.map((x) => `M${x} 40V240`).join("");
+  return `M50 111V40H${WAY_X[2]}V240H50V149${ways}`;
+});
+
+// ziel: four batteries in a row
+const ZIEL_X = [60, 140, 220, 300];
+const zielLinks = computed(() => {
+  const xs = [14, ...ZIEL_X.flatMap((c) => [c - SPAN, c + SPAN]), 346];
+  return Array.from({ length: xs.length / 2 }, (_, i) => `M${xs[2 * i]} 70H${xs[2 * i + 1]}`).join("");
+});
 const cellLabel = (c: { volts: number; plus: 1 | -1 }) =>
   fill(props.texts.cell, { v: fmt(c.volts, 1, sep.value), side: c.plus === 1 ? props.texts.right : props.texts.left });
 const boardKette = computed(() => `${props.texts.boardKette} ${kette.value.cells.map(cellLabel).join("; ")}`);
+const boardZiel = computed(
+  () =>
+    `${props.texts.boardZiel} ${ziel.value.cells.map((c, i) => `${props.texts.battery} ${i + 1}: ${cellLabel(c)}`).join("; ")}`,
+);
 </script>
 
 <template>
   <div class="qa">
-    <p>{{ texts.task }}</p>
+    <p>{{ taskText }}</p>
 
     <template v-if="art === 'led'">
       <svg viewBox="0 0 360 260" role="img" :aria-label="boardLed" focusable="false" :class="{ angehalten: paused }">
@@ -137,6 +191,57 @@ const boardKette = computed(() => `${props.texts.boardKette} ${kette.value.cells
           {{ ledLabel(i) }}: {{ lights[i] ? texts.lit : texts.dark }}
         </button>
       </div>
+    </template>
+
+    <template v-else-if="art === 'zweig'">
+      <svg viewBox="0 0 360 260" role="img" :aria-label="boardZweig" focusable="false" :class="{ angehalten: paused }">
+        <path class="draht" :d="zweigWires" />
+        <Leitung v-for="(w, i) in wires" :key="i" v-bind="w" />
+        <Bauteil art="zelle" :x="50" :y="130" :senkrecht="true" :richtung="zweig.plus === 1 ? -1 : 1" :hell="0" />
+        <text x="22" :y="zweig.plus === 1 ? 118 : 154" text-anchor="end">+</text>
+        <g v-for="(l, i) in zweigPlaces" :key="i">
+          <Bauteil
+            art="led"
+            :x="l.x"
+            :y="l.y"
+            :senkrecht="true"
+            :richtung="zweig.triangles[i]!"
+            :hell="right && zweig.lit[i] ? 1 : 0"
+          />
+          <text :x="l.x + 18" :y="l.y + 5">{{ ledLabel(i) }}</text>
+        </g>
+      </svg>
+      <div v-if="wires.length > 0" class="qa-bar">
+        <button type="button" :aria-pressed="paused" @click="paused = !paused">
+          {{ paused ? texts.resume : texts.pause }}
+        </button>
+      </div>
+      <div class="qa-bar" role="group" :aria-label="texts.answerLed">
+        <button v-for="i in [0, 1, 2, 3]" :key="i" type="button" :aria-pressed="lights[i]" @click="toggle(i)">
+          {{ ledLabel(i) }}: {{ lights[i] ? texts.lit : texts.dark }}
+        </button>
+      </div>
+    </template>
+
+    <template v-else-if="art === 'ziel'">
+      <svg viewBox="0 0 360 120" role="img" :aria-label="boardZiel" focusable="false">
+        <path class="draht" :d="zielLinks" />
+        <circle cx="14" cy="70" r="5" class="ende" />
+        <circle cx="346" cy="70" r="5" class="ende" />
+        <g v-for="(c, i) in ziel.cells" :key="i">
+          <Bauteil art="zelle" :x="ZIEL_X[i]!" :y="70" :senkrecht="false" :richtung="c.plus" :hell="0" />
+          <text :x="ZIEL_X[i]! + 13 * c.plus" y="48" text-anchor="middle">+</text>
+          <text :x="ZIEL_X[i]!" y="26" text-anchor="middle">{{ fmt(c.volts, 1, sep) }} V</text>
+          <text :x="ZIEL_X[i]!" y="110" text-anchor="middle" class="nummer">{{ i + 1 }}</text>
+        </g>
+      </svg>
+      <fieldset class="qa-wahl">
+        <legend>{{ texts.answerZiel }}</legend>
+        <label v-for="n in [1, 2, 3, 4]" :key="n">
+          <input type="radio" name="quellen-ziel" :checked="chosen === n" @change="choose(n)" />
+          <span>{{ texts.battery }} {{ n }}</span>
+        </label>
+      </fieldset>
     </template>
 
     <template v-else>
@@ -191,6 +296,9 @@ text {
   fill: var(--page-text);
   font-size: 14px;
   font-family: inherit;
+}
+.nummer {
+  font-weight: bold;
 }
 .qa-bar {
   display: flex;
