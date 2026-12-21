@@ -194,8 +194,8 @@ blocks:
               de: Der Strom fließt. Lies am Zeiger ab, wie viel das Amperemeter zeigt.
               en: The current flows. Read off the needle how much the ammeter shows.
             needle:
-              de: Der Zeiger steht bei {v}.
-              en: The needle stands at {v}.
+              de: Der Zeiger steht bei {v}. Die Skala geht von 0 bis {max}, ein Strich sind {step}.
+              en: The needle stands at {v}. The scale runs from 0 to {max}, one mark is {step}.
             noAmmeter:
               de: Noch kein Amperemeter eingebaut.
               en: No ammeter built in yet.

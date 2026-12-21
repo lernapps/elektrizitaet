@@ -56,7 +56,13 @@ const sep = computed(() => props.texts.decimal);
 const range = computed(() => dial(task.value.volts));
 const needleAt = computed(() => (powered.value && shown.value !== null ? shown.value : 0));
 const needleText = computed(() =>
-  powered.value && shown.value !== null ? fill(props.texts.needle, { v: `${fmt(shown.value, 2, sep.value)} V` }) : "",
+  powered.value && shown.value !== null
+    ? fill(props.texts.needle, {
+        v: `${fmt(shown.value, 2, sep.value)} V`,
+        max: `${fmt(range.value.max, 2, sep.value)} V`,
+        step: `${fmt(range.value.step, 2, sep.value)} V`,
+      })
+    : "",
 );
 
 // A wire is the redder the higher its voltage against the minus pole, the bluer the lower.

@@ -15,6 +15,8 @@ import { branches, check, generate, parse, unit, type Answer } from "./Schaltung
 interface Texts {
   board: string;
   prediction: string;
+  /** For a screen reader, once the circuit is on: where the needle stands and the scale, with {v}, {max}, {step}. */
+  needle: string;
   on: string;
   off: string;
   taskReiheStrom: string;
@@ -56,6 +58,15 @@ const scale = computed(() => (series.value ? volts.value / 20 : (2 * volts.value
 // Without current the circuit is switched off: no dots, the needle at zero.
 const flowOf = (x: number) => (on.value ? x : 0);
 const shown = computed(() => (on.value ? task.value.value : 0));
+const needleText = computed(() =>
+  on.value
+    ? fill(props.texts.needle, {
+        v: `${fmt(shown.value, 3, sep.value)} ${meterUnit.value}`,
+        max: `${fmt(range.value.max, 2, sep.value)} ${meterUnit.value}`,
+        step: `${fmt(range.value.step, 2, sep.value)} ${meterUnit.value}`,
+      })
+    : "",
+);
 const meterUnit = computed(() => (task.value.kind === "reihe-spannung" ? "V" : "A"));
 const range = computed(() => dial(task.value.kind === "reihe-spannung" ? volts.value : scale.value));
 const named = computed(() => parse(typed.value));
@@ -176,7 +187,9 @@ watch(
       {{ label }}
       <input v-model="typed" type="text" inputmode="decimal" size="8" :disabled="on" />
     </label>
-    <p role="status">{{ on ? texts.on : texts.off }}</p>
+    <p role="status">
+      {{ on ? texts.on : texts.off }} <span class="sv-sr">{{ needleText }}</span>
+    </p>
     <div class="sv-bar">
       <button type="button" @click="reset()">{{ texts.reset }}</button>
     </div>
@@ -207,6 +220,14 @@ watch(
 .sv-text {
   fill: var(--page-text);
   font-size: 14px;
+}
+.sv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .sv-fett {
   font-weight: bold;

@@ -154,6 +154,9 @@ blocks:
             board:
               de: Stromkreis mit zwei Widerständen und einem Messgerät
               en: Circuit with two resistors and a meter
+            needle:
+              de: Der Zeiger steht bei {v}. Die Skala geht von 0 bis {max}, ein Strich sind {step}.
+              en: The needle stands at {v}. The scale runs from 0 to {max}, one mark is {step}.
             prediction:
               de: Deine Vorhersage
               en: Your prediction

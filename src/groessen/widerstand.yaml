@@ -160,8 +160,8 @@ blocks:
               de: Der Draht ist {L} m lang und {A} mm² dick, die Batterie hat {V} V.
               en: The wire is {L} m long and {A} mm² thick, the battery has {V} V.
             needle:
-              de: Der Zeiger des Amperemeters steht bei {v}.
-              en: The needle of the ammeter stands at {v}.
+              de: Der Zeiger des Amperemeters steht bei {v}. Die Skala geht von 0 bis {max}, ein Strich sind {step}.
+              en: The needle of the ammeter stands at {v}. The scale runs from 0 to {max}, one mark is {step}.
             hint:
               de: Verändere Länge und Dicke mit den Reglern. Beobachte die Punkte im Draht und das Amperemeter.
               en: Change the length and thickness with the sliders. Watch the dots in the wire and the ammeter.

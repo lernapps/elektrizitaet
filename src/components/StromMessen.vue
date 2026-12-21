@@ -89,7 +89,11 @@ const readingText = computed(() =>
 );
 const needleText = computed(() =>
   powered.value && reading.value.ammeter !== null
-    ? fill(props.texts.needle, { v: `${fmt(reading.value.ammeter, 3, sep.value)} A` })
+    ? fill(props.texts.needle, {
+        v: `${fmt(reading.value.ammeter, 3, sep.value)} A`,
+        max: `${fmt(range.value.max, 2, sep.value)} A`,
+        step: `${fmt(range.value.step, 2, sep.value)} A`,
+      })
     : "",
 );
 // The answer: the place and the resistor, given when the learner changes either; none again after "Zurücksetzen".

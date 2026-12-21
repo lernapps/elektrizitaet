@@ -167,8 +167,8 @@ blocks:
               de: "Der Widerstand ist (in Ω):"
               en: "The resistance is (in Ω):"
             needles:
-              de: Das Voltmeter zeigt {u}, das Amperemeter {i}.
-              en: The voltmeter shows {u}, the ammeter {i}.
+              de: Das Voltmeter zeigt {u}, das Amperemeter {i}. Seine Skala geht von 0 bis {imax}, ein Strich sind {istep}.
+              en: The voltmeter shows {u}, the ammeter {i}. Its scale runs from 0 to {imax}, one mark is {istep}.
             hint:
               de: Stelle verschiedene Spannungen ein und setze jeweils einen Messpunkt. Die Punkte zeigen dir, wie der
                 Strom von der Spannung abhängt.

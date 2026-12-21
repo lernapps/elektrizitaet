@@ -90,6 +90,8 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 
 ### Answers
 
+- Checkpoint Musterseite: „Ja, die anderen Kapitel folgen diesem Muster. Pflicht: Messwert und Skala als visuell versteckter Text für Screenreader bei jedem Skalenzeiger, ebenso Batteriespannungen in `ziel` und die LED-Schaltung in `zweig`. Rest per Ausschluss (sq-einstellbar, sq-steckdose) mit Begründung in Ordnung.“ (Orchestrator)
+
 - Auftrag des Orchestrators (für den Owner, autonomes Arbeiten): Runde 2 mit fünf Punkten; Punkte 2 bis 4 für die ganze App, schwerere
   Übungen nur auf den 2 Seiten aus PR #105 und wo der Laientest „ohne die Seite lösbar“ meldet. IDs, URLs, Tutorregeln unverändert. Kein Folge-Issue.
 

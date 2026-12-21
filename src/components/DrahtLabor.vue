@@ -38,7 +38,13 @@ const start = computed(() => current(task.value.length, task.value.tenths));
 const now = computed(() => current(length.value, tenths.value));
 const scale = current(LENGTHS[0]!, TENTHS[TENTHS.length - 1]!);
 const range = dial(scale);
-const needleText = computed(() => fill(props.texts.needle, { v: `${fmt(now.value, 2, sep.value)} A` }));
+const needleText = computed(() =>
+  fill(props.texts.needle, {
+    v: `${fmt(now.value, 2, sep.value)} A`,
+    max: `${fmt(range.max, 2, sep.value)} A`,
+    step: `${fmt(range.step, 2, sep.value)} A`,
+  }),
+);
 
 // The wire is as long and as thick as the learner sets it: 30 units per metre, 6 units per tenth of a square millimetre.
 const wire = computed(() => ({ width: 30 * length.value, height: 6 * tenths.value + 6 }));

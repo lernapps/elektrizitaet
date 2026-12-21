@@ -48,6 +48,8 @@ const needleText = computed(() =>
   fill(props.texts.needles, {
     u: `${fmt(now.value.volts, 1, sep.value)} V`,
     i: `${fmt(now.value.amps, 3, sep.value)} A`,
+    imax: `${fmt(ampRange.value.max, 2, sep.value)} A`,
+    istep: `${fmt(ampRange.value.step, 2, sep.value)} A`,
   }),
 );
 const named = computed(() => readNumber(typed.value) ?? null);
