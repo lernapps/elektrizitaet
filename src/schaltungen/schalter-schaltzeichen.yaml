@@ -206,6 +206,31 @@ blocks:
               de: Elektrischer Schalter (Wikipedia)
               en: Elektrischer Schalter (German Wikipedia)
             url: https://de.wikipedia.org/wiki/Elektrischer_Schalter
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, du baust mit einem Baukasten aus dem Physikraum: Auf einem Brett liegen eine Batterie und Kabel, und
+            an einigen Stellen ist noch Platz für ein Bauteil. Bevor du den Strom einschaltest, überlegst du, wohin die Lampe und
+            der Schalter müssen.
+
+            **Das siehst du:** den Schaltplan auf dem Brett, links die Batterie mit + und 4,5 V, gestrichelte Kästen sind freie
+            Plätze. Ein leerer Platz ist einfach ein Stück Kabel. Wenn Strom fließt, laufen Punkte mit Pfeilspitzen durch die
+            Leitungen, und eine leuchtende Lampe wird gelb.
+
+            **Das bedienst du:** Wähle oben ein Bauteil und tippe auf einen Platz. Mit „Strom einschalten“ testest du: Jetzt legst
+            du Schalter um und schraubst Lampen heraus. Zum Umbauen schaltest du den Strom wieder aus. „Prüfen“ testet alle
+            Schalterstellungen auf einmal.
+          en: >-
+            Imagine you are building with a kit from the physics room: a battery and wires lie on a board, and there is still
+            room for a part in some places. Before you switch the current on, you think about where the lamp and the switch
+            must go.
+
+            **What you see:** the circuit diagram on the board, on the left the battery with + and 4.5 V; dashed boxes are free
+            places. An empty place is simply a piece of wire. When current flows, dots with arrowheads run through the wires,
+            and a lamp that shines turns yellow.
+
+            **What you do:** choose a part at the top and tap a place. With “Switch the power on” you test: now you flip
+            switches and unscrew lamps. To rebuild, you switch the power off again. “Check” tests all switch positions at once.
       - type: vue-component
         component: SchaltungBauen
         props:
