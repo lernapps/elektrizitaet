@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: explore
+phase: plan
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -79,8 +79,9 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 - [x] Write under "Notes" the didactic approach per competency and the scope (in, out, data range).
 - [x] The increment needs a kind of content the guide does not cover (a new page structure, screen, component or kind
       of exercise): load skills `lernapps-explainer-design` and `lernapps-exercise-patterns`. Else skip this task.
-- [ ] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
+- [x] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
       scope, every "(guess)", the sources and what is unchecked. Stop and wait. Changes: change them, then ask again.
+      Creator: Ja, weiter zum Plan. Skalenzeiger ohne Digitalzahl überall; Perlen mit Pfeilspitze, sie heißen Strom, nie Elektronen, Richtung = technische Stromrichtung (von + nach −), kein Satz darf den Elektronen von − nach + der App 9-10 widersprechen; Batterie als Schaltzeichen mit Spannung, Quellen behält den Kasten; Geschichten ja, Wasseruhr gut; IDs, URLs, Tutorregeln, Übungs-IDs bleiben. (Orchestrator)
 
 ### Answers
 
@@ -96,24 +97,33 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 
 ### Tasks
 
-- [ ] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
+- [x] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
       order, one call each: `npx --no -- lernapps plan add --at slices "<task>"`. Say in each which sub-agent may
       write it in parallel, if any.
-- [ ] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
+- [x] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
       `lernapps-explainer-design` says, and say why the guide's patterns do not fit.
-- [ ] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
-- [ ] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
+- [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
+- [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
 - [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
 
 ### Content method
 
-<!-- One line each: the guide's patterns, figures and components used, and where; anything new, what it does and
-cannot. Something new goes into the guide in the slice that adds it. -->
-<!-- An explainer: per figure, model and component its learning action in two to four sentences
-(`explainer-representation-explained`); per page its prerequisites the app does not practise, and which get a recap
-page, which a link. -->
+- Muster bleiben die des Leitfadens (Einordnen, Vorhersagen, Beurteilen, Rechnen, Sehen und messen, Bauen, Quellen/Richtung/Wechselstrom).
+- Neu, Muster „Ablesen und deuten“ und „Anwenden“: `QuellenAufgabe` Art `zweig` (LEDs hintereinander) und `ziel` (welche Batterie
+  umdrehen), `WechselAufgabe` Art `frequenz` (Frequenz an der Kurve ablesen), `generated` `gw-frequenz`. Skizzen:
+  `.vibe/sketches/runde-2-neue-arten.md`. Jede neue Art bekommt vorher einen kurzen Block auf der Seite, der den Gedanken lehrt.
+- Einführung je Komponente: ein `text`-Block direkt vor der ersten Nutzung: „Stell dir vor …“ (Lage), dann „Das siehst du: …“ und
+  „Das bedienst du: …“. Der bisherige „So geht es“-Text in der Komponente wird gekürzt, nichts doppelt.
+- Gemeinsames Aussehen: ein Messgerät (`Skalenzeiger`), ein Strombild (Perlen mit Pfeilspitze, „Strom“, technische Stromrichtung von +
+  nach −), eine Batterie (Schaltzeichen, + an der langen dünnen Platte, Spannung daneben), gleiche Knöpfe („Strom einschalten“,
+  „Strom ausschalten“, „Neu anfangen“, „Anhalten“, „Fortsetzen“).
+- Kann nicht: Elektronen (kommen erst in 9-10, kein Satz widerspricht der Elektronenbewegung von − nach +), Innenwiderstand,
+  Frequenzen über 1,5 Hz in Bewegung.
+- Lernhandlung je neuer Art: `zweig` – den Weg des Stroms durch einen ganzen Zweig verfolgen und sehen, dass eine sperrende LED den
+  Zweig sperrt. `ziel` – das Verfahren der Seite rückwärts anwenden: probieren, welche Umkehr die Zielspannung gibt. `frequenz` – an der
+  Zeitachse ganze Wellen zählen und durch die Zeit teilen. Voraussetzungen: alle auf der Seite selbst; keine neue Wiederholseite.
 
 ## Code
 
@@ -134,7 +144,15 @@ page, which a link. -->
       skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-<!-- tasks: slices: one per competency, as written in Plan -->
+- [ ] Slice 1 (ich, allein, vor allen anderen): gemeinsames Aussehen. Fluss zeichnet Perlen mit Pfeilspitze wie Leitung (Farben der Seite); StromMessen, SpannungMessen, DrahtLabor, OhmLabor, SchaltungVorhersage messen mit Skalenzeiger statt Zeiger (keine Digitalzahl; Zeiger.vue/.ts entfernt); Batterie überall Schaltzeichen mit + und Spannung, SchaltungBauen ohne das Wort Batterie; naiv() in jeder angefassten Logik mit Test; 360 px mit 5 Seeds.
+- [ ] Slice 2 (ich): Kapitel stromkreis. spannungsquellen: Geschichte vor Quellen und vor QuellenAufgabe; neue Arten QuellenAufgabe zweig (zwei LEDs hintereinander in einem Zweig) und ziel (welche Batterie umdrehen für eine Zielspannung), dazu je ein kurzer Block auf der Seite, der den Gedanken lehrt; Übungs-IDs bleiben. Danach Laientest und Fachprüfung des Kapitels (fremde Sub-Agenten), Funde beheben.
+- [ ] Slice 3 (ich): Kapitel schaltungen. Geschichte vor SchaltungBauen auf schalter-schaltzeichen, spätere Seiten nur Aufgabe; Laientest des Kapitels, Funde beheben.
+- [ ] Slice 4 (ich): Kapitel alltag. Keine Komponente; Laientest des Kapitels, was ohne Seite lösbar ist, wird schwerer oder fliegt raus.
+- [ ] Slice 5 (ich): Kapitel groessen. Geschichten vor StromMessen (Wasseruhr), SpannungMessen, DrahtLabor, OhmLabor; Laientest nach stromstaerke, dann übrige Seiten, Funde beheben.
+- [ ] Slice 6 (ich): Kapitel schaltungen-messen. Geschichte vor SchaltungVorhersage auf reihenschaltung; Laientest des Kapitels, Funde beheben.
+- [ ] Slice 7 (ich): Kapitel wechselstrom. Geschichten vor WechselLabor und WechselAufgabe; neue Art WechselAufgabe frequenz (Frequenz an der Zeitachse der Kurve ablesen) und generated gw-frequenz (Frequenz aus Richtungswechseln und Zeit) mit naiven Lösern; Laientest und Fachprüfung, Funde beheben.
+- [ ] Slice 8 (ich): Liste je Komponente in app-content (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung); Prüfung „nichts Ungenutztes“ je Komponente durch einen fremden Sub-Agenten; alter localStorage-Stand bricht keine Seite; Bericht Runde 2 in .vibe/laientest.md.
+<!-- tasks: slices (8 added): one per competency, as written in Plan -->
 - [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
 - [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
