@@ -247,6 +247,10 @@ const boardFrequenz = computed(() =>
         />
         <Bauteil v-else art="wechsel" :x="50" :y="95" :senkrecht="true" :richtung="1" :hell="0" />
         <text v-if="leds.alternating" x="6" y="66">{{ sourceShort }}</text>
+        <template v-else>
+          <text x="6" y="66">{{ fmt(4.5, 1, sep) }} V</text>
+          <text x="26" :y="leds.sign === 1 ? 93 : 113" text-anchor="end" class="plus">+</text>
+        </template>
         <Bauteil art="led" :x="A_X" :y="95" :senkrecht="true" :richtung="leds.triangles[0]" :hell="level(0)" />
         <Bauteil art="led" :x="B_X" :y="95" :senkrecht="true" :richtung="leds.triangles[1]" :hell="level(1)" />
         <text :x="A_X + 12" y="62">{{ ledLabel(0) }}</text>
@@ -353,6 +357,10 @@ text {
   fill: var(--page-text);
   font-size: 14px;
   font-family: inherit;
+}
+.plus {
+  font-size: 18px;
+  font-weight: bold;
 }
 .fett {
   font-weight: bold;

@@ -59,11 +59,11 @@ blocks:
               de: |
                 Die Lücke im Stromkreis heißt **Prüfstrecke**. Leuchtet die Lampe, wenn der Gegenstand beide Kabelenden
                 berührt, ist der Stoff zwischen den Enden ein Leiter. Bleibt sie dunkel, ist es ein Nichtleiter. Achte
-                darauf, welcher Teil des Gegenstands die Enden berührt: Bei einem Bleistift ist außen Holz, innen die Mine.
+                darauf, welcher Stoff die beiden Enden berührt: Nur über ihn sagt die Lampe etwas.
               en: |
                 The gap in the circuit is called a **test gap**. If the lamp lights when the object touches both wire ends,
                 the material between the ends is a conductor. If it stays dark, it is an insulator. Watch which part of the
-                object touches the ends: a pencil has wood outside and the lead inside.
+                material touches both ends: the lamp tells you only about that one.
       - type: table
         caption:
           de: Ergebnisse an der Prüfstrecke
@@ -89,8 +89,8 @@ blocks:
               en: lights dimly
           - - de: Leitungswasser
               en: Tap water
-            - de: "bleibt fast dunkel, ein Messgerät zeigt aber einen kleinen Strom"
-              en: "stays almost dark, but a meter shows a small current"
+            - de: "bleibt dunkel, aber ein wenig Strom fließt"
+              en: "stays dark, but a little current flows"
           - - de: destilliertes (ganz reines) Wasser
               en: distilled (very pure) water
             - de: bleibt dunkel, fast kein Strom
@@ -107,12 +107,14 @@ blocks:
           - type: text
             text:
               de: |
-                Leitungswasser und Salzwasser leiten den Strom, weil Salze darin gelöst sind. Ganz reines, destilliertes
-                Wasser hat keine Salze und leitet kaum. Deshalb sind nasse Hände und Strom eine gefährliche Mischung. Mehr
-                dazu auf der Seite [Sicherheit](/alltag/sicherheit/).
+                Leitungswasser und Salzwasser leiten den Strom, weil Salze darin gelöst sind, zum Beispiel Kochsalz. Leitungswasser
+                leitet schwach: Mit einer Batterie leuchtet die Lampe nicht, an der Steckdose mit viel höherer Spannung fließt aber
+                genug Strom, um dich zu verletzen. Ganz reines, destilliertes Wasser hat keine Salze und leitet kaum. Deshalb sind
+                nasse Hände und Strom eine gefährliche Mischung. Mehr dazu auf der Seite [Sicherheit](/alltag/sicherheit/).
               en: |
-                Tap water and salt water conduct electricity because salts are dissolved in them. Very pure, distilled water
-                has no salts and hardly conducts. That is why wet hands and electricity are a dangerous mix. More on the page
+                Tap water and salt water conduct electricity because salts are dissolved in them, for example table salt. Tap
+                water conducts weakly: with a battery the lamp does not light, but at the socket, with a much higher voltage, enough
+                current flows to hurt you. Very pure, distilled water has no salts and hardly conducts. That is why wet hands and electricity are a dangerous mix. More on the page
                 [Staying safe](/alltag/sicherheit/).
   - type: section
     id: beispiel

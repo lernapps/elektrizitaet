@@ -40,6 +40,7 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 - Musterseite = `stromkreis/spannungsquellen` nach Slice 1 und 2, mit Laientest und Screenshots (360 px, Desktop), Checkpoint vor Slice 3. Orchestrator.
 - Slice 1 ändert nur Darstellung und Texte der fünf Messkomponenten, nicht `generate`/`check`: deren Generatoren gelten als nicht angefasst, also kein neuer naiver Löser dort (Bericht nennt es). (guess)
 - `scope`: keines, wie bisher; Runde 2 ändert den Umfang der App nicht.
+- Nachträge des Orchestrators: generierte Auswahl braucht mindestens 4 etwa gleich oft richtige Antworten (sonst Zahl, Reihenfolge oder Auswahl aus mehreren Teilen); Rückmeldung nennt den Gedanken der Seite, nie die Gegenantwort; Hinweise nennen Abschnitte mit echtem Titel; Zahlenfelder lesen „6 e“, „+6“, „−2“, Komma; Zuordnungen bei 360 px ansehen, rechte Seiten kurz.
 - Ein Messgerät für die ganze App: `Skalenzeiger` (Zeiger und Skala, keine Zahl). `Zeiger.vue` mit Digitalanzeige fällt weg. Regel „Messgeräte“ der Runde 2.
 - Eine Strom-Darstellung: Perlen mit Pfeilspitze (wie `Leitung`), auch in `Fluss` (älteres Orange ohne Pfeil fällt weg). (guess)
 - Die Batterie heißt in jeder Zeichnung gleich: Schaltzeichen mit + an der langen Platte und ihre Spannung daneben („4,5 V“), nicht das Wort „Batterie“. (guess)

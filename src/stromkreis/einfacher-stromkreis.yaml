@@ -74,17 +74,28 @@ blocks:
           - type: text
             text:
               de: |
-                Eine Glühlampe hat zwei Anschlüsse: den **Fußkontakt** ganz unten und das **Gewinde** an der Seite. Innen
+                In Taschenlampen und im Physikraum gibt es oft noch Glühlampen: In ihnen leuchtet ein dünner, heißer Draht. Eine
+                Glühlampe hat zwei Anschlüsse: den **Fußkontakt** ganz unten und das **Gewinde** an der Seite. Innen
                 führt der Glühdraht vom einen zum anderen. Damit Strom durch den Glühdraht fließt, muss ein Kabel vom einen
                 Pol der Batterie zum einen Anschluss führen und ein zweites Kabel vom anderen Anschluss zum anderen Pol. Ein
                 Kabel allein reicht nie. Führen beide Kabel an denselben Anschluss oder an denselben Pol, fließt kein Strom
                 durch den Glühdraht, und die Lampe bleibt dunkel.
               en: |
-                A bulb has two contacts: the **foot contact** at the very bottom and the **screw thread** at the side. Inside,
+                Torches and physics rooms often still have bulbs in which a thin, hot wire glows. A bulb has two contacts: the **foot contact** at the very bottom and the **screw thread** at the side. Inside,
                 the filament runs from one to the other. For current to flow through the filament, one wire must lead from one
                 pole of the battery to one contact and a second wire from the other contact to the other pole. One wire alone
                 is never enough. If both wires lead to the same contact or to the same pole, no current flows through the
                 filament and the lamp stays dark.
+          - type: figure
+            image: images/gluehlampe.svg
+            source: https://github.com/lernapps/elektrizitaet
+            licence: CC0-1.0
+            alt:
+              de: Eine Glühlampe von der Seite. Oben ein runder Glaskolben mit einem Draht darin, darunter ein Sockel mit Rillen und ganz unten ein kleiner Knopf. Gestrichelt führt ein Draht zu den Rillen, der andere zum Knopf.
+              en: A bulb from the side. At the top a round glass bulb with a wire inside, below it a base with grooves and at the very bottom a small button. Dashed, one wire leads to the grooves, the other to the button.
+            caption:
+              de: "Innen ist ein Ende des Glühdrahts mit dem Gewinde verbunden, das andere mit dem Fußkontakt. Beschriftung: 1 Glaskolben, 2 Glühdraht, 3 Gewinde, 4 Fußkontakt."
+              en: "Inside, one end of the filament is joined to the screw thread, the other to the foot contact. Labels: 1 glass bulb, 2 filament, 3 screw thread, 4 foot contact."
       - type: note
         title:
           de: Unterbrochen heißt dunkel
@@ -131,33 +142,33 @@ blocks:
           en: Four children each connect a bulb to a battery. Whose lamp lights?
         options:
           - text:
-              de: "Anna: ein Kabel vom Pluspol zum Fußkontakt, sonst nichts."
-              en: "Anna: one wire from the positive terminal to the foot contact, nothing else."
+              de: "Anna: ein Kabel vom Pluspol und eins vom Minuspol, beide an den Fußkontakt."
+              en: "Anna: one wire from the plus pole and one from the minus pole, both to the foot contact."
             correct: false
             info:
-              de: Mit einem Kabel gibt es keinen Weg zurück zur Batterie. Der Kreis ist nicht geschlossen.
-              en: With one wire there is no way back to the battery. The circuit is not closed.
+              de: Der Strom kommt am Fußkontakt gleich zurück und fließt nicht durch den Glühdraht. Die Lampe bleibt dunkel.
+              en: The current comes straight back at the foot contact and does not flow through the filament. The lamp stays dark.
           - text:
-              de: "Ben: je ein Kabel von beiden Polen, beide an das Gewinde."
-              en: "Ben: one wire from each pole, both to the screw thread."
+              de: "Ben: ein Kabel vom Pluspol zum Gewinde, eins vom Pluspol zum Fußkontakt."
+              en: "Ben: one wire from the plus pole to the thread, one from the plus pole to the foot contact."
             correct: false
             info:
-              de: Der Strom kommt über das Gewinde gleich zurück und fließt nicht durch den Glühdraht. Die Lampe bleibt dunkel.
-              en: The current comes straight back over the thread and does not flow through the filament. The lamp stays dark.
+              de: Beide Kabel kommen vom selben Pol. Es gibt keinen Weg zum Minuspol, also fließt kein Strom.
+              en: Both wires come from the same pole. There is no way to the minus pole, so no current flows.
           - text:
               de: "Cem: ein Kabel vom Pluspol zum Fußkontakt, eins vom Gewinde zum Minuspol."
-              en: "Cem: one wire from the positive terminal to the foot contact, one from the thread to the negative terminal."
+              en: "Cem: one wire from the plus pole to the foot contact, one from the thread to the minus pole."
             correct: true
             info:
               de: Der Strom fließt vom einen Pol durch den Glühdraht zum anderen Pol. Der Kreis ist geschlossen.
               en: The current flows from one pole through the filament to the other pole. The circuit is closed.
           - text:
-              de: "Dana: zwei Kabel vom Pluspol, eins zum Fußkontakt, eins zum Gewinde."
-              en: "Dana: two wires from the positive terminal, one to the foot contact, one to the thread."
+              de: "Dana: ein Kabel vom Pluspol und eins vom Minuspol, beide an das Gewinde."
+              en: "Dana: one wire from the plus pole and one from the minus pole, both to the thread."
             correct: false
             info:
-              de: Beide Kabel kommen vom selben Pol. Es gibt keinen Weg zum Minuspol, also fließt kein Strom.
-              en: Both wires come from the same pole. There is no way to the negative terminal, so no current flows.
+              de: Der Strom kommt über das Gewinde gleich zurück und fließt nicht durch den Glühdraht. Die Lampe bleibt dunkel.
+              en: The current comes straight back over the thread and does not flow through the filament. The lamp stays dark.
         explanation:
           de: Strom fließt nur im geschlossenen Kreis, vom einen Pol durch den Glühdraht zum anderen Pol.
           en: Current only flows in a closed circuit, from one pole through the filament to the other pole.
@@ -173,28 +184,28 @@ blocks:
           en: Lea has a battery, a bulb and one single wire. What else does she need for the lamp to light?
         options:
           - text:
-              de: eine zweite Batterie, damit genug Strom zur Lampe kommt
-              en: a second battery, so that enough current reaches the lamp
+              de: eine zweite Batterie, denn eine allein bringt zu wenig Strom
+              en: a second battery, because one alone brings too little current
             correct: false
             info:
               de: Eine passende Batterie reicht. Es fehlt der Weg zurück zur Batterie.
               en: One suitable battery is enough. What is missing is the way back to the battery.
           - text:
-              de: einen Schalter, denn ohne Schalter fließt kein Strom
-              en: a switch, because without a switch no current flows
+              de: einen Schalter, denn ohne ihn fließt kein Strom
+              en: a switch, because without it no current flows
             correct: false
             info:
               de: Ein Schalter öffnet und schließt den Kreis nur. Ohne Schalter ist der Kreis einfach immer geschlossen.
               en: A switch only opens and closes the circuit. Without a switch the circuit is simply always closed.
           - text:
-              de: ein zweites Kabel vom anderen Anschluss zum anderen Pol
-              en: a second wire from the other contact to the other pole
+              de: ein zweites Kabel, denn der Strom muss zur Batterie zurück
+              en: a second wire, because the current must get back to the battery
             correct: true
             info:
               de: Erst mit zwei Kabeln ist der Kreis geschlossen, vom einen Pol durch die Lampe zum anderen.
               en: Only with two wires is the circuit closed, from one pole through the lamp to the other.
           - text:
-              de: nichts, denn das Kabel bringt den Strom zur Lampe
+              de: nichts, denn ein Kabel bringt den Strom zur Lampe
               en: nothing, because the wire brings the current to the lamp
             correct: false
             info:

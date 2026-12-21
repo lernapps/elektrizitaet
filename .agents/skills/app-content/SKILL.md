@@ -202,6 +202,30 @@ Eine Datendatei in `src/data/` gibt es noch nicht; sobald Stoffe oder Bauteile i
   technische Stromrichtung (außerhalb der Quelle vom Pluspol durch die Verbraucher zum Minuspol) gilt in allen Bildern; im Wasserbild
   ist der Pluspol der Ausgang der Pumpe; Gleichstrom ist die Pumpe mit einer Richtung, Wechselstrom die Kolbenpumpe.
 
+
+## Components: one list, used the same everywhere
+
+Jede Komponente wird beim **ersten Einsatz** mit einer kleinen Geschichte eingeführt („Stell dir vor …“, 2 bis 3 Sätze, eine
+Lage aus Alltag oder Physikraum), danach **„Das siehst du: …“** und **„Das bedienst du: …“** (fett, in einem `text`-Block direkt
+vor dem Block). Spätere Einsätze nennen nur die Aufgabe. Gemeinsam in allen: der Strom als **Punkte mit Pfeilspitzen**
+(technische Stromrichtung von + nach −, nie „Elektronen“), die Batterie als Schaltzeichen mit **„+“** an der langen dünnen
+Platte und ihrer Spannung daneben (nur `Quellen` zeichnet Kästen), Messgeräte als **Kreis mit A oder V** im Schaltplan und
+**Zeiger mit Skala** darunter (`Skalenzeiger`, keine Zahl), Knöpfe **„Strom einschalten“/„Strom ausschalten“**, **„Neu
+anfangen“**, **„Anhalten“/„Fortsetzen“**, Antworten bei LEDs **„leuchtet“/„bleibt dunkel“**.
+
+| Komponente | Bedienung | Begriffe | Beschriftung im Bild | Einführung |
+|---|---|---|---|---|
+| `Quellen` | Quelle wählen (Batterie, Netzgerät, Solarmodul), „Quelle umdrehen“, Spannung am Netzgerät, „Licht an“, „Anhalten“ | Spannungsquelle, Pol, Pluspol, Minuspol, LED, Lampe | Kasten mit + und −, Spannung im Kasten, „Lampe“, „LED“ | `stromkreis/spannungsquellen` (Physikraum, drei Quellen) |
+| `QuellenAufgabe` | `zweig`: je LED „leuchtet“/„bleibt dunkel“; `ziel`: Batterie 1 bis 4 wählen | Weg, lange dünne Platte, freie Enden | `zweig`: „LED 1“ bis „LED 4“, +; `ziel`: Spannung über, Nummer unter jeder Batterie, + | `stromkreis/spannungsquellen` (Schaltplan an der Tafel) |
+| `SchaltungBauen` | Bauteil wählen (Lampe, Schalter, Kabel), auf Platz tippen, „Strom einschalten“, im Strom Schalter umlegen und Lampen herausschrauben, „Neu anfangen“ | Platz, Schalter, Lampe, Kabel | Batterie mit + und „4,5 V“, gestrichelte Plätze | `schaltungen/schalter-schaltzeichen` |
+| `StromMessen` | Stelle 1 bis 3 antippen (Amperemeter einbauen), Widerstand wählen, „Strom einschalten“, „Neu anfangen“ | Amperemeter, Stromstärke, Widerstand | Batterie mit + und Spannung, „… Ω“, Stellen 1 bis 3, Kreis mit A, Skala in A | `groessen/stromstaerke` (Wasseruhr) |
+| `SpannungMessen` | zwei Punkte antippen (Voltmeter anschließen), „Strom einschalten“, „Neu anfangen“ | Voltmeter, Spannung, Punkt | Punkte 1 bis 4, rot bis blau gefärbte Leitung, Kreis mit V, Skala in V | `groessen/spannung` |
+| `DrahtLabor` | Regler „Länge des Drahts“ (1 bis 6 m), „Dicke des Drahts“ (0,1 bis 0,5 mm²), „Neu anfangen“ | Draht, Länge, Dicke, Widerstand | Batterie 3 V, Kreis mit A, Skala in A | `groessen/widerstand` |
+| `OhmLabor` | Regler „Spannung“ (0 bis 12 V in 1,5-V-Schritten), „Messpunkt setzen“, Widerstand eintippen, „Neu anfangen“ | Messpunkt, Diagramm, Widerstand | „?“ am Widerstand, Kreise mit V und A, zwei Skalen, Achsen „U in V“, „I in A“ | `groessen/ohmsches-gesetz` |
+| `SchaltungVorhersage` | Vorhersage eintippen, „Prüfen“; nur eine richtige schaltet ein; „Neu anfangen“ | Vorhersage, Hauptleitung, Zweig | Batterie mit + und Spannung, „… Ω“, Kreis mit A oder V, Skala | `schaltungen-messen/reihenschaltung` |
+| `WechselLabor` | Quelle wählen (Batterie oder Wechselspannungsquelle), „Batterie umdrehen“, Regler Frequenz (0,25 bis 1,5 Hz), „Anhalten“ | Gleichspannung, Wechselspannung, Frequenz, Nulllinie | Batterie mit + und „4,5 V“ oder Wellenzeichen mit Hz, „LED 1“, „LED 2“, Skala −6 bis 6 V, Kurve „U in V“, Sekunden | `wechselstrom/gleich-wechselstrom` (Fahrraddynamo) |
+| `WechselAufgabe` | `leds`: je LED „leuchtet ständig“/„leuchtet nur zeitweise“/„bleibt dunkel“; `kurven`: je Kurve markieren; `frequenz`: eine von vier Frequenzen | Schwingung, Frequenz, Nulllinie | wie `WechselLabor`; Kurven 1 bis 4; `frequenz`: „U in V“, „t in s“, Sekunden, Strich je halbe Sekunde | `wechselstrom/gleich-wechselstrom` (Schaltungen unter dem Tuch) |
+
 ## Figures
 
 Schaltbilder sind eigene SVG-Zeichnungen in `src/images/` (`stromkreis`, `reihenschaltung`, `parallelschaltung`,

@@ -178,6 +178,7 @@ const fIndex = computed(() => FREQUENCIES.indexOf(mode.value.f));
         :hell="0"
       />
       <Bauteil v-else art="wechsel" :x="50" :y="95" :senkrecht="true" :richtung="1" :hell="0" />
+      <text v-if="!mode.alternating" x="26" :y="mode.sign === 1 ? 93 : 113" text-anchor="end" class="plus">+</text>
       <text x="6" y="66" class="beschriftung">{{ sourceLabel }}</text>
       <Bauteil art="led" :x="A_X" :y="95" :senkrecht="true" :richtung="1" :hell="light.a" />
       <Bauteil art="led" :x="B_X" :y="95" :senkrecht="true" :richtung="-1" :hell="light.b" />
@@ -208,6 +209,11 @@ const fIndex = computed(() => FREQUENCIES.indexOf(mode.value.f));
 </template>
 
 <style scoped>
+.plus {
+  fill: var(--page-text);
+  font-size: 18px;
+  font-weight: bold;
+}
 .wl {
   max-width: 28rem;
 }
