@@ -16,11 +16,12 @@ blocks:
       - type: text
         text:
           de: |
-            Strom ist nützlich, kann aber gefährlich sein. Die Batterie in deiner Taschenlampe ist ungefährlich. Der Strom
-            aus der Steckdose kann dich dagegen **lebensgefährlich verletzen**. Wer die Regeln kennt, bleibt sicher.
+            Strom ist nützlich, kann aber gefährlich sein. Von der Batterie in deiner Taschenlampe bekommst du keinen
+            Stromschlag. Der Strom aus der Steckdose kann dich dagegen **lebensgefährlich verletzen**. Wer die Regeln kennt,
+            bleibt sicher.
           en: |
-            Electricity is useful but can be dangerous. The battery in your torch is harmless. The current from a
-            socket, on the other hand, can **injure you fatally**. If you know the rules, you stay safe.
+            Electricity is useful but can be dangerous. The battery in your torch cannot give you an electric shock. The
+            current from a socket, on the other hand, can **injure you fatally**. If you know the rules, you stay safe.
   - type: section
     id: merke
     title:
@@ -32,10 +33,27 @@ blocks:
           de: Sicherung
           en: Fuse
         explanation:
-          de: Eine Sicherung unterbricht den Stromkreis automatisch, wenn zu viel Strom fließt, zum Beispiel bei einem
-            Kurzschluss. Das schützt vor Bränden.
-          en: A fuse breaks the circuit automatically when too much current flows, for example in a short circuit. This
-            protects against fires.
+          de:
+            Eine Sicherung im Sicherungskasten unterbricht den Stromkreis von selbst, wenn zu viel Strom fließt, zum Beispiel
+            bei einem Kurzschluss. Ein Kurzschluss ist ein Weg ohne Gerät von einem Pol zum anderen, etwa wenn sich zwei
+            Drähte berühren. Die Sicherung schützt die Kabel davor, heiß zu werden und zu brennen. Vor einem Stromschlag schützt
+            sie dich nicht, denn dafür reicht schon ein kleiner Strom.
+          en:
+            A fuse in the fuse box breaks the circuit by itself when too much current flows, for example in a short circuit.
+            A short circuit is a path without a device from one terminal to the other, for example when two wires touch. The
+            fuse protects the cables from getting hot and catching fire. It does not protect you from an electric shock,
+            because a small current is already enough for that.
+      - type: definition
+        term:
+          de: FI-Schutzschalter
+          en: Residual-current device
+        explanation:
+          de:
+            Der FI-Schutzschalter im Sicherungskasten merkt, wenn Strom einen falschen Weg nimmt, zum Beispiel durch einen
+            Menschen ins Wasser oder in den Boden. Dann schaltet er in einem Bruchteil einer Sekunde ab. Er schützt Menschen.
+          en:
+            The residual-current device in the fuse box notices when current takes a wrong path, for example through a person
+            into water or the ground. Then it switches off in a fraction of a second. It protects people.
       - type: text
         text:
           de: |
@@ -44,14 +62,18 @@ blocks:
             - Fasse elektrische Geräte **nie mit nassen Händen** an, und benutze sie nicht in der Badewanne.
             - Ziehe am **Stecker**, nicht am Kabel, und benutze keine Geräte mit beschädigtem Kabel.
             - **Experimentiere nie mit Strom aus der Steckdose.** Für Versuche nimmst du nur Batterien.
-            - **Bei Gewitter** bleibst du im Haus oder im Auto. Auf freiem Feld und unter einzelnen Bäumen bist du in Gefahr.
+            - **Bei Gewitter** bleibst du im Haus oder im Auto. Die Metallhülle des Autos leitet den Blitz außen herum in den
+              Boden; die Gummireifen schützen dich dabei nicht. Unter einzelnen Bäumen bist du in Gefahr, denn der Blitz trifft
+              oft das Höchste in der Umgebung. Auf freiem Feld hockst du dich mit geschlossenen Füßen hin, weit weg von Bäumen.
           en: |
             You should know these rules:
             - **Never** put objects into a socket, not even needles or forks.
             - **Never** touch electrical devices **with wet hands**, and do not use them in the bathtub.
             - Pull on the **plug**, not on the cable, and do not use devices with a damaged cable.
             - **Never experiment with current from the socket.** For experiments use batteries only.
-            - **In a thunderstorm** stay indoors or in a car. In an open field and under lone trees you are in danger.
+            - **In a thunderstorm** stay indoors or in a car. The metal body of the car leads the lightning around the outside
+              into the ground; the rubber tyres do not protect you. Under lone trees you are in danger, because lightning often
+              strikes the highest point around. In an open field, crouch down with your feet together, far from trees.
       - type: note
         title:
           de: Batterie und Steckdose
@@ -60,11 +82,13 @@ blocks:
           - type: text
             text:
               de: |
-                Eine Flachbatterie hat 4,5 Volt und ist für dich ungefährlich. Die Steckdose liefert 230 Volt. Das ist
-                viel zu viel für deinen Körper.
+                Die Spannung wird in Volt (V) gemessen, siehe [Spannungsquellen](/stromkreis/spannungsquellen/). Eine
+                Flachbatterie hat 4,5 Volt: Einen Stromschlag bekommst du von ihr nicht. Schließe sie aber nie kurz, sonst werden
+                die Drähte heiß. Die Steckdose liefert 230 Volt, gut 50-mal so viel. Das ist viel zu viel für deinen Körper.
               en: |
-                A flat battery has 4.5 volts and is harmless to you. The socket supplies 230 volts. That is far too much
-                for your body.
+                Voltage is measured in volts (V), see [Voltage sources](/stromkreis/spannungsquellen/). A flat battery has 4.5
+                volts: it cannot give you an electric shock. But never short-circuit it, or the wires get hot. The socket
+                supplies 230 volts, more than 50 times as much. That is far too much for your body.
   - type: section
     id: beispiel
     title:
@@ -80,107 +104,142 @@ blocks:
             text:
               de: |
                 Wasser leitet den Strom, und dein Körper auch. Deshalb darf kein elektrisches Gerät in die Nähe von
-                Badewasser. Bade nie mit angeschlossenem Gerät, und stelle keine Geräte an den Rand der Wanne.
+                Badewasser. Bade nie mit einem Gerät, das an der Steckdose hängt, und stelle keine Geräte an den Rand der Wanne. Fällt
+                trotzdem ein Föhn ins Wasser, schaltet der FI-Schutzschalter ab, wenn das Haus einen hat. Fass das Gerät nicht an.
               en: |
                 Water conducts electricity, and so does your body. That is why no electrical device may come near bath
-                water. Never bathe with a device plugged in, and do not put devices on the edge of the tub.
+                water. Never bathe with a device plugged into the socket, and do not put devices on the edge of the tub. If a
+                hairdryer still falls into the water, the residual-current device switches off, if the house has one. Do not touch
+                the device.
   - type: section
     id: uebung
     title:
       de: Übung
       en: Practice
     blocks:
-      - type: multiple-choice
+      - type: single-choice
         id: si-sicher
         text:
-          de: Was ist sicher?
-          en: What is safe?
+          de: Die Sicherung für die Küche springt immer wieder heraus. Onkel Ben will sie durch ein dickes Stück Draht ersetzen. Was stimmt?
+          en: The fuse for the kitchen keeps tripping. Uncle Ben wants to replace it with a thick piece of wire. What is true?
         options:
           - text:
-              de: Mit einer Taschenlampenbatterie ein Lämpchen zum Leuchten bringen.
-              en: Making a small bulb shine with a torch battery.
-            correct: true
-            info:
-              de: Eine kleine Batterie hat nur wenige Volt und ist für dich ungefährlich.
-              en: A small battery has only a few volts and is harmless to you.
-          - text:
-              de: Beim Ziehen des Steckers den Stecker anfassen, nicht das Kabel.
-              en: Pulling the plug by the plug, not by the cable.
-            correct: true
-            info:
-              de: Das Kabel kann beim Ziehen beschädigt werden. Am Stecker zu ziehen ist richtig.
-              en: The cable can be damaged when you pull it. Pulling on the plug is right.
-          - text:
-              de: Mit einer Gabel in der Steckdose stochern.
-              en: Poking a fork into the socket.
+              de: Gute Idee, denn dann geht der Strom in der Küche nicht mehr aus.
+              en: Good idea, because then the power in the kitchen no longer goes off.
             correct: false
             info:
-              de: Die Steckdose hat 230 Volt. Das kann dich lebensgefährlich verletzen.
-              en: The socket has 230 volts. That can injure you fatally.
+              de: Die Sicherung springt heraus, weil zu viel Strom fließt. Mit dem Draht bliebe das unbemerkt.
+              en: The fuse trips because too much current flows. With the wire that would go unnoticed.
           - text:
-              de: Einen Föhn mit nassen Händen anfassen.
-              en: Touching a hairdryer with wet hands.
+              de: Gefährlich, denn dann können die Kabel heiß werden und brennen.
+              en: Dangerous, because then the cables can get hot and burn.
+            correct: true
+            info:
+              de: Ohne Sicherung schaltet bei zu viel Strom nichts mehr ab. Die Kabel erhitzen sich, bis es brennt.
+              en: Without a fuse nothing switches off when too much current flows. The cables heat up until something burns.
+          - text:
+              de: Egal, denn die Sicherung schützt sowieso nur vor dem Stromschlag.
+              en: It does not matter, because the fuse only protects against electric shock anyway.
             correct: false
             info:
-              de: Nasse Haut leitet den Strom gut. Das macht einen Stromschlag sehr gefährlich.
-              en: Wet skin conducts electricity well. That makes an electric shock very dangerous.
+              de: Vor dem Stromschlag schützt der FI-Schutzschalter. Die Sicherung schützt die Kabel vor Hitze und Brand.
+              en: The residual-current device protects against shock. The fuse protects the cables from heat and fire.
+          - text:
+              de: Gefährlich, denn ein dicker Draht lässt kaum Strom durch.
+              en: Dangerous, because a thick wire lets hardly any current through.
+            correct: false
+            info:
+              de: Ein dicker Draht lässt viel Strom durch. Gerade deshalb würde er nie abschalten.
+              en: A thick wire lets a lot of current through. That is exactly why it would never switch off.
         explanation:
-          de: Batterien mit wenigen Volt sind ungefährlich. Bei der Steckdose mit 230 Volt gelten strenge Regeln.
-          en: Batteries with a few volts are harmless. For the socket with 230 volts strict rules apply.
+          de: Eine Sicherung schaltet ab, bevor die Kabel zu heiß werden. Wer sie überbrückt, riskiert einen Brand.
+          en: A fuse switches off before the cables get too hot. Anyone who bridges it risks a fire.
         links:
           - title:
-              de: Stromunfall (Wikipedia)
-              en: Stromunfall (German Wikipedia)
-            url: https://de.wikipedia.org/wiki/Stromunfall
+              de: Leitungsschutzschalter (Wikipedia)
+              en: Leitungsschutzschalter (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Leitungsschutzschalter
       - type: single-choice
         id: si-gewitter
         text:
-          de: Ein Gewitter zieht auf, und du bist auf einer Wiese. Was tust du?
-          en: A thunderstorm is coming and you are in a meadow. What do you do?
+          de: Bei einem Gewitter sitzt du im Auto. Warum bist du dort sicher?
+          en: During a thunderstorm you sit in a car. Why are you safe there?
         options:
           - text:
-              de: Ich gehe in ein Gebäude oder in ein Auto.
-              en: I go into a building or into a car.
+              de: Die Gummireifen lassen den Strom des Blitzes nicht durch.
+              en: The rubber tyres do not let the lightning's current through.
+            correct: false
+            info:
+              de: Ein Blitz springt über viele hundert Meter Luft. Ein paar Zentimeter Gummi halten ihn nicht auf.
+              en: Lightning jumps through hundreds of metres of air. A few centimetres of rubber do not stop it.
+          - text:
+              de: Die Metallhülle leitet den Blitz außen herum in den Boden.
+              en: The metal body leads the lightning around the outside into the ground.
             correct: true
             info:
-              de: In Gebäuden und Autos bist du vor Blitzen gut geschützt.
-              en: In buildings and cars you are well protected from lightning.
+              de: Der Strom fließt durch das Blech um dich herum. Innen bist du geschützt.
+              en: The current flows through the metal around you. Inside you are protected.
           - text:
-              de: Ich stelle mich unter einen einzelnen großen Baum.
-              en: I stand under a single big tree.
+              de: Ein Blitz schlägt nie in ein Auto ein, weil es zu niedrig ist.
+              en: Lightning never strikes a car, because it is too low.
             correct: false
             info:
-              de: Einzelne hohe Bäume werden oft vom Blitz getroffen. Das ist gefährlich.
-              en: Lone tall trees are often struck by lightning. That is dangerous.
+              de: Auch Autos werden getroffen. Sie schützen trotzdem, wegen ihrer Metallhülle.
+              en: Cars are struck too. They still protect you, because of their metal body.
           - text:
-              de: Ich bleibe mitten auf der Wiese und stehe aufrecht.
-              en: I stay in the middle of the meadow and stand upright.
+              de: Im Auto ist es trocken, und nur nasse Menschen ziehen Blitze an.
+              en: It is dry in the car, and only wet people attract lightning.
             correct: false
             info:
-              de: Auf freiem Feld bist du der höchste Punkt, und der Blitz kann dich treffen.
-              en: In an open field you are the highest point, and lightning can strike you.
+              de: Der Blitz trifft das Höchste in der Umgebung, egal ob nass oder trocken.
+              en: Lightning strikes the highest point around, whether wet or dry.
         explanation:
-          de: Bei Gewitter suchst du einen geschützten Ort wie ein Gebäude oder ein Auto und meidest freie Flächen und
-            einzelne Bäume.
-          en: In a thunderstorm you look for a safe place such as a building or a car and avoid open areas and lone
-            trees.
+          de: Die Metallhülle des Autos leitet den Strom außen herum in den Boden. Die Reifen schützen nicht.
+          en: The metal body of the car leads the current around the outside into the ground. The tyres do not protect you.
         links:
           - title:
               de: Blitzschlag (Wikipedia)
               en: Blitzschlag (German Wikipedia)
             url: https://de.wikipedia.org/wiki/Blitzschlag
-      - type: true-false
+      - type: single-choice
         id: si-sicherung
         text:
-          de: Eine Sicherung unterbricht den Stromkreis, wenn zu viel Strom fließt.
-          en: A fuse breaks the circuit when too much current flows.
-        answer: true
+          de: Ein Föhn, der an der Steckdose hängt, fällt in die volle Badewanne. Was im Sicherungskasten kann jetzt den Menschen schützen, wenn es schnell genug abschaltet?
+          en: A hairdryer plugged into the socket falls into the full bathtub. What in the fuse box can protect the person now, if it switches off fast enough?
+        options:
+          - text:
+              de: die Sicherung, denn sie schaltet bei jedem Unfall ab
+              en: the fuse, because it switches off in every accident
+            correct: false
+            info:
+              de: Die Sicherung schaltet erst bei sehr viel Strom ab. Für einen Menschen reicht schon viel weniger.
+              en: The fuse only switches off with a lot of current. Much less is already enough for a person.
+          - text:
+              de: der FI-Schutzschalter, denn er merkt den falschen Weg
+              en: the residual-current device, because it notices the wrong path
+            correct: true
+            info:
+              de: Er merkt, dass Strom durch das Wasser abfließt, und schaltet in einem Bruchteil einer Sekunde ab.
+              en: It notices that current is flowing away through the water and switches off in a fraction of a second.
+          - text:
+              de: nichts, denn Badewasser leitet den Strom nicht
+              en: nothing, because bath water does not conduct
+            correct: false
+            info:
+              de: Badewasser ist Leitungswasser mit gelösten Salzen. Es leitet.
+              en: Bath water is tap water with dissolved salts. It conducts.
+          - text:
+              de: der Lichtschalter, denn er gehört zum selben Stromkreis
+              en: the light switch, because it belongs to the same circuit
+            correct: false
+            info:
+              de: Ein Lichtschalter schaltet nur die Lampe, und nur, wenn du ihn drückst.
+              en: A light switch only switches the lamp, and only when you press it.
         explanation:
-          de: Die Sicherung schaltet bei einer Überlastung oder einem Kurzschluss ab. So wird verhindert, dass Kabel
-            zu heiß werden.
-          en: The fuse switches off in an overload or a short circuit. This stops cables from getting too hot.
+          de: Vor dem Stromschlag schützt der FI-Schutzschalter, die Sicherung schützt die Kabel.
+          en: The residual-current device protects against shock, the fuse protects the cables.
         links:
           - title:
-              de: Schmelzsicherung (Wikipedia)
-              en: Schmelzsicherung (German Wikipedia)
-            url: https://de.wikipedia.org/wiki/Schmelzsicherung
+              de: Fehlerstromschutzschalter (Wikipedia)
+              en: Fehlerstromschutzschalter (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Fehlerstromschutzschalter

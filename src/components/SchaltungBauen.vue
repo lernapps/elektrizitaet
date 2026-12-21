@@ -20,6 +20,8 @@ import {
 
 interface Texts {
   battery: string;
+  /** The short-circuit warning on the board without branches: no lamp between the poles. */
+  shortSimple: string;
   board: string;
   boardSimple: string;
   tools: string;
@@ -256,7 +258,7 @@ watch(
     </div>
 
     <p class="bau-status" role="status">{{ status }}</p>
-    <p v-if="powered && sim.short" class="bau-short" role="status">{{ texts.short }}</p>
+    <p v-if="powered && sim.short" class="bau-short" role="status">{{ simple ? texts.shortSimple : texts.short }}</p>
     <div class="bau-bar">
       <button type="button" @click="reset()">{{ texts.reset }}</button>
     </div>

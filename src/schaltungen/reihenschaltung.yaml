@@ -46,10 +46,10 @@ blocks:
         source: https://github.com/lernapps/elektrizitaet
         licence: CC0-1.0
         alt:
-          de: Ein Stromkreis mit einer Batterie und zwei Lampen, die oben nebeneinander in derselben Leitung sitzen.
+          de: Ein Stromkreis mit einer Batterie und zwei Lampen, die oben hintereinander in derselben Leitung sitzen.
             Der Strom hat nur einen Weg.
           en:
-            A circuit with a battery and two lamps that sit next to each other at the top, in the same wire. The current
+            A circuit with a battery and two lamps that sit one after the other at the top, in the same wire. The current
             has only one path.
         caption:
           de: "Der Strom muss nacheinander durch **beide** Lampen. Es gibt keinen anderen Weg. Beschriftung: 1 Batterie,
@@ -65,7 +65,10 @@ blocks:
 
             - Ein Schalter in der Reihe schaltet **alle** Lampen zusammen ein und aus.
 
-            - Je mehr Lampen du in Reihe schaltest, desto schwächer leuchten sie.
+            - Durch alle Lampen fließt **derselbe** Strom. Keine Lampe verbraucht ihn: Zwei gleiche Lampen leuchten
+            gleich hell, die erste nicht heller als die zweite.
+
+            - Je mehr Lampen du in Reihe schaltest, desto schwächer leuchten sie alle.
 
             "
           en: "It follows that:
@@ -74,7 +77,10 @@ blocks:
 
             - A switch in the series switches **all** lamps on and off together.
 
-            - The more lamps you connect in series, the dimmer they shine.
+            - The **same** current flows through all lamps. No lamp uses it up: two identical lamps shine equally
+            brightly, the first no brighter than the second.
+
+            - The more lamps you connect in series, the dimmer they all shine.
 
             "
   - type: section
@@ -108,18 +114,43 @@ blocks:
       de: Übung
       en: Practice
     blocks:
-      - type: true-false
+      - type: single-choice
         id: rs-ausfall
         text:
-          de: Bei einer Reihenschaltung von zwei Lampen leuchtet die zweite weiter, wenn die erste herausgeschraubt
-            wird.
-          en: In a series circuit of two lamps, the second keeps shining when the first is unscrewed.
-        answer: false
+          de: Zwei gleiche Lampen sind in Reihe an eine Batterie geschaltet. Welche leuchtet heller?
+          en: Two identical lamps are connected in series to a battery. Which one shines more brightly?
+        options:
+          - text:
+              de: Die erste nach dem Pluspol, denn sie bekommt den Strom zuerst.
+              en: The first after the positive terminal, because it gets the current first.
+            correct: false
+            info:
+              de: Die erste Lampe verbraucht keinen Strom. Hinter ihr fließt genauso viel wie vor ihr.
+              en: The first lamp uses up no current. Just as much flows after it as before it.
+          - text:
+              de: Die zweite nach dem Pluspol, denn vor ihr staut sich der Strom.
+              en: The second after the positive terminal, because the current builds up in front of it.
+            correct: false
+            info:
+              de: Der Strom staut sich nicht. Er fließt überall im Kreis gleich stark.
+              en: The current does not build up. It flows equally strongly everywhere in the circuit.
+          - text:
+              de: Beide leuchten gleich hell, denn durch beide fließt derselbe Strom.
+              en: Both shine equally brightly, because the same current flows through both.
+            correct: true
+            info:
+              de: In der Reihe gibt es nur einen Weg. Durch beide gleichen Lampen fließt derselbe Strom.
+              en: In series there is only one path. The same current flows through both identical lamps.
+          - text:
+              de: Keine leuchtet, denn in Reihe teilen sie sich den Strom.
+              en: Neither shines, because in series they share the current.
+            correct: false
+            info:
+              de: Sie leuchten beide, nur schwächer als eine Lampe allein.
+              en: They both shine, only more dimly than one lamp alone.
         explanation:
-          de: Bei der Reihenschaltung gibt es nur einen Weg für den Strom. Fehlt eine Lampe, ist der Kreis offen, und
-            die andere geht auch aus.
-          en: In a series circuit there is only one path for the current. If a lamp is missing, the circuit is open
-            and the other goes out too.
+          de: Der Strom wird in der Lampe nicht verbraucht. Durch alle Bauteile der Reihe fließt derselbe Strom.
+          en: The current is not used up in the lamp. The same current flows through all parts of the series.
         links:
           - title:
               de: Reihenschaltung (Wikipedia)
@@ -225,6 +256,9 @@ blocks:
             status:
               de: "Leuchtende Lampen: {n}"
               en: "Lamps shining: {n}"
+            shortSimple:
+              de: "Kurzschluss! Ohne Lampe verbinden die Kabel die beiden Pole der Batterie direkt: Es fließt sehr viel Strom, und die Kabel werden heiß."
+              en: "Short circuit! Without a lamp the wires connect the two terminals of the battery directly: a lot of current flows, and the wires get hot."
             short:
               de: Kurzschluss! Ein Kabel ohne Lampe überbrückt die Lampen im anderen Zweig, und der Strom fließt an
                 ihnen vorbei.

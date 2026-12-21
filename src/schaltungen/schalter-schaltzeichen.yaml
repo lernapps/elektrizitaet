@@ -337,6 +337,9 @@ blocks:
             status:
               de: "Leuchtende Lampen: {n}"
               en: "Lamps shining: {n}"
+            shortSimple:
+              de: "Kurzschluss! Ohne Lampe verbinden die Kabel die beiden Pole der Batterie direkt: Es fließt sehr viel Strom, und die Kabel werden heiß."
+              en: "Short circuit! Without a lamp the wires connect the two terminals of the battery directly: a lot of current flows, and the wires get hot."
             short:
               de: Kurzschluss! Ein Kabel ohne Lampe überbrückt die Lampen im anderen Zweig, und der Strom fließt an
                 ihnen vorbei.
