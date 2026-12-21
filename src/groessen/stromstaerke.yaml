@@ -121,6 +121,29 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, du willst wissen, wie viel Wasser durch ein Rohr fließt. Du baust eine Wasseruhr in das Rohr ein:
+            Alles Wasser muss durch sie hindurch, und ihr Zeiger zeigt, wie viel in jeder Sekunde fließt. Genauso baust du
+            ein Amperemeter in den Stromkreis ein.
+
+            **Das siehst du:** einen Schaltplan mit Batterie (+ und Spannung), einem Widerstand und drei gestrichelten Stellen
+            für das Amperemeter. Eingebaut ist es ein Kreis mit A. Darunter erscheint sein Zeiger mit Skala in Ampere: Du liest
+            den Wert am Zeiger ab, eine Zahl gibt es nicht. Fließt Strom, laufen Punkte mit Pfeilspitzen durch die Leitungen.
+
+            **Das bedienst du:** Tippe auf eine Stelle, um das Amperemeter einzubauen, wähle den Widerstand und schalte den
+            Strom ein.
+          en: >-
+            Imagine you want to know how much water flows through a pipe. You fit a water meter into the pipe: all the water
+            has to pass through it, and its needle shows how much flows every second. In the same way you build an ammeter into
+            the circuit.
+
+            **What you see:** a circuit diagram with a battery (+ and its voltage), a resistor and three dashed places for the
+            ammeter. Built in, it is a circle with A. Below it its needle with a scale in amperes appears: you read the value
+            off the needle; there is no number. When current flows, dots with arrowheads run through the wires.
+
+            **What you do:** tap a place to build the ammeter in, choose the resistor and switch the power on.
       - type: vue-component
         component: StromMessen
         props:

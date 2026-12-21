@@ -131,6 +131,28 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, du willst wissen, wie stark eine Pumpe das Wasser antreibt. Du misst den Druck vor und hinter einem
+            engen Rohrstück und vergleichst. Genauso schließt du ein Voltmeter an zwei Punkte des Stromkreises an: Es misst, wie
+            groß der Antrieb zwischen diesen zwei Punkten ist.
+
+            **Das siehst du:** einen Stromkreis mit zwei Widerständen und vier nummerierten Punkten. Die Leitung ist rot, wo die
+            Spannung gegen den Minuspol hoch ist, und blau, wo sie niedrig ist. Angeschlossen ist das Voltmeter ein Kreis mit V,
+            darunter sein Zeiger mit Skala in Volt.
+
+            **Das bedienst du:** Tippe nacheinander auf zwei Punkte und schalte den Strom ein.
+          en: >-
+            Imagine you want to know how strongly a pump drives the water. You measure the pressure before and after a narrow
+            piece of pipe and compare. In the same way you connect a voltmeter to two points of the circuit: it measures how
+            large the drive between these two points is.
+
+            **What you see:** a circuit with two resistors and four numbered points. The wire is red where the voltage against
+            the negative terminal is high and blue where it is low. Connected, the voltmeter is a circle with V, below it its
+            needle with a scale in volts.
+
+            **What you do:** tap two points one after the other and switch the power on.
       - type: vue-component
         component: SpannungMessen
         props:

@@ -125,6 +125,26 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, du hast eine Rolle Draht und eine Zange. Du kannst ein langes oder kurzes Stück abschneiden und einen
+            dünnen oder dicken Draht nehmen. Welcher Draht lässt am meisten Strom durch?
+
+            **Das siehst du:** einen Stromkreis mit einer 3-V-Batterie und dem Draht oben, so lang und so dick gezeichnet, wie du
+            ihn einstellst. Das Amperemeter (Kreis mit A) zeigt mit seinem Zeiger, wie viel Strom fließt; die Punkte mit
+            Pfeilspitzen laufen dichter und schneller, wenn mehr Strom fließt.
+
+            **Das bedienst du:** die zwei Regler für Länge und Dicke.
+          en: >-
+            Imagine you have a coil of wire and pliers. You can cut a long or a short piece and take a thin or a thick wire.
+            Which wire lets most current through?
+
+            **What you see:** a circuit with a 3 V battery and the wire at the top, drawn as long and as thick as you set it. The
+            ammeter (circle with A) shows with its needle how much current flows; the dots with arrowheads run closer together
+            and faster when more current flows.
+
+            **What you do:** the two sliders for length and thickness.
       - type: vue-component
         component: DrahtLabor
         props:
