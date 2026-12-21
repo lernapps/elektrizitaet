@@ -132,11 +132,16 @@ diagram, series circuit, parallel circuit, short circuit, fuse, conductor, insul
   ersten Widerstand genommen“, „Parallelschaltung gerechnet“, „mA nicht umgerechnet“), einen Tipp und die Schritte mit Formel.
   Beispiel: `src/groessen/ohmsches-gesetz.yaml`, `og-strom`.
 - **Sehen und messen** (Kompetenz: Größen ablesen, Messgeräte richtig anschließen, Zusammenhänge erkennen): Komponenten, in
-  denen man den Stromkreis sieht, statt Zahlen zu tippen. Gemeinsam ist ihnen die Darstellung: der Strom läuft als Punkte durch
-  die Leitungen, dichter und schneller bei größerer Stromstärke (`Fluss.vue`, Aussehen in `Fluss.ts`, bei reduzierter Bewegung
-  stehen die Punkte still und tragen die Stärke noch in ihrer Dichte); Messgeräte haben Zeiger und Zahl (`Zeiger.vue`); die
-  Zahlen jeder Aufgabe kommen aus einem Startwert, Ziele sind runde Werte und werden aus einer echten Lösung gerechnet; geprüft
-  wird, was die Messgeräte zeigen, nicht der Aufbau. Eine Komponente je Kompetenz:
+  denen man den Stromkreis sieht, statt Zahlen zu tippen. Gemeinsam ist ihnen die Darstellung (seit Runde 2 in allen Komponenten gleich): der Strom läuft als
+  Punkte mit einer Pfeilspitze durch die Leitungen, dichter und schneller bei größerer Stromstärke (`Fluss.vue`, Aussehen in
+  `Fluss.ts`; die Pfeilspitze sitzt auf dem längsten Stück und zeigt die technische Stromrichtung von + nach −, `pfeil` schiebt sie
+  weg von Messplätzen); bei reduzierter Bewegung stehen die Punkte still und tragen die Stärke in ihrer Dichte. Die Batterie ist das
+  Schaltzeichen mit „+“ links an der langen dünnen Platte und der Spannung daneben („6 V“, in `SchaltungBauen` „4,5 V“). Ein
+  Messgerät steht im Schaltplan als Kreis mit A oder V; sein Zeiger mit Skala (`Skalenzeiger`, `dial` wählt Ende, Striche und
+  Zahlen, `size` 1,4 unter dem Schaltplan) zeigt den Wert, nie eine Zahl. Der Text unter der Zeichnung sagt nur „Lies am Zeiger
+  ab“; für Screenreader steht der Wert unsichtbar daneben (Text `needle`). Farben nur aus den Seitenvariablen. Die Zahlen jeder
+  Aufgabe kommen aus einem Startwert, Ziele sind runde Werte und werden aus einer echten Lösung gerechnet; geprüft wird, was die
+  Messgeräte zeigen, nicht der Aufbau. Eine Komponente je Kompetenz:
   - `StromMessen` (`groessen/stromstaerke`): ein Amperemeter an einer von drei Stellen einbauen (obere oder untere Leitung:
     richtig, quer über der Batterie: Kurzschluss), dann den Widerstand wählen, bis der Zielstrom fließt.
   - `SpannungMessen` (`groessen/spannung`): ein Voltmeter an zwei der vier Punkte eines Kreises mit zwei Widerständen
@@ -151,7 +156,7 @@ diagram, series circuit, parallel circuit, short circuit, fuse, conductor, insul
     nicht verrät.
   Jede Komponente liegt als `<Name>.vue`, `<Name>.ts` (Logik: `generate`, `check`, `solution`, `wrong`) und `<Name>.test.ts` in
   `src/components/` (der Build erlaubt nur diese Namensform). Gemeinsame Hilfen (Zufall, Runden, Zahlenformat mit Dezimalzeichen
-  der Sprache, Texte füllen, Aussehen des Flusses) stehen in `Fluss.ts`, die des Zeigers in `Zeiger.ts`. Die Props einer
+  der Sprache, Texte füllen, Aussehen des Flusses, Lage der Pfeilspitze) stehen in `Fluss.ts`, die des Messgeräts in `Skalenzeiger.ts`. Die Props einer
   Komponente sind einfache Typen (`string`, `number`, Literal-Unions im Text von `defineProps`, kein `null`). Die Komponenten
   können nicht: Wechselstrom, Innenwiderstände, nicht-ohmsche Bauteile, mehr als zwei Widerstände (außer dem Draht), Leistung. Eine
   neue Aufgabenart braucht: einen Eintrag in `generate`, `check` und der Darstellung, einen Test, den Text `task…` in den `texts`
@@ -243,7 +248,7 @@ das Lehrplanzitat prüfen (Bayern, Gymnasium, Jahrgangsstufe 9 oder 10, nicht ge
   stehen im allgemeinen Skill `lernapps-explainer` und gelten unverändert; hier steht nur, was diese App dazu entschieden hat:
   - Die sechs Komponenten sind `StromMessen`, `SpannungMessen`, `DrahtLabor`, `OhmLabor`, `SchaltungVorhersage` und `SchaltungBauen`; sie
     teilen sich Hilfen in `Fluss.ts` (Zufall, Zahlenformat mit Dezimalzeichen der Sprache, Texte füllen, Aussehen des Flusses) und
-    `Zeiger.ts`. Die Gründe für falsche Antworten stehen als Texte `why…` in den `texts` der Seite; `diagnose` im Logikmodul wählt
+    `Skalenzeiger.ts`. Die Gründe für falsche Antworten stehen als Texte `why…` in den `texts` der Seite; `diagnose` im Logikmodul wählt
     die Fehlerart, `reason` gibt den Text dazu. Ein eigenes „Prüfen“ und einen Text `check` gibt es nicht: der Explainer zeichnet
     „Prüfen“ unter der Komponente. „Neu anfangen“ (`reset`) bleibt in der Komponente und meldet wieder keine Antwort.
   - Eine Komponente meldet erst eine Antwort, wenn das Kind etwas tut (Regler, Platz, Punkt, Bauteil, Zahl); vorher und nach „Neu

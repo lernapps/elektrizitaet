@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { fill, flow, fmt, nice, pick, random, round, same } from "./Fluss.ts";
+import { arrowOn, fill, flow, fmt, nice, pick, random, round, same, segments } from "./Fluss.ts";
 
 describe("flow", () => {
   it("lays the dots closer and runs them faster for a larger current", () => {
@@ -39,5 +39,18 @@ describe("numbers", () => {
   });
   it("fills the placeholders of a text", () => {
     expect(fill("{n} Ω und {n} V", { n: "5" })).toBe("5 Ω und 5 V");
+  });
+});
+
+describe("arrowOn", () => {
+  it("puts the arrowhead in the middle of the longest piece, pointing the way the path runs", () => {
+    expect(segments("M50 128V40H220")).toEqual([
+      { x1: 50, y1: 128, x2: 50, y2: 40 },
+      { x1: 50, y1: 40, x2: 220, y2: 40 },
+    ]);
+    expect(arrowOn("M50 128V40H220")).toEqual({ x: 135, y: 40, deg: 0 });
+    expect(arrowOn("M280 40H350V230H50V146").deg).toBe(180);
+    expect(arrowOn("M100 40V230")).toEqual({ x: 100, y: 135, deg: 90 });
+    expect(arrowOn("M0 0L30 40")).toEqual({ x: 15, y: 20, deg: (Math.atan2(40, 30) * 180) / Math.PI });
   });
 });

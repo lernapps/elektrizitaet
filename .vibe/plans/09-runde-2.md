@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: plan
+phase: code
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -36,6 +36,10 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 - Seiten-IDs, URLs, Kapitel und Tutorregeln bleiben unverändert (bestehende Links und Fortschritt). Auftrag.
 - Übungs-IDs bleiben, auch wenn die Art einer Übung wechselt; ein gespeicherter Stand der alten Art darf die Seite nicht brechen (Test oder Browser-Check mit altem localStorage). Nachtrag des Orchestrators.
 - Jede Falle lehrt die Seite vorher: schwerer heißt, die Übung braucht einen Gedanken der Seite; fehlt er, kommt ein kurzer Block auf die Seite oder die Falle fliegt raus. Mehrere naive Löser je Generator erlaubt, jeder einzeln ≥ 70 % falsch. Nachtrag des Orchestrators.
+- Zusatztest je Generator: keine konstante Antwort und nicht „die größte Zahl“ trifft bei mehr als 30 % der 67 Seeds; Aufgaben mit nur 2 Antworten möglichst vermeiden, sonst Begründung im Bericht. Nachtrag des Orchestrators.
+- Musterseite = `stromkreis/spannungsquellen` nach Slice 1 und 2, mit Laientest und Screenshots (360 px, Desktop), Checkpoint vor Slice 3. Orchestrator.
+- Slice 1 ändert nur Darstellung und Texte der fünf Messkomponenten, nicht `generate`/`check`: deren Generatoren gelten als nicht angefasst, also kein neuer naiver Löser dort (Bericht nennt es). (guess)
+- `scope`: keines, wie bisher; Runde 2 ändert den Umfang der App nicht.
 - Ein Messgerät für die ganze App: `Skalenzeiger` (Zeiger und Skala, keine Zahl). `Zeiger.vue` mit Digitalanzeige fällt weg. Regel „Messgeräte“ der Runde 2.
 - Eine Strom-Darstellung: Perlen mit Pfeilspitze (wie `Leitung`), auch in `Fluss` (älteres Orange ohne Pfeil fällt weg). (guess)
 - Die Batterie heißt in jeder Zeichnung gleich: Schaltzeichen mit + an der langen Platte und ihre Spannung daneben („4,5 V“), nicht das Wort „Batterie“. (guess)
@@ -105,8 +109,9 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 - [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
 - [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
-- [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
+- [x] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
+      Creator: Ja, bau so. Musterseite stromkreis/spannungsquellen nach Slice 1 mit Laientest, Checkpoint mit Screenshots 360 px und Desktop vor Slice 3; Slice 1: alle betroffenen Komponenten bei 360 px mit 5 Seeds ansehen; gw-frequenz: Seite zeigt vorher zwei Richtungswechsel je Periode. (Orchestrator)
 
 ### Content method
 
@@ -136,15 +141,15 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 
 ### Tasks
 
-- [ ] `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
-- [ ] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
+- [x] (skipped: Branch runde-2 ab origin/main, Vorgabe des Orchestrators) `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
+- [x] (skipped: tooling 0.26.7 und app-templates 0.45.5 sind schon die neuesten) Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
       findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
-- [ ] Load skill `lernapps-explainer` and the content guide.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer` and the content guide.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-- [ ] Slice 1 (ich, allein, vor allen anderen): gemeinsames Aussehen. Fluss zeichnet Perlen mit Pfeilspitze wie Leitung (Farben der Seite); StromMessen, SpannungMessen, DrahtLabor, OhmLabor, SchaltungVorhersage messen mit Skalenzeiger statt Zeiger (keine Digitalzahl; Zeiger.vue/.ts entfernt); Batterie überall Schaltzeichen mit + und Spannung, SchaltungBauen ohne das Wort Batterie; naiv() in jeder angefassten Logik mit Test; 360 px mit 5 Seeds.
+- [x] Slice 1 (ich, allein, vor allen anderen): gemeinsames Aussehen. Fluss zeichnet Perlen mit Pfeilspitze wie Leitung (Farben der Seite); StromMessen, SpannungMessen, DrahtLabor, OhmLabor, SchaltungVorhersage messen mit Skalenzeiger statt Zeiger (keine Digitalzahl; Zeiger.vue/.ts entfernt); Batterie überall Schaltzeichen mit + und Spannung, SchaltungBauen ohne das Wort Batterie; naiv() in jeder angefassten Logik mit Test; 360 px mit 5 Seeds.
 - [ ] Slice 2 (ich): Kapitel stromkreis. spannungsquellen: Geschichte vor Quellen und vor QuellenAufgabe; neue Arten QuellenAufgabe zweig (zwei LEDs hintereinander in einem Zweig) und ziel (welche Batterie umdrehen für eine Zielspannung), dazu je ein kurzer Block auf der Seite, der den Gedanken lehrt; Übungs-IDs bleiben. Danach Laientest und Fachprüfung des Kapitels (fremde Sub-Agenten), Funde beheben.
 - [ ] Slice 3 (ich): Kapitel schaltungen. Geschichte vor SchaltungBauen auf schalter-schaltzeichen, spätere Seiten nur Aufgabe; Laientest des Kapitels, Funde beheben.
 - [ ] Slice 4 (ich): Kapitel alltag. Keine Komponente; Laientest des Kapitels, was ohne Seite lösbar ist, wird schwerer oder fliegt raus.

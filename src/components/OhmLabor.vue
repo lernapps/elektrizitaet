@@ -5,8 +5,9 @@
 // feedback; Enter in the field checks too.
 import { computed, ref, watch } from "vue";
 import Fluss from "./Fluss.vue";
-import Zeiger from "./Zeiger.vue";
+import Skalenzeiger from "./Skalenzeiger.vue";
 import { fill, fmt } from "./Fluss.ts";
+import { dial } from "./Skalenzeiger.ts";
 import { MAX, STEPS, STOCK, generate, measure, type Answer, type Point } from "./OhmLabor.ts";
 
 interface Texts {
@@ -25,6 +26,8 @@ interface Texts {
   whyValue: string;
   reset: string;
   decimal: string;
+  /** For a screen reader: where the two needles stand, with {u} and {i}. */
+  needles: string;
 }
 const props = defineProps<{ seed: number; texts: Texts }>();
 const emit = defineEmits<{ answer: [Answer | undefined] }>();
@@ -39,6 +42,14 @@ const sep = computed(() => props.texts.decimal);
 const volts = computed(() => STEPS[step.value]!);
 const now = computed(() => measure(task.value, volts.value));
 const top = computed(() => MAX / STOCK[0]!);
+const voltRange = dial(MAX);
+const ampRange = computed(() => dial(top.value));
+const needleText = computed(() =>
+  fill(props.texts.needles, {
+    u: `${fmt(now.value.volts, 1, sep.value)} V`,
+    i: `${fmt(now.value.amps, 3, sep.value)} A`,
+  }),
+);
 const named = computed(() => {
   const x = Number(typed.value.replace(",", "."));
   return typed.value.trim() === "" || Number.isNaN(x) ? null : x;
@@ -84,26 +95,46 @@ watch(
     <p>{{ texts.hint }}</p>
 
     <div class="ol-board" role="group" :aria-label="texts.board">
-      <svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">
-        <rect width="400" height="230" fill="#fff" />
+      <svg viewBox="0 0 400 350" aria-hidden="true" focusable="false">
+        <rect width="400" height="350" class="ol-grund" />
         <Fluss d="M50 108V30H170" :current="now.amps" :scale="top" />
-        <Fluss d="M230 30H350V200H50V126" :current="now.amps" :scale="top" />
-        <path d="M30 108H70" stroke="#111" stroke-width="3" />
-        <path d="M40 126H60" stroke="#111" stroke-width="7" />
-        <rect x="170" y="18" width="60" height="24" fill="#fff" stroke="#111" stroke-width="3" />
-        <text x="200" y="35" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">?</text>
-        <path d="M170 30V70H200M200 70H230V30" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4" />
-        <Zeiger
-          :x="200"
-          :y="105"
-          kind="V"
-          :value="now.volts"
-          :blank="false"
-          :max="MAX"
-          :decimals="1"
+        <Fluss d="M230 30H350V200H50V126" :current="now.amps" :scale="top" :pfeil="0.25" />
+        <path d="M30 108H70" class="ol-linie" stroke-width="3" />
+        <path d="M40 126H60" class="ol-linie" stroke-width="7" />
+        <text x="24" y="102" text-anchor="end" class="ol-text">+</text>
+        <rect x="170" y="18" width="60" height="24" class="ol-bauteil" />
+        <text x="200" y="35" text-anchor="middle" class="ol-text ol-fett">?</text>
+        <path d="M170 30V70H200M200 70H230V30" class="ol-kabel" />
+        <circle cx="200" cy="88" r="18" class="ol-bauteil" />
+        <text x="200" y="94" text-anchor="middle" class="ol-text ol-fett">V</text>
+        <circle cx="350" cy="115" r="18" class="ol-bauteil" />
+        <text x="350" y="121" text-anchor="middle" class="ol-text ol-fett">A</text>
+        <Skalenzeiger
+          :x="100"
+          :y="270"
+          :min="0"
+          :max="voltRange.max"
+          :step="voltRange.step"
+          :label="voltRange.label"
           :separator="sep"
+          :value="now.volts"
+          unit="V"
+          :weich="true"
+          :size="1.15"
         />
-        <Zeiger :x="350" :y="115" kind="A" :value="now.amps" :blank="false" :max="top" :decimals="3" :separator="sep" />
+        <Skalenzeiger
+          :x="300"
+          :y="270"
+          :min="0"
+          :max="ampRange.max"
+          :step="ampRange.step"
+          :label="ampRange.label"
+          :separator="sep"
+          :value="now.amps"
+          unit="A"
+          :weich="true"
+          :size="1.15"
+        />
       </svg>
     </div>
 
@@ -117,25 +148,27 @@ watch(
 
     <div class="ol-board" role="img" :aria-label="`${texts.plot} ${recordedText}`">
       <svg viewBox="0 0 400 270" aria-hidden="true" focusable="false">
-        <rect width="400" height="270" fill="#fff" />
-        <g stroke="#111" stroke-width="2" fill="none">
+        <rect width="400" height="270" class="ol-grund" />
+        <g class="ol-achse">
           <path :d="`M${X0} ${Y0}V20M${X0} ${Y0}H380`" />
           <path v-for="t in xTicks" :key="`x${t}`" :d="`M${px(t)} ${Y0}v6`" />
           <path v-for="(t, i) in yTicks" :key="`y${i}`" :d="`M${X0 - 6} ${py(t)}h6`" />
         </g>
-        <g font-size="12" fill="#111" text-anchor="middle">
+        <g class="ol-text ol-klein" text-anchor="middle">
           <text v-for="t in xTicks" :key="`xt${t}`" :x="px(t)" :y="Y0 + 20">{{ t }}</text>
           <text v-for="(t, i) in yTicks" :key="`yt${i}`" :x="X0 - 10" :y="py(t) + 4" text-anchor="end">
             {{ fmt(t, 2, sep) }}
           </text>
-          <text :x="380" :y="Y0 + 40" font-size="14" font-weight="bold" text-anchor="end">U in V</text>
-          <text :x="X0 + 8" y="14" font-size="14" font-weight="bold" text-anchor="start">I in A</text>
+          <text :x="380" :y="Y0 + 40" class="ol-fett" text-anchor="end">U in V</text>
+          <text :x="X0 + 8" y="14" class="ol-fett" text-anchor="start">I in A</text>
         </g>
-        <circle v-for="p in points" :key="p.volts" :cx="px(p.volts)" :cy="py(p.amps)" r="6" fill="#b00020" />
+        <circle v-for="p in points" :key="p.volts" :cx="px(p.volts)" :cy="py(p.amps)" r="6" class="ol-punkt" />
       </svg>
     </div>
 
-    <p role="status">{{ recordedText }}</p>
+    <p role="status">
+      {{ recordedText }} <span class="ol-sr">{{ needleText }}</span>
+    </p>
     <label class="ol-row">
       {{ texts.resistance }}
       <input v-model="typed" type="text" inputmode="decimal" size="6" />
@@ -178,6 +211,48 @@ watch(
 .ol-row input[type="range"] {
   width: 100%;
   min-height: 2.75rem;
+}
+.ol-grund {
+  fill: var(--page-surface);
+}
+.ol-linie {
+  stroke: var(--page-text);
+}
+.ol-bauteil {
+  fill: var(--page-surface);
+  stroke: var(--page-text);
+  stroke-width: 3;
+}
+.ol-kabel,
+.ol-achse {
+  fill: none;
+  stroke: var(--page-text);
+  stroke-width: 2;
+}
+.ol-kabel {
+  stroke-dasharray: 5 4;
+}
+.ol-text {
+  fill: var(--page-text);
+  font-size: 14px;
+}
+.ol-klein {
+  font-size: 12px;
+}
+.ol-fett {
+  font-weight: bold;
+  font-size: 14px;
+}
+.ol-punkt {
+  fill: var(--page-accent);
+}
+.ol-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .ol-row input[type="text"] {
   min-height: 2.75rem;

@@ -152,8 +152,8 @@ blocks:
               en: "The ammeter is straight across the battery: that is a short circuit, and no current flows through
                 the device."
             whyValue:
-              de: Das Amperemeter zeigt {v}, verlangt sind {T} A. Der Strom ist die Spannung geteilt durch den Widerstand.
-              en: The ammeter shows {v}, but {T} A are asked. The current is the voltage divided by the resistance.
+              de: Der Zeiger steht nicht bei {T} A. Ein kleinerer Widerstand lässt mehr Strom durch, ein größerer weniger.
+              en: The needle does not stand at {T} A. A smaller resistor lets more current through, a larger one less.
             resistor:
               de: "{n} Ω"
               en: "{n} Ω"
@@ -191,8 +191,11 @@ blocks:
               de: Kurzschluss! Das Amperemeter überbrückt die Batterie, und es fließt viel zu viel Strom.
               en: Short circuit! The ammeter bridges the battery, and far too much current flows.
             ammeter:
-              de: Das Amperemeter zeigt {v}.
-              en: The ammeter shows {v}.
+              de: Der Strom fließt. Lies am Zeiger ab, wie viel das Amperemeter zeigt.
+              en: The current flows. Read off the needle how much the ammeter shows.
+            needle:
+              de: Der Zeiger steht bei {v}.
+              en: The needle stands at {v}.
             noAmmeter:
               de: Noch kein Amperemeter eingebaut.
               en: No ammeter built in yet.

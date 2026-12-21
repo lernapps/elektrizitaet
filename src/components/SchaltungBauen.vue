@@ -190,18 +190,18 @@ watch(
 
     <div class="bau-board" role="group" :aria-label="simple ? texts.boardSimple : texts.board">
       <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
-        <rect width="400" height="300" fill="#fff" />
-        <g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="400" height="300" class="bau-grund" />
+        <g class="bau-tinte" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <template v-if="simple">
             <Fluss d="M50 126V40H330V260H50V174" :current="flow.total" :scale="1.5" />
           </template>
           <template v-else>
-            <Fluss d="M50 126V40H220" :current="flow.total" :scale="1.5" />
+            <Fluss d="M50 126V40H220" :current="flow.total" :scale="1.5" :pfeil="0.2" />
             <Fluss d="M220 40H330" :current="flow.second" :scale="1.5" />
             <Fluss d="M220 40V260" :current="flow.first" :scale="1.5" />
             <Fluss d="M330 40V260" :current="flow.second" :scale="1.5" />
             <Fluss d="M330 260H220" :current="flow.second" :scale="1.5" />
-            <Fluss d="M220 260H50V174" :current="flow.total" :scale="1.5" />
+            <Fluss d="M220 260H50V174" :current="flow.total" :scale="1.5" :pfeil="0.8" />
           </template>
           <path d="M20 134H80" />
           <path d="M32 152H68" stroke-width="7" />
@@ -216,24 +216,24 @@ watch(
                 rx="8"
                 stroke-dasharray="5 5"
                 stroke-width="2"
-                stroke="#777"
+                class="bau-platz"
               />
               <template v-else>
-                <rect x="-26" y="-26" width="52" height="52" rx="8" fill="#fff" stroke="#bbb" stroke-width="1.5" />
+                <rect x="-26" y="-26" width="52" height="52" rx="8" stroke-width="1.5" class="bau-feld" />
                 <template v-if="kind(id) === 'lamp'">
                   <path d="M-26 0H-14M14 0H26" />
                   <circle v-if="isLit(id)" r="24" fill="#ffd400" opacity="0.35" stroke="none" />
                   <circle
                     r="14"
-                    :fill="isLit(id) ? '#ffd400' : '#fff'"
+                    :class="isLit(id) ? 'bau-an' : 'bau-aus'"
                     :stroke-dasharray="isOut(id) ? '4 4' : undefined"
                   />
                   <path d="M-9 -9L9 9M9 -9L-9 9" />
                 </template>
                 <template v-else>
                   <path d="M-26 0H-14M14 0H26" />
-                  <circle cx="-14" r="3.5" fill="#111" />
-                  <circle cx="14" r="3.5" fill="#111" />
+                  <circle cx="-14" r="3.5" class="bau-punkt" />
+                  <circle cx="14" r="3.5" class="bau-punkt" />
                   <path v-if="isClosed(id)" d="M-14 0H14" stroke-width="4" />
                   <path v-else d="M-14 0L10 -16" stroke-width="4" />
                 </template>
@@ -241,7 +241,8 @@ watch(
             </g>
           </template>
         </g>
-        <text x="90" y="156" font-size="15" fill="#111">{{ texts.battery }}</text>
+        <text x="14" y="128" text-anchor="end" class="bau-text">+</text>
+        <text x="86" y="158" class="bau-text">{{ texts.battery }}</text>
       </svg>
       <button
         v-for="id in places"
@@ -263,6 +264,30 @@ watch(
 </template>
 
 <style scoped>
+.bau-grund,
+.bau-aus {
+  fill: var(--page-surface);
+}
+.bau-tinte {
+  stroke: var(--page-text);
+}
+.bau-platz {
+  stroke: var(--page-muted);
+}
+.bau-feld {
+  fill: var(--page-surface);
+  stroke: var(--page-border);
+}
+.bau-an {
+  fill: #ffd400;
+}
+.bau-punkt {
+  fill: var(--page-text);
+}
+.bau-text {
+  fill: var(--page-text);
+  font-size: 15px;
+}
 .bau-bar {
   display: flex;
   flex-wrap: wrap;
@@ -302,10 +327,10 @@ watch(
   cursor: pointer;
 }
 .bau-slot:hover {
-  background: rgba(0, 90, 220, 0.12);
+  outline: 2px dashed var(--page-accent);
 }
 .bau-slot:focus-visible {
-  outline: 3px solid #0050d0;
+  outline: 3px solid var(--page-accent);
   outline-offset: 1px;
 }
 .bau-short {

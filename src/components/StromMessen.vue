@@ -5,8 +5,9 @@
 // answer is checked (checked), the power is on and the ammeter shows what it measures.
 import { computed, ref, watch } from "vue";
 import Fluss from "./Fluss.vue";
-import Zeiger from "./Zeiger.vue";
+import Skalenzeiger from "./Skalenzeiger.vue";
 import { fill, fmt } from "./Fluss.ts";
+import { dial } from "./Skalenzeiger.ts";
 import { STOCK, generate, measure, type Answer, type Spot } from "./StromMessen.ts";
 
 interface Texts {
@@ -22,6 +23,8 @@ interface Texts {
   hint: string;
   short: string;
   ammeter: string;
+  /** For a screen reader: where the needle stands, with {v}. */
+  needle: string;
   noAmmeter: string;
   taskLabel: string;
   task: string;
@@ -55,6 +58,11 @@ const reading = computed(() => measure(task.value.volts, answer.value));
 const current = computed(() => (powered.value ? reading.value.loop : 0));
 const shown = computed(() => (powered.value ? reading.value.ammeter : null));
 const scale = computed(() => task.value.volts / STOCK[0]!);
+const range = computed(() => dial(scale.value));
+// Across the source the ammeter is a short circuit: its needle hits the end of the scale.
+const needleAt = computed(() =>
+  !powered.value ? 0 : reading.value.short ? range.value.max * 1.2 : (shown.value ?? 0),
+);
 const sep = computed(() => props.texts.decimal);
 
 const POS = { a: { x: 130, y: 40 }, b: { x: 200, y: 230 }, par: { x: 100, y: 135 } };
@@ -77,7 +85,12 @@ const readingText = computed(() =>
       ? props.texts.short
       : reading.value.ammeter === null
         ? props.texts.noAmmeter
-        : fill(props.texts.ammeter, { v: `${fmt(reading.value.ammeter, 3, sep.value)} A` }),
+        : props.texts.ammeter,
+);
+const needleText = computed(() =>
+  powered.value && reading.value.ammeter !== null
+    ? fill(props.texts.needle, { v: `${fmt(reading.value.ammeter, 3, sep.value)} A` })
+    : "",
 );
 // The answer: the place and the resistor, given when the learner changes either; none again after "Zurücksetzen".
 const choose = (value: number) => {
@@ -108,41 +121,40 @@ watch(
     <p class="sm-hint">{{ texts.hint }}</p>
 
     <div class="sm-board" role="group" :aria-label="texts.board">
-      <svg viewBox="0 0 400 310" aria-hidden="true" focusable="false">
-        <rect width="400" height="310" fill="#fff" />
-        <Fluss d="M50 128V40H220" :current="current" :scale="scale" />
-        <Fluss d="M280 40H350V230H50V146" :current="current" :scale="scale" />
-        <Fluss v-if="powered && reading.short" d="M100 40V230" :current="scale * 4" :scale="scale" colour="#b00020" />
-        <path d="M30 128H70" stroke="#111" stroke-width="3" />
-        <path d="M40 146H60" stroke="#111" stroke-width="7" />
-        <text x="82" y="150" font-size="14" fill="#111">{{ fmt(task.volts, 0, sep) }} V</text>
-        <rect x="220" y="28" width="60" height="24" fill="#fff" stroke="#111" stroke-width="3" />
-        <text x="250" y="20" text-anchor="middle" font-size="14" fill="#111">{{ ohm }} Ω</text>
+      <svg viewBox="0 0 400 430" aria-hidden="true" focusable="false">
+        <rect width="400" height="430" class="sm-grund" />
+        <Fluss d="M50 128V40H220" :current="current" :scale="scale" :pfeil="0.75" />
+        <Fluss d="M280 40H350V230H50V146" :current="current" :scale="scale" :pfeil="0.25" />
+        <Fluss v-if="powered && reading.short" d="M100 40V230" :current="scale * 4" :scale="scale" :pfeil="0.75" />
+        <path d="M30 128H70" class="sm-linie" stroke-width="3" />
+        <path d="M40 146H60" class="sm-linie" stroke-width="7" />
+        <text x="24" y="122" text-anchor="end" class="sm-text">+</text>
+        <text x="82" y="150" class="sm-text">{{ fmt(task.volts, 0, sep) }} V</text>
+        <rect x="220" y="28" width="60" height="24" class="sm-bauteil" />
+        <text x="250" y="20" text-anchor="middle" class="sm-text">{{ ohm }} Ω</text>
         <template v-for="(id, i) in spots" :key="id">
-          <circle
-            v-if="spot !== id"
-            :cx="POS[id].x"
-            :cy="POS[id].y"
-            r="18"
-            fill="#fff"
-            stroke="#666"
-            stroke-width="2"
-            stroke-dasharray="5 4"
-          />
-          <text v-if="spot !== id" :x="POS[id].x" :y="POS[id].y + 5" text-anchor="middle" font-size="14" fill="#444">
-            {{ i + 1 }}
-          </text>
+          <template v-if="spot !== id">
+            <circle :cx="POS[id].x" :cy="POS[id].y" r="18" class="sm-platz" />
+            <text :x="POS[id].x" :y="POS[id].y + 5" text-anchor="middle" class="sm-text sm-leise">{{ i + 1 }}</text>
+          </template>
+          <template v-else>
+            <circle :cx="POS[id].x" :cy="POS[id].y" r="18" class="sm-bauteil" />
+            <text :x="POS[id].x" :y="POS[id].y + 6" text-anchor="middle" class="sm-text sm-fett">A</text>
+          </template>
         </template>
-        <Zeiger
+        <Skalenzeiger
           v-if="spot !== null"
-          :x="POS[spot].x"
-          :y="POS[spot].y"
-          kind="A"
-          :value="shown ?? 0"
-          :blank="shown === null"
-          :max="scale"
-          :decimals="3"
+          :x="200"
+          :y="340"
+          :min="0"
+          :max="range.max"
+          :step="range.step"
+          :label="range.label"
           :separator="sep"
+          :value="needleAt"
+          unit="A"
+          :weich="true"
+          :size="1.4"
         />
       </svg>
       <button
@@ -150,7 +162,7 @@ watch(
         :key="id"
         type="button"
         class="sm-spot"
-        :style="{ left: `${(POS[id].x / 400) * 100}%`, top: `${(POS[id].y / 310) * 100}%` }"
+        :style="{ left: `${(POS[id].x / 400) * 100}%`, top: `${(POS[id].y / 430) * 100}%` }"
         :aria-label="spotLabel(id)"
         @click="press(id)"
       ></button>
@@ -161,7 +173,9 @@ watch(
         {{ fill(texts.resistor, { n: String(value) }) }}
       </button>
     </div>
-    <p role="status" :class="{ 'sm-warn': powered && reading.short }">{{ readingText }}</p>
+    <p role="status" :class="{ 'sm-warn': powered && reading.short }">
+      {{ readingText }} <span class="sm-sr">{{ needleText }}</span>
+    </p>
     <div class="sm-bar">
       <button type="button" :aria-pressed="powered" @click="powered = !powered">
         {{ powered ? texts.switchOff : texts.switchOn }}
@@ -211,13 +225,49 @@ watch(
   cursor: pointer;
 }
 .sm-spot:hover {
-  background: rgba(0, 90, 220, 0.12);
+  outline: 2px dashed var(--page-accent);
 }
 .sm-spot:focus-visible {
-  outline: 3px solid #0050d0;
+  outline: 3px solid var(--page-accent);
   outline-offset: 1px;
 }
 .sm-warn {
   font-weight: bold;
+}
+.sm-grund {
+  fill: var(--page-surface);
+}
+.sm-linie {
+  stroke: var(--page-text);
+}
+.sm-bauteil {
+  fill: var(--page-surface);
+  stroke: var(--page-text);
+  stroke-width: 3;
+}
+.sm-platz {
+  fill: var(--page-surface);
+  stroke: var(--page-muted);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.sm-text {
+  fill: var(--page-text);
+  font-size: 14px;
+}
+.sm-leise {
+  fill: var(--page-muted);
+}
+.sm-fett {
+  font-weight: bold;
+  font-size: 16px;
+}
+.sm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 </style>

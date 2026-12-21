@@ -160,9 +160,9 @@ blocks:
               de: "Das Voltmeter zeigt 0 V: Zwischen zwei Punkten an derselben Leitung liegt keine Spannung."
               en: "The voltmeter shows 0 V: there is no voltage between two points on the same wire."
             whyValue:
-              de: "Das Voltmeter zeigt {v}, verlangt sind {T} V. Miss an einem Widerstand: einen Punkt davor, einen
+              de: "Der Zeiger steht nicht bei {T} V. Miss an einem Widerstand: einen Punkt davor, einen
                 dahinter."
-              en: "The voltmeter shows {v}, but {T} V are asked. Measure across one resistor: one point before it, one
+              en: "The needle does not stand at {T} V. Measure across one resistor: one point before it, one
                 after it."
             board:
               de: Stromkreis mit Batterie und zwei Widerständen und vier Punkten, an die du das Voltmeter anschließt
@@ -185,8 +185,11 @@ blocks:
                 the power on and read the voltmeter. The wire is red where the voltage is high and blue where it is
                 low."
             voltmeter:
-              de: Das Voltmeter zeigt {v}.
-              en: The voltmeter shows {v}.
+              de: Der Strom fließt. Lies am Zeiger ab, wie viel das Voltmeter zeigt.
+              en: The current flows. Read off the needle how much the voltmeter shows.
+            needle:
+              de: Der Zeiger steht bei {v}.
+              en: The needle stands at {v}.
             noVoltmeter:
               de: Wähle zwei Punkte für das Voltmeter.
               en: Choose two points for the voltmeter.

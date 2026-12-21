@@ -187,8 +187,8 @@ blocks:
             - reihe
           texts:
             battery:
-              de: Batterie
-              en: Battery
+              de: 4,5 V
+              en: 4.5 V
             board:
               de: "Schaltbrett mit sechs Plätzen: oben und unten die Hauptleitung, daneben zwei Zweige"
               en: "Circuit board with six places: the main wire at the top and bottom, and two branches beside it"
