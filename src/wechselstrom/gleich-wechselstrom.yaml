@@ -42,14 +42,21 @@ blocks:
       - type: text
         text:
           de: >-
+
+
             **Das siehst du:** oben den Stromkreis mit der Quelle links und LED 1 und LED 2, Punkte mit Pfeilspitzen für den
             Strom, darunter ein Messgerät mit Zeiger und Skala für die Spannung, ganz unten die Kurve der Spannung über der Zeit.
+
             **Das bedienst du:** die Knöpfe für die Quelle, „Batterie umdrehen“, bei der Wechselspannungsquelle den Regler für die
             Frequenz, und „Anhalten“.
           en: >-
+
+
             **What you see:** at the top the circuit with the source on the left and LED 1 and LED 2, dots with arrowheads for
             the current, below it a meter with a needle and a scale for the voltage, at the bottom the curve of the voltage over
-            time. **What you do:** the buttons for the source, “Turn the battery around”, the frequency slider of the
+            time.
+
+            **What you do:** the buttons for the source, “Turn the battery around”, the frequency slider of the
             alternating-voltage source, and “Pause”.
       - type: text
         text:
@@ -263,13 +270,19 @@ blocks:
         text:
           de: >-
             Stell dir vor, im Physikraum stehen Schaltungen mit zwei LEDs unter einem Tuch, nur die Quelle schaut heraus.
-            Bevor das Tuch fällt, sagst du voraus, was jede LED tun wird. **Das siehst du:** den Schaltplan mit der Quelle
+            Bevor das Tuch fällt, sagst du voraus, was jede LED tun wird.
+
+            **Das siehst du:** den Schaltplan mit der Quelle
             (Batterie mit + an der langen dünnen Platte, oder das Wellenzeichen mit der Frequenz) und LED 1 und LED 2. **Das
             bedienst du:** Du wählst für jede LED, was sie tut, dann „Prüfen“. Stimmt es, läuft das Bild in echter Zeit.
           en: >-
             Imagine circuits with two LEDs standing under a cloth in the physics room, only the source sticks out. Before the
-            cloth comes off, you predict what each LED will do. **What you see:** the circuit diagram with the source (a battery
-            with + at the longer thin line, or the wave sign with the frequency) and LED 1 and LED 2. **What you do:** you choose
+            cloth comes off, you predict what each LED will do.
+
+            **What you see:** the circuit diagram with the source (a battery
+            with + at the longer thin line, or the wave sign with the frequency) and LED 1 and LED 2.
+
+            **What you do:** you choose
             for each LED what it does, then “Check”. If you are right, the picture runs in real time.
       - type: vue-component
         component: WechselAufgabe

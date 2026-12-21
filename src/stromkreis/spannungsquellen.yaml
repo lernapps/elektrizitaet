@@ -44,17 +44,25 @@ blocks:
       - type: text
         text:
           de: >-
+
+
             **Das siehst du:** links die Quelle als Kasten mit + und −, rechts die Lampe (Kreis mit Kreuz) und die LED. Die LED
             ist als Dreieck mit Strich gezeichnet: Sie lässt den Strom nur in Richtung der Dreiecksspitze durch. Punkte mit
             Pfeilspitzen laufen durch die Leitungen und zeigen, wie der Strom fließt. Unter dem Bild steht, wie hell Lampe und LED leuchten.
-            Das Schaltzeichen der Quelle siehst du bei „Das merkst du dir“. **Das bedienst du:** Oben wählst du die Quelle, mit
+            Das Schaltzeichen der Quelle siehst du bei „Das merkst du dir“.
+
+            **Das bedienst du:** Oben wählst du die Quelle, mit
             „Quelle umdrehen“ tauschst du die Pole. Beim Netzgerät stellst du die Spannung ein, beim Solarmodul schaltest du das
             Licht an und aus. „Anhalten“ hält die Punkte an.
           en: >-
+
+
             **What you see:** on the left the source as a box with + and −, on the right the lamp (circle with a cross) and the
             LED. The LED is drawn as a triangle with a bar: it lets the current through only in the direction its tip points.
             Dots with arrowheads run through the wires and show how the current flows. Below the picture you read how brightly the lamp
-            and the LED light. You see the circuit symbol of the source under “What to remember”. **What you do:** at the top
+            and the LED light. You see the circuit symbol of the source under “What to remember”.
+
+            **What you do:** at the top
             you choose the source, “Turn the source around” swaps the poles. On the power supply you set the voltage, on the
             solar module you switch the light on and off. “Pause” stops the dots.
       - type: vue-component
@@ -304,14 +312,22 @@ blocks:
         text:
           de: >-
             Stell dir vor, deine Lehrerin zeichnet einen Schaltplan an die Tafel. Bevor jemand den Strom einschaltet, sollst du
-            vorhersagen, welche LEDs leuchten werden. **Das siehst du:** den Schaltplan mit dem Schaltzeichen der Quelle links (das
-            + steht an der langen dünnen Platte) und drei Wegen mit vier LEDs. **Das bedienst du:** Unter dem Bild tippst du bei
+            vorhersagen, welche LEDs leuchten werden.
+
+            **Das siehst du:** den Schaltplan mit dem Schaltzeichen der Quelle links (das
+            + steht an der langen dünnen Platte) und drei Wegen mit vier LEDs.
+
+            **Das bedienst du:** Unter dem Bild tippst du bei
             jeder LED, ob sie leuchtet oder dunkel bleibt, dann „Prüfen“. Stimmt alles, laufen die Punkte mit Pfeilspitzen, und
             die LEDs leuchten.
           en: >-
             Imagine your teacher draws a circuit diagram on the board. Before anyone switches the current on, you are to predict
-            which LEDs will light. **What you see:** the circuit diagram with the circuit symbol of the source on the left (the +
-            is at the longer thin line) and three branches with four LEDs. **What you do:** below the picture you tap for each LED
+            which LEDs will light.
+
+            **What you see:** the circuit diagram with the circuit symbol of the source on the left (the +
+            is at the longer thin line) and three branches with four LEDs.
+
+            **What you do:** below the picture you tap for each LED
             whether it lights or stays dark, then “Check”. If everything is right, the dots with arrowheads run and the LEDs
             light.
       - type: vue-component
