@@ -34,38 +34,46 @@ blocks:
         header:
           - de: Wirkung
             en: Effect
-          - de: Was passiert
-            en: What happens
-          - de: Beispiel
-            en: Example
+          - de: Was passiert, und wo man sie nutzt
+            en: What happens, and where it is used
         rowHeaders: true
         rows:
           - - de: Wärmewirkung
               en: Heating effect
-            - de: Der Draht wird warm oder heiß
-              en: The wire gets warm or hot
-            - de: Toaster, Föhn, Herdplatte, Glühlampe
-              en: Toaster, hairdryer, hob, incandescent bulb
+            - de: "Ein Draht wird warm, heiß oder glüht sogar. Toaster, Föhn, Herdplatte, Wasserkocher und die Glühlampe."
+              en: "A wire gets warm, hot or even glows. Toaster, hairdryer, hob, kettle and the incandescent bulb."
           - - de: Lichtwirkung
               en: Light effect
-            - de: Der Strom bringt etwas zum Leuchten
-              en: The current makes something glow
-            - de: LED-Lampe, Leuchtstoffröhre
-              en: LED lamp, fluorescent tube
+            - de: "Ein Bauteil leuchtet, ohne dafür heiß zu werden. LED-Lampe, Leuchtstoffröhre."
+              en: "A part shines without getting hot for it. LED lamp, fluorescent tube."
           - - de: Magnetwirkung
               en: Magnetic effect
-            - de: Der Strom erzeugt ein Magnetfeld
-              en: The current creates a magnetic field
-            - de: Klingel, Elektromagnet am Kran
-              en: Bell, electromagnet on a crane
+            - de: "Ein Draht mit Strom wirkt wie ein Magnet und zieht Eisen an. Ohne Strom ist die Wirkung weg. Klingel, Elektromagnet am Kran."
+              en: "A wire carrying current acts like a magnet and attracts iron. Without current the effect is gone. Bell, electromagnet on a crane."
       - type: text
         text:
           de: |
-            Jede dieser Wirkungen kannst du nutzen. Manchmal tritt auch eine Wirkung auf, die du nicht willst: Ein dünnes
-            Kabel, durch das zu viel Strom fließt, wird heiß. Das kann einen Brand auslösen.
+            Wickelst du einen Draht oft um einen Eisennagel, hast du eine **Spule** mit Eisenkern. Fließt Strom hindurch, wird
+            sie zum **Elektromagneten**: Sie zieht Büroklammern an, bis du den Strom abschaltest.
+
+            Eine **Glühlampe** leuchtet, weil ihr dünner Draht so heiß wird, dass er glüht. Sie nutzt die Wärmewirkung und wird
+            dabei selbst heiß; den größten Teil der Energie gibt sie als Wärme ab. Eine **LED** (Leuchtdiode) leuchtet direkt
+            und bleibt fast kühl. Darum braucht sie für dieselbe Helligkeit viel weniger Energie.
+
+            Manchmal tritt eine Wirkung auf, die du nicht willst: Fließt viel Strom durch ein dünnes Kabel, wird es heiß. Je
+            dünner das Kabel und je mehr Strom, desto heißer. Das kann einen Brand auslösen. Darum haben Geräte, die viel Strom
+            brauchen, wie ein Föhn, ein dickeres Kabel.
           en: |
-            You can use each of these effects. Sometimes an effect occurs that you do not want: a thin cable with too
-            much current flowing through it gets hot. That can start a fire.
+            If you wind a wire many times round an iron nail, you have a **coil** with an iron core. When current flows through
+            it, it becomes an **electromagnet**: it picks up paper clips until you switch the current off.
+
+            An **incandescent bulb** shines because its thin wire gets so hot that it glows. It uses the heating effect and gets
+            hot itself; it gives off most of its energy as heat. An **LED** (light-emitting diode) shines directly and stays
+            almost cool. That is why it needs much less energy for the same brightness.
+
+            Sometimes an effect occurs that you do not want: if a lot of current flows through a thin cable, it gets hot. The
+            thinner the cable and the more current, the hotter. That can start a fire. That is why devices that need a lot of
+            current, like a hairdryer, have a thicker cable.
   - type: section
     id: beispiel
     title:
@@ -80,11 +88,15 @@ blocks:
           - type: text
             text:
               de: |
-                Drückst du den Klingelknopf, fließt Strom durch eine Spule. Sie wird zum **Elektromagneten**, zieht
-                einen kleinen Hammer an und schlägt gegen die Glocke. Das ist die Magnetwirkung des Stroms.
+                Drückst du den Klingelknopf, fließt Strom durch eine Spule. Sie wird zum **Elektromagneten** und zieht einen
+                kleinen Hammer an, der gegen die Glocke schlägt. Dabei öffnet der Hammer einen Kontakt: Der Strom ist weg, die
+                Spule lässt los, und der Hammer federt zurück. Jetzt ist der Kontakt wieder zu, und alles beginnt von vorn. So
+                schlägt der Hammer immer wieder, solange du drückst. Das ist die Magnetwirkung des Stroms.
               en: |
-                When you press the bell button, current flows through a coil. It becomes an **electromagnet**, pulls
-                a small hammer towards it and strikes the bell. That is the magnetic effect of current.
+                When you press the bell button, current flows through a coil. It becomes an **electromagnet** and pulls a small
+                hammer, which strikes the bell. As it moves, the hammer opens a contact: the current stops, the coil lets go,
+                and the hammer springs back. Now the contact is closed again, and everything starts over. So the hammer strikes
+                again and again as long as you press. That is the magnetic effect of current.
   - type: section
     id: uebung
     title:
@@ -94,46 +106,72 @@ blocks:
       - type: matching
         id: wk-zuordnen
         text:
-          de: Ordne jedes Gerät der Wirkung des Stroms zu, die es hauptsächlich nutzt.
-          en: Match each device with the effect of current it mainly uses.
+          de: Welche Wirkung des Stroms nutzt jedes Gerät hauptsächlich?
+          en: Which effect of current does each device mainly use?
         pairs:
           - left:
-              de: Toaster
-              en: Toaster
+              de: Glühlampe
+              en: Incandescent bulb
             right:
               de: Wärmewirkung
               en: Heating effect
           - left:
-              de: LED-Taschenlampe
-              en: LED torch
+              de: LED-Lampe
+              en: LED lamp
             right:
               de: Lichtwirkung
               en: Light effect
           - left:
-              de: Klingel
-              en: Bell
+              de: Nagel mit Draht umwickelt
+              en: Nail wound with wire
             right:
               de: Magnetwirkung
               en: Magnetic effect
         explanation:
-          de:
-            Der Toaster erhitzt Drähte, die LED-Taschenlampe bringt eine Leuchtdiode zum Leuchten, und die Klingel nutzt einen
-            Elektromagneten.
-          en: The toaster heats wires, the LED torch makes a light-emitting diode shine, and the bell uses an electromagnet.
+          de: Die Glühlampe leuchtet, weil ihr Draht glüht, also durch Wärme. Die LED leuchtet direkt. Der umwickelte Nagel wird mit Strom zum Elektromagneten.
+          en: The bulb shines because its wire glows, so through heat. The LED shines directly. The wound nail becomes an electromagnet with current.
         links:
           - title:
               de: Elektromagnet (Wikipedia)
               en: Elektromagnet (German Wikipedia)
             url: https://de.wikipedia.org/wiki/Elektromagnet
-      - type: true-false
+      - type: single-choice
         id: wk-kabel
         text:
-          de: Fließt durch ein dünnes Kabel zu viel Strom, kann es heiß werden.
-          en: If too much current flows through a thin cable, it can get hot.
-        answer: true
+          de: Ein Föhn hat ein dickeres Kabel als eine Nachttischlampe. Warum?
+          en: A hairdryer has a thicker cable than a bedside lamp. Why?
+        options:
+          - text:
+              de: Ein dickes Kabel lässt den Strom schneller zum Föhn fließen.
+              en: A thick cable lets the current flow to the hairdryer faster.
+            correct: false
+            info:
+              de: Es geht nicht um Tempo. Ein dünnes Kabel würde bei viel Strom zu heiß.
+              en: It is not about speed. A thin cable would get too hot with a lot of current.
+          - text:
+              de: Der Föhn braucht mehr Strom, und ein dünnes Kabel würde dabei heiß.
+              en: The hairdryer needs more current, and a thin cable would get hot.
+            correct: true
+            info:
+              de: Je dünner das Kabel und je mehr Strom, desto heißer wird es. Das dicke Kabel bleibt kühl genug.
+              en: The thinner the cable and the more current, the hotter it gets. The thick cable stays cool enough.
+          - text:
+              de: Der Föhn wird nass, und ein dickes Kabel lässt kein Wasser durch.
+              en: The hairdryer gets wet, and a thick cable lets no water through.
+            correct: false
+            info:
+              de: Die Dicke schützt nicht vor Wasser. Mit nassen Händen fasst du keinen Föhn an.
+              en: The thickness does not protect against water. You never touch a hairdryer with wet hands.
+          - text:
+              de: Der Föhn wird heiß, und ein dickes Kabel kühlt ihn dabei ab.
+              en: The hairdryer gets hot, and a thick cable cools it down.
+            correct: false
+            info:
+              de: Das Kabel kühlt den Föhn nicht. Es soll selbst nicht zu heiß werden.
+              en: The cable does not cool the hairdryer. It must not get too hot itself.
         explanation:
-          de: Das ist die Wärmewirkung des Stroms. Zu viel Strom macht ein dünnes Kabel heiß und kann einen Brand verursachen.
-          en: That is the heating effect of current. Too much current makes a thin cable hot and can cause a fire.
+          de: Viel Strom in einem dünnen Kabel bedeutet viel Wärme. Ein dickes Kabel bleibt kühl.
+          en: A lot of current in a thin cable means a lot of heat. A thick cable stays cool.
         links:
           - title:
               de: Elektrischer Strom (Wikipedia)
@@ -142,34 +180,33 @@ blocks:
       - type: single-choice
         id: wk-gluehlampe
         text:
-          de: Welche Wirkung des Stroms nutzt eine Glühlampe, damit sie leuchtet?
-          en: Which effect of current does an incandescent bulb use to shine?
+          de: Eine Glühlampe und eine LED-Lampe leuchten gleich hell. Was stimmt?
+          en: An incandescent bulb and an LED lamp shine equally brightly. What is true?
         options:
           - text:
-              de: Der dünne Draht in der Lampe wird so heiß, dass er glüht.
-              en: The thin wire in the bulb gets so hot that it glows.
+              de: Beide werden gleich warm, weil sie gleich hell leuchten.
+              en: Both get equally warm, because they shine equally brightly.
+            correct: false
+            info:
+              de: Die Glühlampe leuchtet durch Wärme, die LED direkt. Gleich hell heißt nicht gleich warm.
+              en: The bulb shines through heat, the LED directly. Equally bright does not mean equally warm.
+          - text:
+              de: Die LED wird heißer, weil sie kleiner ist und mehr leisten muss.
+              en: The LED gets hotter, because it is smaller and has to work harder.
+            correct: false
+            info:
+              de: Die LED bleibt fast kühl. Sie nutzt die Lichtwirkung.
+              en: The LED stays almost cool. It uses the light effect.
+          - text:
+              de: Die Glühlampe wird viel heißer, weil ihr Draht glühen muss.
+              en: The bulb gets much hotter, because its wire has to glow.
             correct: true
             info:
-              de: Der Draht erhitzt sich durch den Strom und sendet dabei Licht aus. Die Wärmewirkung erzeugt hier das
-                Licht.
-              en: The wire heats up because of the current and gives off light. The heating effect creates the light here.
-          - text:
-              de: Ein Magnet zieht ein Teil in der Lampe an.
-              en: A magnet attracts a part inside the bulb.
-            correct: false
-            info:
-              de: Magnetwirkung nutzt zum Beispiel die Klingel, nicht die Glühlampe.
-              en: The magnetic effect is used by a bell, for example, not by an incandescent bulb.
-          - text:
-              de: Das Glas der Lampe wird vom Strom aufgeladen.
-              en: The glass of the bulb is charged by the current.
-            correct: false
-            info:
-              de: Das Glas ist ein Nichtleiter und leuchtet nicht selbst.
-              en: The glass is an insulator and does not shine by itself.
+              de: Die Glühlampe nutzt die Wärmewirkung. Den größten Teil der Energie gibt sie als Wärme ab.
+              en: The bulb uses the heating effect. It gives off most of its energy as heat.
         explanation:
-          de: In der Glühlampe wird ein dünner Draht durch den Strom so heiß, dass er glüht und Licht abgibt.
-          en: In an incandescent bulb a thin wire is heated by the current until it glows and gives off light.
+          de: Die Glühlampe leuchtet, weil ein Draht glüht, und wird dabei heiß. Die LED leuchtet direkt und bleibt fast kühl.
+          en: The bulb shines because a wire glows, and gets hot doing so. The LED shines directly and stays almost cool.
         links:
           - title:
               de: Glühlampe (Wikipedia)
