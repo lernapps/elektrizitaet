@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { arrowOn, fill, flow, fmt, nice, pick, random, round, same, segments } from "./Fluss.ts";
+import { arrowOn, fill, flow, fmt, nice, pick, random, readNumber, round, same, segments } from "./Fluss.ts";
 
 describe("flow", () => {
   it("lays the dots closer and runs them faster for a larger current", () => {
@@ -52,5 +52,19 @@ describe("arrowOn", () => {
     expect(arrowOn("M280 40H350V230H50V146").deg).toBe(180);
     expect(arrowOn("M100 40V230")).toEqual({ x: 100, y: 135, deg: 90 });
     expect(arrowOn("M0 0L30 40")).toEqual({ x: 15, y: 20, deg: (Math.atan2(40, 30) * 180) / Math.PI });
+  });
+});
+
+describe("readNumber", () => {
+  it("reads a number as a learner types it", () => {
+    expect(readNumber("0,3")).toBe(0.3);
+    expect(readNumber(" 0.3 A")).toBe(0.3);
+    expect(readNumber("+6")).toBe(6);
+    expect(readNumber("−2")).toBe(-2);
+    expect(readNumber("6 e")).toBe(6);
+    expect(readNumber("20 Ω")).toBe(20);
+    expect(readNumber(",5")).toBe(0.5);
+    expect(readNumber("")).toBeUndefined();
+    expect(readNumber("abc")).toBeUndefined();
   });
 });

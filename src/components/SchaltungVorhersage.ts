@@ -2,7 +2,7 @@
 // then switch on and read it. SchaltungVorhersage.vue is the input of the task; the explainer checks an answer with
 // check and gives the message of reason. describe states a task and its solution, about what the exercise is; template,
 // params, mistakes and show give a tutor the task once and each number's inputs and outputs.
-import { fill, fmt, nice, pick, random, same } from "./Fluss.ts";
+import { fill, fmt, nice, pick, random, readNumber, same } from "./Fluss.ts";
 
 export type Kind = "reihe-strom" | "reihe-spannung" | "parallel-gesamt" | "parallel-zweig";
 export const KINDS: readonly Kind[] = ["reihe-strom", "reihe-spannung", "parallel-gesamt", "parallel-zweig"];
@@ -72,9 +72,7 @@ export const wrong = (_task: Task): Answer => ({ value: 0 });
 
 /** The number typed, with a comma or a point; undefined while there is none. */
 export function parse(typed: string): number | undefined {
-  const text = typed.trim().replace(",", ".");
-  const number = Number(text);
-  return text === "" || Number.isNaN(number) ? undefined : number;
+  return readNumber(typed);
 }
 
 export type Why = "series" | "parallel" | "one" | "whole" | "half" | "other";

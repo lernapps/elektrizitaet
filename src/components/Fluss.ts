@@ -79,3 +79,18 @@ export function arrowOn(d: string, share = 0.5): { x: number; y: number; deg: nu
     deg: (Math.atan2(s.y2 - s.y1, s.x2 - s.x1) * 180) / Math.PI,
   };
 }
+
+/**
+ * A number as a learner types it: with a comma or a point, a leading + or minus (also the typographic minus), spaces and a
+ * unit after it ("0,3 A", "+6", "−2", "6 e"). Undefined when it holds no number.
+ */
+export function readNumber(typed: string): number | undefined {
+  const match = typed
+    .trim()
+    .replace(/[−–]/g, "-")
+    .replace(/\s+/g, "")
+    .match(/^([+-]?\d+(?:[.,]\d+)?|[+-]?[.,]\d+)/);
+  if (match === null) return undefined;
+  const number = Number(match[1]!.replace(",", "."));
+  return Number.isNaN(number) ? undefined : number;
+}

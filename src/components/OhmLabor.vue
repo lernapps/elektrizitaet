@@ -6,7 +6,7 @@
 import { computed, ref, watch } from "vue";
 import Fluss from "./Fluss.vue";
 import Skalenzeiger from "./Skalenzeiger.vue";
-import { fill, fmt } from "./Fluss.ts";
+import { fill, fmt, readNumber } from "./Fluss.ts";
 import { dial } from "./Skalenzeiger.ts";
 import { MAX, STEPS, STOCK, generate, measure, type Answer, type Point } from "./OhmLabor.ts";
 
@@ -50,10 +50,7 @@ const needleText = computed(() =>
     i: `${fmt(now.value.amps, 3, sep.value)} A`,
   }),
 );
-const named = computed(() => {
-  const x = Number(typed.value.replace(",", "."));
-  return typed.value.trim() === "" || Number.isNaN(x) ? null : x;
-});
+const named = computed(() => readNumber(typed.value) ?? null);
 
 // The plot: 25 units per volt to the right, up to the largest current of the exercise, 190 units high.
 const X0 = 60;
