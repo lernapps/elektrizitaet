@@ -116,6 +116,28 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, im Physikraum ist eine Schaltung schon aufgebaut, aber der Strom ist noch aus. Deine Lehrerin fragt:
+            „Was wird das Messgerät gleich zeigen?“ Erst wenn deine Vorhersage stimmt, wird eingeschaltet.
+
+            **Das siehst du:** den Schaltplan mit Batterie (+ und Spannung), zwei Widerständen mit ihren Werten und einem
+            Messgerät (Kreis mit A oder V), darunter dessen Zeiger mit Skala.
+
+            **Das bedienst du:** Schreib deine Vorhersage in das Feld und prüfe. Stimmt sie, fließt der Strom, die Punkte mit
+            Pfeilspitzen laufen, und der Zeiger bestätigt deine Zahl. Stimmt sie nicht, bleibt alles aus, damit das Messgerät die
+            Lösung nicht verrät.
+          en: >-
+            Imagine a circuit is already set up in the physics room, but the power is still off. Your teacher asks: “What will
+            the meter show in a moment?” Only when your prediction is right is the power switched on.
+
+            **What you see:** the circuit diagram with the battery (+ and its voltage), two resistors with their values and a
+            meter (circle with A or V), below it its needle with a scale.
+
+            **What you do:** write your prediction in the field and check. If it is right, the current flows, the dots with
+            arrowheads run and the needle confirms your number. If not, everything stays off, so that the meter does not give the
+            solution away.
       - type: vue-component
         component: SchaltungVorhersage
         props:
