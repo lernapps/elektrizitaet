@@ -52,11 +52,34 @@ blocks:
             of the part you want to measure."
       - type: text
         text:
-          de: "Typische Spannungen: - Mignonzelle (AA-Batterie): 1,5 V - Flachbatterie: 4,5 V - Autobatterie: 12 V -
-            Steckdose: 230 V
+          de: "Typische Spannungen:
+
+
+            - Mignonzelle (AA-Batterie): 1,5 V
+
+
+            - Flachbatterie: 4,5 V
+
+
+            - Autobatterie: 12 V
+
+
+            - Steckdose: 230 V
 
             "
-          en: "Typical voltages: - AA battery: 1.5 V - flat battery: 4.5 V - car battery: 12 V - socket: 230 V
+          en: "Typical voltages:
+
+
+            - AA battery: 1.5 V
+
+
+            - flat battery: 4.5 V
+
+
+            - car battery: 12 V
+
+
+            - socket: 230 V
 
             "
       - type: figure

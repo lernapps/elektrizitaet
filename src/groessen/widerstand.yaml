@@ -186,10 +186,11 @@ blocks:
               de: Verändere Länge und Dicke mit den Reglern. Beobachte die Punkte im Draht und das Amperemeter.
               en: Change the length and thickness with the sliders. Watch the dots in the wire and the ammeter.
             task:
-              de: Lies ab, was das Amperemeter am Anfang zeigt. Stelle Länge und Dicke des Drahts so ein, dass es
-                mindestens {K}-mal so viel zeigt.
-              en: Read off what the ammeter shows at the start. Set the length and thickness of the wire so that it
-                shows at least {K} times as much.
+              de: Der gestrichelte Strich auf der Skala zeigt, wo der Zeiger am Anfang stand. Stelle Länge und Dicke des
+                Drahts so ein, dass das Amperemeter mindestens {K}-mal so viel zeigt.
+              en:
+                The dashed line on the scale shows where the needle stood at the start. Set the length and thickness of
+                the wire so that the ammeter shows at least {K} times as much.
         examples:
           accepted:
             - seed: 1

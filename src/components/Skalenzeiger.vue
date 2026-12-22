@@ -25,6 +25,8 @@ const props = defineProps<{
   separator?: string;
   /** How large the instrument is drawn, 1 by default; the writing keeps its size. */
   size?: number;
+  /** A value marked by a thin dashed line on the scale, for example where the needle stood at the start. */
+  marke?: number;
 }>();
 
 // The geometry grows with `size`; the writing keeps its size. The numbers stand outside the arc, where the needle
@@ -59,6 +61,14 @@ const arc = computed(() => {
   return `M${a.x} ${a.y}A${R.value} ${R.value} 0 0 1 ${b.x} ${b.y}`;
 });
 const turn = computed(() => angle(props.value, props.min, props.max));
+const mark = computed(() =>
+  props.marke === undefined
+    ? null
+    : {
+        from: onDial(px.value, py.value, R.value * 0.35, angle(props.marke, props.min, props.max)),
+        to: onDial(px.value, py.value, R.value + 2, angle(props.marke, props.min, props.max)),
+      },
+);
 </script>
 
 <template>
@@ -72,6 +82,7 @@ const turn = computed(() => angle(props.value, props.min, props.max));
       }}</text>
     </g>
     <text :x="px" :y="py + 22" text-anchor="middle" class="einheit">{{ unit }}</text>
+    <line v-if="mark" :x1="mark.from.x" :y1="mark.from.y" :x2="mark.to.x" :y2="mark.to.y" class="marke" />
     <line
       :x1="px"
       :y1="py"
@@ -107,6 +118,11 @@ const turn = computed(() => angle(props.value, props.min, props.max));
 .nadel {
   stroke-width: 3;
 }
+.marke {
+  stroke: var(--page-text);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
 .nadel.weich {
   transition: transform 0.6s ease-out;
 }
@@ -122,6 +138,11 @@ text {
   font-weight: bold;
 }
 @media (prefers-reduced-motion: reduce) {
+  .marke {
+    stroke: var(--page-text);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+  }
   .nadel.weich {
     transition: none;
   }

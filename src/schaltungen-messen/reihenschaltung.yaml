@@ -36,13 +36,28 @@ blocks:
     blocks:
       - type: text
         text:
-          de:
-            "In einer Reihenschaltung gilt: - Die **Stromstärke** ist überall gleich: $I = I_1 = I_2$. - Die **Spannungen**
-            addieren sich: $U = U_1 + U_2$. - Die **Widerstände** addieren sich: $R = R_1 + R_2$.
+          de: "In einer Reihenschaltung gilt:
+
+
+            - Die **Stromstärke** ist überall gleich: $I = I_1 = I_2$.
+
+
+            - Die **Spannungen** addieren sich: $U = U_1 + U_2$.
+
+
+            - Die **Widerstände** addieren sich: $R = R_1 + R_2$.
 
             "
-          en: "In a series circuit: - The **current** is the same everywhere: $I = I_1 = I_2$. - The **voltages** add
-            up: $U = U_1 + U_2$. - The **resistances** add up: $R = R_1 + R_2$.
+          en: "In a series circuit:
+
+
+            - The **current** is the same everywhere: $I = I_1 = I_2$.
+
+
+            - The **voltages** add up: $U = U_1 + U_2$.
+
+
+            - The **resistances** add up: $R = R_1 + R_2$.
 
             "
       - type: definition
@@ -163,6 +178,12 @@ blocks:
                 einen Strom durch beide Widerstände.
               en: You added branch currents as for a parallel circuit. In a series circuit there is only one current
                 through both resistors.
+            whyOtherPart:
+              de: Das ist die Spannung am anderen Widerstand. Am größeren Widerstand liegt die größere Teilspannung.
+              en: That is the voltage across the other resistor. The larger resistor gets the larger part of the voltage.
+            whyOtherBranch:
+              de: Das ist der Strom im anderen Zweig. Jeder Zweig hat die ganze Spannung; nimm den Widerstand des Zweigs, nach dem gefragt ist.
+              en: That is the current in the other branch. Each branch has the whole voltage; take the resistor of the branch asked about.
             whyOne:
               de: Du hast nur einen Widerstand benutzt. Frag dich, welche Widerstände der Strom in dieser Schaltung
                 durchläuft.

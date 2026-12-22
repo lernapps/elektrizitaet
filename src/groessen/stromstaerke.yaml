@@ -170,10 +170,12 @@ blocks:
               de: Es ist noch kein Amperemeter eingebaut.
               en: No ammeter is built in yet.
             whyShort:
-              de: "Das Amperemeter liegt quer über der Batterie: Das ist ein Kurzschluss, und es fließt kein Strom durch
-                das Gerät."
-              en: "The ammeter is straight across the battery: that is a short circuit, and no current flows through
-                the device."
+              de:
+                "Das Amperemeter liegt quer über der Batterie: Das ist ein Kurzschluss. Fast der ganze Strom fließt durch das
+                Messgerät statt durch den Widerstand, viel zu viel. Bau es in eine Leitung ein."
+              en:
+                "The ammeter is straight across the battery: that is a short circuit. Almost all the current flows through the
+                meter instead of through the resistor, far too much. Build it into a wire."
             whyValue:
               de: Der Zeiger steht nicht bei {T} A. Ein kleinerer Widerstand lässt mehr Strom durch, ein größerer weniger.
               en: The needle does not stand at {T} A. A smaller resistor lets more current through, a larger one less.

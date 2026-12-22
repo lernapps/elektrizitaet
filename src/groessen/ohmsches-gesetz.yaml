@@ -182,8 +182,8 @@ blocks:
               de: Messpunkt setzen
               en: Record a measuring point
             points:
-              de: "{n} Messpunkte gesetzt"
-              en: "{n} measuring points recorded"
+              de: "Messpunkte gesetzt: {n}"
+              en: "Measuring points recorded: {n}"
             resistance:
               de: "Der Widerstand ist (in Ω):"
               en: "The resistance is (in Ω):"

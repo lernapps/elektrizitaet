@@ -109,6 +109,7 @@ watch(() => props.seed, reset);
           :label="range.label"
           :separator="sep"
           :value="now"
+          :marke="start"
           unit="A"
           :weich="true"
           :size="1.4"

@@ -30,6 +30,8 @@ interface Texts {
   whyOne: string;
   whyWhole: string;
   whyHalf: string;
+  whyOtherPart: string;
+  whyOtherBranch: string;
   whyOther: string;
   reset: string;
   decimal: string;

@@ -7,7 +7,7 @@ import { computed, ref, watch } from "vue";
 import Fluss from "./Fluss.vue";
 import Skalenzeiger from "./Skalenzeiger.vue";
 import { fill, fmt, readNumber } from "./Fluss.ts";
-import { dial } from "./Skalenzeiger.ts";
+import { dial, marks } from "./Skalenzeiger.ts";
 import { MAX, STEPS, STOCK, generate, measure, type Answer, type Point } from "./OhmLabor.ts";
 
 interface Texts {
@@ -59,10 +59,15 @@ const X0 = 60;
 const Y0 = 225;
 const px = (v: number) => X0 + 25 * v;
 // The scale of the current grows with the points; it must not depend on the resistor, which would give it away.
-const yMax = computed(() => Math.max(0.1, ...points.value.map((p) => p.amps)) * 1.2);
+// The axis ends at a round value above the largest point, with a light grid line at every mark, so that a point can be
+// read off exactly.
+const yAxis = computed(() => dial(Math.max(0.1, ...points.value.map((p) => p.amps)) * 1.1));
+const yMax = computed(() => yAxis.value.max);
 const py = (a: number) => Y0 - (190 * a) / yMax.value;
 const xTicks = [0, 3, 6, 9, 12];
-const yTicks = computed(() => [0, 1, 2, 3, 4].map((i) => (i / 4) * yMax.value));
+const xGrid = STEPS;
+const yGrid = computed(() => marks(0, yAxis.value.max, yAxis.value.step).map((m) => m.value));
+const yTicks = computed(() => marks(0, yAxis.value.max, yAxis.value.label).map((m) => m.value));
 
 const taskText = computed(() => props.texts.task);
 const recordedText = computed(() => fill(props.texts.points, { n: String(points.value.length) }));
@@ -148,6 +153,10 @@ watch(
     <div class="ol-board" role="img" :aria-label="`${texts.plot} ${recordedText}`">
       <svg viewBox="0 0 400 270" aria-hidden="true" focusable="false">
         <rect width="400" height="270" class="ol-grund" />
+        <g class="ol-gitter">
+          <path v-for="v in xGrid" :key="`gx${v}`" :d="`M${px(v)} ${Y0}V${py(yMax)}`" />
+          <path v-for="(a, i) in yGrid" :key="`gy${i}`" :d="`M${X0} ${py(a)}H${px(12)}`" />
+        </g>
         <g class="ol-achse">
           <path :d="`M${X0} ${Y0}V20M${X0} ${Y0}H380`" />
           <path v-for="t in xTicks" :key="`x${t}`" :d="`M${px(t)} ${Y0}v6`" />
@@ -156,7 +165,7 @@ watch(
         <g class="ol-text ol-klein" text-anchor="middle">
           <text v-for="t in xTicks" :key="`xt${t}`" :x="px(t)" :y="Y0 + 20">{{ t }}</text>
           <text v-for="(t, i) in yTicks" :key="`yt${i}`" :x="X0 - 10" :y="py(t) + 4" text-anchor="end">
-            {{ fmt(t, 2, sep) }}
+            {{ fmt(t, 3, sep) }}
           </text>
           <text :x="380" :y="Y0 + 40" class="ol-fett" text-anchor="end">U in V</text>
           <text :x="X0 + 8" y="14" class="ol-fett" text-anchor="start">I in A</text>
@@ -227,6 +236,11 @@ watch(
   fill: none;
   stroke: var(--page-text);
   stroke-width: 2;
+}
+.ol-gitter {
+  fill: none;
+  stroke: var(--page-border);
+  stroke-width: 1;
 }
 .ol-kabel {
   stroke-dasharray: 5 4;
