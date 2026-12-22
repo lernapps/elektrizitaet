@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: code
+phase: commit
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -39,6 +39,7 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 - Zusatztest je Generator: keine konstante Antwort und nicht „die größte Zahl“ trifft bei mehr als 30 % der 67 Seeds; Aufgaben mit nur 2 Antworten möglichst vermeiden, sonst Begründung im Bericht. Nachtrag des Orchestrators.
 - Musterseite = `stromkreis/spannungsquellen` nach Slice 1 und 2, mit Laientest und Screenshots (360 px, Desktop), Checkpoint vor Slice 3. Orchestrator.
 - Slice 1 ändert nur Darstellung und Texte der fünf Messkomponenten, nicht `generate`/`check`: deren Generatoren gelten als nicht angefasst, also kein neuer naiver Löser dort (Bericht nennt es). (guess)
+- „Nichts Ungenutztes“ prüfte ich selbst je Komponente (Texte, Legenden, Regler, Zustände; ungenutzt war der Text `light` in `Quellen`, entfernt); kein weiterer Sub-Agent, weil der Orchestrator nach dem Nutzungslimit Sub-Agenten auf je einen Laientest je Kapitel begrenzt hat.
 - `scope`: keines, wie bisher; Runde 2 ändert den Umfang der App nicht.
 - Nachträge des Orchestrators: generierte Auswahl braucht mindestens 4 etwa gleich oft richtige Antworten (sonst Zahl, Reihenfolge oder Auswahl aus mehreren Teilen); Rückmeldung nennt den Gedanken der Seite, nie die Gegenantwort; Hinweise nennen Abschnitte mit echtem Titel; Zahlenfelder lesen „6 e“, „+6“, „−2“, Komma; Zuordnungen bei 360 px ansehen, rechte Seiten kurz.
 - Ein Messgerät für die ganze App: `Skalenzeiger` (Zeiger und Skala, keine Zahl). `Zeiger.vue` mit Digitalanzeige fällt weg. Regel „Messgeräte“ der Runde 2.
@@ -156,18 +157,19 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 - [x] Slice 2 (ich): Kapitel stromkreis. spannungsquellen: Geschichte vor Quellen und vor QuellenAufgabe; neue Arten QuellenAufgabe zweig (zwei LEDs hintereinander in einem Zweig) und ziel (welche Batterie umdrehen für eine Zielspannung), dazu je ein kurzer Block auf der Seite, der den Gedanken lehrt; Übungs-IDs bleiben. Danach Laientest und Fachprüfung des Kapitels (fremde Sub-Agenten), Funde beheben.
 - [x] Slice 3 (ich): Kapitel schaltungen. Geschichte vor SchaltungBauen auf schalter-schaltzeichen, spätere Seiten nur Aufgabe; Laientest des Kapitels, Funde beheben.
 - [x] Slice 4 (ich): Kapitel alltag. Keine Komponente; Laientest des Kapitels, was ohne Seite lösbar ist, wird schwerer oder fliegt raus.
-- [ ] Slice 5 (ich): Kapitel groessen. Geschichten vor StromMessen (Wasseruhr), SpannungMessen, DrahtLabor, OhmLabor; Laientest nach stromstaerke, dann übrige Seiten, Funde beheben.
-- [ ] Slice 6 (ich): Kapitel schaltungen-messen. Geschichte vor SchaltungVorhersage auf reihenschaltung; Laientest des Kapitels, Funde beheben.
-- [ ] Slice 7 (ich): Kapitel wechselstrom. Geschichten vor WechselLabor und WechselAufgabe; neue Art WechselAufgabe frequenz (Frequenz an der Zeitachse der Kurve ablesen) und generated gw-frequenz (Frequenz aus Richtungswechseln und Zeit) mit naiven Lösern; Laientest und Fachprüfung, Funde beheben.
-- [ ] Slice 8 (ich): Liste je Komponente in app-content (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung); Prüfung „nichts Ungenutztes“ je Komponente durch einen fremden Sub-Agenten; alter localStorage-Stand bricht keine Seite; Bericht Runde 2 in .vibe/laientest.md.
+- [x] Slice 5 (ich): Kapitel groessen. Geschichten vor StromMessen (Wasseruhr), SpannungMessen, DrahtLabor, OhmLabor; Laientest nach stromstaerke, dann übrige Seiten, Funde beheben.
+- [x] Slice 6 (ich): Kapitel schaltungen-messen. Geschichte vor SchaltungVorhersage auf reihenschaltung; Laientest des Kapitels, Funde beheben.
+- [x] Slice 7 (ich): Kapitel wechselstrom. Geschichten vor WechselLabor und WechselAufgabe; neue Art WechselAufgabe frequenz (Frequenz an der Zeitachse der Kurve ablesen) und generated gw-frequenz (Frequenz aus Richtungswechseln und Zeit) mit naiven Lösern; Laientest und Fachprüfung, Funde beheben.
+- [x] Slice 8 (ich): Liste je Komponente in app-content (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung); Prüfung „nichts Ungenutztes“ je Komponente durch einen fremden Sub-Agenten; alter localStorage-Stand bricht keine Seite; Bericht Runde 2 in .vibe/laientest.md.
 <!-- tasks: slices (8 added): one per competency, as written in Plan -->
-- [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
-- [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
-- [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
+- [x] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
+- [x] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
+- [x] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
       the others may follow it, and wait.
-- [ ] Update the content guide so that it describes the app as it is now (`app-content-matches`).
-- [ ] Run `npx --no -- lernapps check` until it passes.
-- [ ] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
+      Creator: Ja, die anderen Kapitel folgen diesem Muster; Pflicht: Messwert und Skala für Screenreader. (Orchestrator)
+- [x] Update the content guide so that it describes the app as it is now (`app-content-matches`).
+- [x] Run `npx --no -- lernapps check` until it passes.
+- [x] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
 
 ## Commit
 
@@ -178,7 +180,7 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
 
 ### Tasks
 
-- [ ] If pages or exercises changed, load skill `lernapps-explainer-self-assessment` and update the self-assessment
+- [x] If pages or exercises changed, load skill `lernapps-explainer-self-assessment` and update the self-assessment
       as it says. Commit.
 - [ ] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
       says.
