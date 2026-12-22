@@ -18,11 +18,11 @@ blocks:
           de: >-
             In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt
             seine Richtung ständig, 100-mal in jeder Sekunde: 50-mal hin und 50-mal zurück. Im Wasserbild: Eine Pumpe schiebt
-            das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
+            das Wasser immer in eine Richtung, ein Kolben ohne Ventile schiebt es hin und her. Das Bild hat Grenzen.
           en: >-
             In a torch the current always flows in the same direction. At the socket it is different: the current changes its
             direction all the time, 100 times every second: 50 times there and 50 times back. In the water model: a pump always pushes
-            the water one way, a piston pump pushes it forward and back. The picture has limits.
+            the water one way, a piston without valves pushes it back and forth. The picture has limits.
   - type: section
     id: ausprobieren
     title:
@@ -32,13 +32,13 @@ blocks:
       - type: text
         text:
           de: >-
-            Stell dir vor, du fährst Fahrrad, und an deinem Dynamo hängen zwei LEDs, die verkehrt herum zueinander eingebaut
-            sind. Fährst du ganz langsam, blinken sie abwechselnd. Mit einer Batterie leuchtet dagegen immer nur eine. Woran liegt
-            das? Hier ersetzt eine langsame Wechselspannungsquelle den Dynamo.
+            Stell dir vor, an deinem Fahrraddynamo sind zwei LEDs angeschlossen, die verkehrt herum zueinander eingebaut sind.
+            Beide leuchten, aber jede flackert, viel zu schnell fürs Auge. An einer Batterie leuchtet dagegen immer nur eine.
+            Woran liegt das? Hier ersetzt eine sehr langsame Wechselspannungsquelle den Dynamo, damit du jeden Wechsel siehst.
           en: >-
-            Imagine you are riding a bike, and two LEDs hang on your dynamo, fitted the opposite way round to each other. If you
-            ride very slowly, they blink in turn. With a battery, only one of them lights all the time. Why? Here a slow
-            alternating-voltage source stands in for the dynamo.
+            Imagine two LEDs are connected to your bicycle dynamo, fitted the opposite way round to each other. Both light, but
+            each one flickers, far too fast for the eye. On a battery, only one of them lights. Why? Here a very slow
+            alternating-voltage source stands in for the dynamo, so that you see every change.
       - type: text
         text:
           de: >-
@@ -63,7 +63,7 @@ blocks:
       - type: text
         text:
           de: >-
-            Die zwei LEDs zeigen die Stromrichtung: Jede lässt den Strom nur in Richtung ihres Dreiecks durch. Der Strom verlässt die Quelle am Pluspol (bei der Batterie die lange dünne Platte) und läuft durch die Teile zum Minuspol, siehe [Spannungsquellen](/stromkreis/spannungsquellen/). Wähle die Batterie
+            Die zwei LEDs zeigen die Stromrichtung: Jede lässt den Strom nur in Richtung ihres Dreiecks durch. Der Strom verlässt die Quelle am Pluspol (bei der Batterie die lange dünne Platte) und läuft durch die Teile zum Minuspol (technische Stromrichtung), siehe [Spannungsquellen](/stromkreis/spannungsquellen/). Wähle die Batterie
             und dreh sie um. Wähle dann die Wechselspannungsquelle und stelle ihre Frequenz ein: wie viele Schwingungen sie in jeder Sekunde macht, in Hertz (Hz). Der Zeiger zeigt die Spannung in Volt, seine Null steht in der Mitte. Darunter steht die Kurve der
             Spannung über der Zeit. Die Linie bei 0 ist die Nulllinie: Über ihr ist die Spannung positiv, unter ihr negativ. Der
             Regler geht nur bis 1,5 Hz, damit du jede Schwingung siehst. Die Steckdose (50 Schwingungen in jeder Sekunde) wäre zu schnell.
@@ -165,8 +165,8 @@ blocks:
           de: Gleichspannung und Gleichstrom
           en: Direct voltage and direct current
         explanation:
-          de: Bei Gleichspannung behält der Strom seine Richtung. Die Spannung darf dabei schwanken oder langsam sinken, wie bei einer Batterie, die leer wird, solange sie nicht die Seite der Nulllinie wechselt. Schwankt sie immer auf einer Seite, heißt sie pulsierende Gleichspannung.
-          en: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies always on one side, it is called pulsating direct voltage.
+          de: Bei Gleichspannung behält der Strom seine Richtung. Die Spannung darf dabei schwanken oder langsam sinken, wie bei einer Batterie, die leer wird, solange sie nicht die Seite der Nulllinie wechselt. Schwankt sie, bleibt aber auf einer Seite, heißt sie pulsierende Gleichspannung.
+          en: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies but stays on one side, it is called pulsating direct voltage.
       - type: definition
         term:
           de: Wechselspannung und Wechselstrom
@@ -243,7 +243,7 @@ blocks:
                 Die Steckdose liefert Wechselspannung mit 230 V und 50 Hz. Das ist lebensgefährlich. Experimentiere nie mit ihr.
                 Versuche mit Wechselspannung machst du nur mit deiner Lehrkraft und mit einem Netzgerät aus dem Physikraum, das auf eine kleine Wechselspannung gestellt ist.
               en: >-
-                The socket gives alternating voltage of 230 V and 50 Hz. That can kill. You never experiment with it. You do
+                The socket gives alternating voltage of 230 V and 50 Hz. That can kill. Never experiment with it. You do
                 experiments with alternating voltage only with your teacher and with a power supply from the physics room set to a small alternating voltage.
   - type: section
     id: beispiel
@@ -416,6 +416,9 @@ blocks:
             solutionAlternating:
               de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
               en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+            solutionAlternatingSame:
+              de: Die Stromrichtung wechselt im Takt der Quelle. Beide Dreiecke zeigen gleich, darum leuchten beide LEDs zur selben Zeit, und nur zeitweise.
+              en: The current direction changes with the source. Both triangles point the same way, so both LEDs light at the same time, and only part of the time.
             answerFrequenz:
               de: Welche Frequenz hat die Quelle?
               en: What is the frequency of the source?
@@ -568,6 +571,9 @@ blocks:
             solutionAlternating:
               de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
               en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+            solutionAlternatingSame:
+              de: Die Stromrichtung wechselt im Takt der Quelle. Beide Dreiecke zeigen gleich, darum leuchten beide LEDs zur selben Zeit, und nur zeitweise.
+              en: The current direction changes with the source. Both triangles point the same way, so both LEDs light at the same time, and only part of the time.
             answerFrequenz:
               de: Welche Frequenz hat die Quelle?
               en: What is the frequency of the source?
@@ -728,6 +734,9 @@ blocks:
             solutionAlternating:
               de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
               en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+            solutionAlternatingSame:
+              de: Die Stromrichtung wechselt im Takt der Quelle. Beide Dreiecke zeigen gleich, darum leuchten beide LEDs zur selben Zeit, und nur zeitweise.
+              en: The current direction changes with the source. Both triangles point the same way, so both LEDs light at the same time, and only part of the time.
             answerFrequenz:
               de: Welche Frequenz hat die Quelle?
               en: What is the frequency of the source?
@@ -843,8 +852,8 @@ blocks:
         where: ["decimals(n / (2 * t)) <= 2", "n / (2 * t) >= 0.25", "n / (2 * t) != t", "n / (2 * t) <= 10"]
         task:
           text:
-            de: Zwei LEDs mit entgegengesetzten Dreiecken hängen an einer Wechselspannungsquelle. In {{t}} Sekunden wechselt der Strom genau {{n}}-mal seine Richtung. Welche Frequenz hat die Quelle?
-            en: Two LEDs with opposite triangles hang on an alternating-voltage source. In {{t}} seconds the current changes direction exactly {{n}} times. What is the frequency of the source?
+            de: Zwei LEDs mit entgegengesetzten Dreiecken sind an eine Wechselspannungsquelle angeschlossen. In {{t}} Sekunden wechselt der Strom genau {{n}}-mal seine Richtung. Welche Frequenz hat die Quelle?
+            en: Two LEDs with opposite triangles are connected to an alternating-voltage source. In {{t}} seconds the current changes direction exactly {{n}} times. What is the frequency of the source?
         answer:
           value: n / (2 * t)
           compare:
@@ -857,7 +866,7 @@ blocks:
           - value: n / t
             message:
               de: Das sind die Richtungswechsel in einer Sekunde. Bei jeder Schwingung wechselt der Strom zweimal die Richtung.
-              en: That is the changes of direction in one second. In every cycle the current changes direction twice.
+              en: Those are the changes of direction in one second. In every cycle the current changes direction twice.
           - value: n / 2
             message:
               de: Das sind die Schwingungen der ganzen Zeit. Die Frequenz zählt die Schwingungen in einer Sekunde.

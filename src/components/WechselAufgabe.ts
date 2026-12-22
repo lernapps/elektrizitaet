@@ -328,7 +328,7 @@ const WORDS: Record<
     top: "at the top",
     bottom: "at the bottom",
     led: "LED",
-    direct: "The source is a battery, its long thin plate is {pos}.",
+    direct: "The source is a battery, its longer thin line is {pos}.",
     alternating: "The source is an alternating voltage source of {f} Hz.",
     does: { immer: "lights all the time", wechselnd: "lights only part of the time", dunkel: "stays dark" },
     curve: "Curve",
@@ -379,7 +379,12 @@ export function describe(task: Task, props: DescribeProps, lang: string) {
       d1: task.triangles[0] === 1 ? w.down : w.up,
       d2: task.triangles[1] === 1 ? w.down : w.up,
     });
-    const why = props.texts[task.alternating ? "solutionAlternating" : "solutionDirect"] ?? "";
+    const key = !task.alternating
+      ? "solutionDirect"
+      : task.triangles[0] === task.triangles[1]
+        ? "solutionAlternatingSame"
+        : "solutionAlternating";
+    const why = props.texts[key] ?? "";
     return {
       task: `${head}\n\n${text}`,
       solution: fill(w.ledsSolution, { a: w.does[task.does[0]], b: w.does[task.does[1]], why }),

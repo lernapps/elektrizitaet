@@ -161,6 +161,25 @@ Funde, behoben:
 - `gleich-wechselstrom`: Wellenzeichen der Quelle benannt; Rechteck als Wechselspannung und Gleichspannung unter der Nulllinie im Merke;
   Schwingung beim Rechteck; `gw-richtungswechsel` erkennt „nur die Frequenz“; Lösungstext ohne „1 Schwingungen“.
 
+## Fachprüfung Kapitel `wechselstrom` (nachgeholt)
+
+Ein fremder Sub-Agent als Physiklehrkraft Klasse 7-8 rechnete je Übung mindestens fünf Aufgaben selbst nach (LEDs, Kurven, Frequenz an
+der Kurve, `gw-richtungswechsel`, `gw-frequenz`): alle Lösungen stimmen. Funde, behoben:
+
+- Lösungstext der LED-Aufgabe sagte bei Wechselspannung und gleich gerichteten Dreiecken „leuchten abwechselnd“; jetzt eigener Text
+  („zur selben Zeit, und nur zeitweise“). Die geprüfte Antwort war schon richtig.
+- Geschichte vor `WechselLabor`: Ein Dynamo blinkt beim langsamen Fahren nicht sichtbar abwechselnd (viele Polpaare); jetzt „flackert,
+  viel zu schnell fürs Auge“.
+- Wasserbild: „Kolbenpumpe“ pumpt mit Ventilen in eine Richtung; jetzt „ein Kolben ohne Ventile schiebt es hin und her“.
+- „Schwankt sie immer auf einer Seite“ → „Schwankt sie, bleibt aber auf einer Seite“; „technische Stromrichtung“ genannt; die Kurve des
+  Rechtecks hatte am Ende der Zeitachse eine zusätzliche Flanke; Englisch („are connected to“, „Those are“, „Never experiment“,
+  „longer thin line“ im Tutortext).
+
+Gelassen: Die Definition „wechselt die Seite der Nulllinie“ vereinfacht (ohne Mittelwert null, ohne Mischspannung) – für 7-8
+vertretbar. Bei der Frequenz sind zwei Optionen Füller (f/2, 3f); f/2 bleibt, damit die kleinste Zahl nie richtig ist. `gw-quellen`,
+`gw-ladegeraet`, `gw-batterie` wiederholen das Merke (Anteil über Wiederholen 5 von 8); sie stammen aus Runde 1 und stehen dort in der
+Tabelle „Bewusst gelassen“.
+
 ## Bewusst gelassen, mit Grund (Runde 2)
 
 | Aufgabe | Grund |

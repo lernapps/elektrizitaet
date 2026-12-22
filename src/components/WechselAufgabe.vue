@@ -69,6 +69,7 @@ interface Texts {
   whyCurves: string;
   solutionDirect: string;
   solutionAlternating: string;
+  solutionAlternatingSame: string;
   /** frequenz */
   answerFrequenz: string;
   boardFrequenz: string;
@@ -219,7 +220,7 @@ const freqPath = computed(() => {
   const pts: string[] = [];
   const n = 400;
   for (let i = 0; i <= n; i++) {
-    const t = (t0.seconds * i) / n;
+    const t = (t0.seconds * Math.min(i, n - 0.01)) / n;
     const u = waveAt(t0.kind, t * 1000, 1000 / t0.f);
     pts.push(`${i === 0 ? "M" : "L"}${fx(t).toFixed(1)} ${fy(u).toFixed(1)}`);
   }
