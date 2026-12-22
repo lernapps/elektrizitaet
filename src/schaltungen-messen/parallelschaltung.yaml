@@ -109,6 +109,14 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Wie auf der Seite [Reihenschaltung mit Messgeräten](/schaltungen-messen/reihenschaltung/) sagst du zuerst voraus,
+            was das Messgerät zeigt. Nur eine richtige Vorhersage schaltet den Strom ein, dann bestätigt der Zeiger deine Zahl.
+          en: >-
+            As on the page [Series circuit with meters](/schaltungen-messen/reihenschaltung/) you first predict what the meter
+            shows. Only a right prediction switches the current on; then the needle confirms your number.
       - type: vue-component
         component: SchaltungVorhersage
         props:
@@ -134,6 +142,12 @@ blocks:
                 einen Strom durch beide Widerstände.
               en: You added branch currents as for a parallel circuit. In a series circuit there is only one current
                 through both resistors.
+            whyOtherPart:
+              de: Das ist die Spannung am anderen Widerstand. Am größeren Widerstand liegt die größere Teilspannung.
+              en: That is the voltage across the other resistor. The larger resistor gets the larger part of the voltage.
+            whyOtherBranch:
+              de: Das ist der Strom im anderen Zweig. Jeder Zweig hat die ganze Spannung; nimm den Widerstand des Zweigs, nach dem gefragt ist.
+              en: That is the current in the other branch. Each branch has the whole voltage; take the resistor of the branch asked about.
             whyOne:
               de: Du hast nur einen Widerstand benutzt. Frag dich, welche Widerstände der Strom in dieser Schaltung
                 durchläuft.
@@ -154,6 +168,9 @@ blocks:
             board:
               de: Stromkreis mit zwei Widerständen und einem Messgerät
               en: Circuit with two resistors and a meter
+            needle:
+              de: Der Zeiger steht bei {v}. Die Skala geht von 0 bis {max}, ein Strich sind {step}.
+              en: The needle stands at {v}. The scale runs from 0 to {max}, one mark is {step}.
             prediction:
               de: Deine Vorhersage
               en: Your prediction

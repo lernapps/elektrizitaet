@@ -4,7 +4,7 @@ title:
   en: Voltage sources
 description:
   de: Batterie, Netzgerät und Solarmodul treiben den Strom an. Der Strom fließt vom Pluspol durch die Teile zum Minuspol.
-  en: A battery, a power supply and a solar module drive the current. The current flows from the plus pole through the parts to the minus pole.
+  en: A battery, a power supply and a solar module drive the current. The current flows from the positive terminal through the parts to the negative terminal.
 competencies: [spannungsquellen]
 blocks:
   - type: section
@@ -17,13 +17,13 @@ blocks:
         text:
           de: >-
             Die Lampe in der Taschenlampe leuchtet. Aber was treibt den Strom an? Das tut eine **Spannungsquelle**. Sie ist wie
-            die Pumpe im Wasserkreislauf: Die Pumpe schiebt das Wasser durch die Rohre, die Quelle schiebt den Strom durch die
-            Kabel. Das Bild hilft, hat aber Grenzen. Jede Quelle hat zwei
-            Anschlüsse, die **Pole**.
+            die Pumpe in einem Zimmerbrunnen: Die Pumpe schiebt das Wasser im Kreis durch die Rohre, die Quelle schiebt den Strom
+            durch die Kabel. Das Bild hilft, hat aber Grenzen: Strom ist kein Wasser, und Kabel sind nicht hohl. Jede Quelle hat
+            zwei Anschlüsse, die **Pole**.
           en: >-
-            The lamp in the torch lights up. But what drives the current? A **voltage source** does. It is like the pump in a
-            water cycle: the pump pushes the water through the pipes, the source pushes the current through the wires. The
-            picture helps, but it has limits. Each source has two
+            The lamp in the torch lights up. But what drives the current? A **voltage source** does. It is like the pump in an
+            indoor fountain: the pump pushes the water round through the pipes, the source pushes the current through the wires.
+            The comparison helps, but it has limits: electricity is not water, and wires are not hollow. Each source has two
             terminals, the **poles**.
   - type: section
     id: ausprobieren
@@ -34,9 +34,37 @@ blocks:
       - type: text
         text:
           de: >-
-            Wähle eine Quelle und dreh sie um. Was machen die Lampe und die LED (eine kleine Leuchtdiode)? Hier ist die Quelle ein Kasten. Ihr Schaltzeichen siehst du bei „Das merkst du dir“.
+            Stell dir vor, im Physikraum liegen drei Quellen auf dem Tisch: eine Batterie, ein Netzgerät und ein Solarmodul. Du
+            schließt jede nacheinander an eine kleine Lampe und eine LED (eine kleine Leuchtdiode) an. Dann drehst du die Quelle
+            um, sodass ihre Pole die Plätze tauschen. Was machen die Lampe und die LED?
           en: >-
-            Choose a source and turn it around. What do the lamp and the LED (a small light-emitting diode) do? Here the source is a box. You see its circuit symbol under “What to remember”.
+            Imagine three sources lying on the table in the physics room: a battery, a power supply and a solar module. You
+            connect each of them in turn to a small lamp and an LED (a small light-emitting diode). Then you turn the source
+            around, so that its poles swap places. What do the lamp and the LED do?
+      - type: text
+        text:
+          de: >-
+
+
+            **Das siehst du:** links die Quelle als Kasten mit + und −, rechts die Lampe (Kreis mit Kreuz) und die LED. Die LED
+            ist als Dreieck mit Strich gezeichnet: Sie lässt den Strom nur in Richtung der Dreiecksspitze durch. Punkte mit
+            Pfeilspitzen laufen durch die Leitungen und zeigen, wie der Strom fließt. Unter dem Bild steht, wie hell Lampe und LED leuchten.
+            Das Schaltzeichen der Quelle siehst du bei „Das merkst du dir“.
+
+            **Das bedienst du:** Oben wählst du die Quelle, mit
+            „Quelle umdrehen“ tauschst du die Pole. Beim Netzgerät stellst du die Spannung ein, beim Solarmodul schaltest du das
+            Licht an und aus. „Anhalten“ hält die Punkte an.
+          en: >-
+
+
+            **What you see:** on the left the source as a box with + and −, on the right the lamp (circle with a cross) and the
+            LED. The LED is drawn as a triangle with a bar: it lets the current through only in the direction its tip points.
+            Dots with arrowheads run through the wires and show how the current flows. Below the picture you read how brightly the lamp
+            and the LED light. You see the circuit symbol of the source under “What to remember”.
+
+            **What you do:** at the top
+            you choose the source, “Turn the source around” swaps the poles. On the power supply you set the voltage, on the
+            solar module you switch the light on and off. “Pause” stops the dots.
       - type: vue-component
         component: Quellen
         props:
@@ -60,9 +88,12 @@ blocks:
             setVoltage:
               de: Spannung am Netzgerät einstellen
               en: Set the voltage of the power supply
-            light:
-              de: Licht an
-              en: Light on
+            lightOn:
+              de: "Licht: an"
+              en: "Light: on"
+            lightOff:
+              de: "Licht: aus"
+              en: "Light: off"
             turn:
               de: Quelle umdrehen
               en: Turn the source around
@@ -89,7 +120,7 @@ blocks:
               en: dim
             medium:
               de: mittelhell
-              en: medium bright
+              en: medium
             bright:
               de: hell
               en: bright
@@ -104,22 +135,22 @@ blocks:
               en: The LED stays dark, because the current would have to flow against its triangle.
             plusTop:
               de: Der Pluspol der Quelle ist oben.
-              en: The plus pole of the source is at the top.
+              en: The positive terminal of the source is at the top.
             plusBottom:
               de: Der Pluspol der Quelle ist unten.
-              en: The plus pole of the source is at the bottom.
+              en: The positive terminal of the source is at the bottom.
             infoBatterie:
               de: Eine Batterie liefert Spannung aus gespeicherter chemischer Energie, bis sie leer ist. Eine feste Spannung, kein Regler.
               en: A battery gives voltage from stored chemical energy until it is empty. A fixed voltage, no dial.
             infoNetzgeraet:
-              de: Ein Netzgerät steckt in der Steckdose. Es macht daraus eine kleine Spannung, die du einstellst. Hier treibt es den Strom immer in dieselbe Richtung an.
-              en: A power supply plugs into the socket. It turns it into a small, harmless voltage that you set. Here it always drives the current in the same direction.
+              de: Ein Netzgerät steckt in der Steckdose. Es macht daraus eine kleine Spannung, die du einstellst. Es treibt den Strom immer in dieselbe Richtung an.
+              en: A power supply takes electricity from the socket and turns it into a low, safe voltage that you set. It always drives the current in the same direction.
             infoSolar:
               de: Ein Solarmodul wandelt Lichtenergie in elektrische Energie um. Ohne Licht liefert es nichts.
               en: A solar module turns light energy into electrical energy. Without light it gives nothing.
             direction:
               de: "Die Pfeilspitzen und die Punkte zeigen, wie der Strom fließt: vom Pluspol durch die Teile zum Minuspol."
-              en: "The arrowheads and the dots show how the current flows: from the plus pole through the parts to the minus pole."
+              en: "The arrowheads and the dots show how the current flows: from the positive terminal through the parts to the negative terminal."
         nojs:
           de: >-
             Ein Stromkreis mit einer Quelle links, einer Lampe und einer LED. Du wählst die Batterie (4,5 V), das Netzgerät
@@ -129,8 +160,8 @@ blocks:
           en: >-
             A circuit with a source on the left, a lamp and an LED. You choose the battery (4.5 V), the power supply (3, 4.5 or
             6 V) or the solar module (6 V with light, otherwise 0 V) and turn the source around. The current flows from the plus
-            pole through the lamp and the LED to the minus pole. The lamp lights in either position. The LED lights only when
-            the plus pole is at the top, because its triangle points down. With more voltage the lamp shines more brightly.
+            pole through the lamp and the LED to the negative terminal. The lamp lights in either position. The LED lights only when
+            the positive terminal is at the top, because its triangle points down. With more voltage the lamp shines more brightly.
   - type: section
     id: merke
     title:
@@ -147,17 +178,17 @@ blocks:
       - type: definition
         term:
           de: Pluspol und Minuspol
-          en: Plus pole and minus pole
+          en: Plus pole and negative terminal
         explanation:
           de: Die zwei Anschlüsse einer Quelle. Im Schaltzeichen der Batterie ist die lange dünne Platte der Pluspol (+), die kurze dicke Platte der Minuspol (−).
-          en: The two terminals of a source. In the circuit symbol of the battery the long thin plate is the plus pole (+), the short thick plate the minus pole (−).
+          en: The two terminals of a source. In the circuit symbol of the battery the longer thin line is the positive terminal (+), the shorter thick line the negative terminal (−).
       - type: definition
         term:
           de: Technische Stromrichtung
-          en: Technical current direction
+          en: Conventional current direction
         explanation:
           de: Man hat vereinbart, dass der Strom außerhalb der Quelle vom Pluspol durch die Verbraucher zum Minuspol fließt. Im Wasserbild ist der Pluspol der Ausgang der Pumpe.
-          en: It is agreed that outside the source the current flows from the plus pole through the loads to the minus pole. In the water picture the plus pole is the outlet of the pump.
+          en: It is agreed that outside the source the current flows from the positive terminal through the loads to the negative terminal. In the water model the positive terminal is the outlet of the pump.
       - type: definition
         term:
           de: LED
@@ -171,10 +202,25 @@ blocks:
         licence: CC0-1.0
         alt:
           de: Links das Schaltzeichen einer Batterie mit einer langen dünnen Platte und einer kurzen dicken Platte, rechts das Schaltzeichen einer LED, ein Dreieck mit einem Strich an der Spitze und zwei kleinen Lichtpfeilen.
-          en: On the left the circuit symbol of a battery with a long thin plate and a short thick plate, on the right the circuit symbol of an LED, a triangle with a bar at its tip and two small arrows of light.
+          en: On the left the circuit symbol of a battery with a longer thin line and a shorter thick line, on the right the circuit symbol of an LED, a triangle with a bar at its tip and two small arrows of light.
         caption:
           de: "Beschriftung: 1 lange dünne Platte, der Pluspol. 2 kurze dicke Platte, der Minuspol. 3 Dreieck der LED: In diese Richtung lässt sie den Strom durch."
-          en: "Labels: 1 long thin plate, the plus pole. 2 short thick plate, the minus pole. 3 triangle of the LED: it lets current through in this direction."
+          en: "Labels: 1 longer thin line, the positive terminal. 2 shorter thick line, the negative terminal. 3 triangle of the LED: it lets current through in this direction."
+      - type: note
+        title:
+          de: Zwei LEDs auf einem Weg
+          en: Two LEDs on one branch
+        blocks:
+          - type: text
+            text:
+              de: >-
+                Führen mehrere Wege nebeneinander von der oberen zur unteren Leitung, sucht sich der Strom jeden Weg, der ihn
+                durchlässt. Liegen auf einem Weg zwei LEDs übereinander, muss der Strom durch beide hindurch. Zeigt eine davon gegen
+                den Strom, sperrt sie den ganzen Weg: Dann bleiben beide dunkel, auch die richtig herum eingebaute.
+              en: >-
+                If several ways lead side by side from the top wire to the bottom wire, the current takes every branch that lets it
+                through. If two LEDs sit one above the other on one branch, the current has to pass through both. If one of them points
+                against the current, it blocks the whole branch: then both stay dark, even the one that is the right way round.
       - type: table
         caption:
           de: Drei Spannungsquellen und wofür sie sich eignen
@@ -197,7 +243,7 @@ blocks:
           - - de: Solarmodul
               en: Solar module
             - de: Wandelt Lichtenergie in elektrische Energie um. Ohne Licht gibt es keine Spannung. Für Gartenlampen und Taschenrechner.
-              en: Turns light energy into electrical energy. Without light there is no voltage. For garden lamps and calculators.
+              en: Turns light energy into electrical energy. Without light there is no voltage. For garden lights and calculators.
       - type: text
         text:
           de: >-
@@ -217,10 +263,12 @@ blocks:
             text:
               de: >-
                 Hintereinander zählst du so: Addiere die Spannungen aller Batterien, deren lange dünne Platte rechts liegt. Addiere
-                ebenso die mit der Platte links. Ziehe die kleinere Summe von der größeren ab.
+                ebenso die mit der Platte links. Ziehe die kleinere Summe von der größeren ab. Drehst du eine Batterie um, wechselt
+                ihre Platte die Seite: Ihre Spannung fällt aus der einen Summe heraus und kommt zur anderen dazu. Rechne danach neu.
               en: >-
-                In series you count like this: add the voltages of all batteries whose long thin plate is on the right. Add those
-                with the plate on the left in the same way. Subtract the smaller sum from the larger one.
+                In series you count like this: add the voltages of all batteries whose longer thin line is on the right. Add those
+                with the line on the left in the same way. Subtract the smaller sum from the larger one. If you turn a battery
+                around, its line changes sides: its voltage leaves one sum and joins the other. Then count again.
       - type: note
         title:
           de: Sicherheit
@@ -250,21 +298,45 @@ blocks:
               de: >-
                 In einer Taschenlampe liegen zwei Mignonzellen (AA-Batterien) zu je 1,5 V hintereinander, beide mit der langen
                 Platte rechts: 1,5 V + 1,5 V = 3 V. Legst du eine Zelle falsch herum ein, liegt ihre Platte links: 1,5 V − 1,5 V =
-                0 V, und die Glühlampe bleibt dunkel. Mit 4,5 V und 3 V rechts und 1,5 V links: 7,5 V − 1,5 V = 6 V.
+                0 V, und die Glühlampe bleibt dunkel. Mit 4,5 V und 3 V rechts und 1,5 V links: 7,5 V − 1,5 V = 6 V. Drehst du
+                dort die 3-V-Batterie um, liegt ihre Platte links: rechts 4,5 V, links 3 V + 1,5 V = 4,5 V, also 4,5 V − 4,5 V = 0 V.
               en: >-
                 A torch holds two AA cells of 1.5 V each in series, both with the long plate on the right: 1.5 V + 1.5 V = 3 V.
-                If you put one cell in the wrong way round, its plate is on the left: 1.5 V − 1.5 V = 0 V, and the bulb stays dark.
-                With 4.5 V and 3 V on the right and 1.5 V on the left: 7.5 V − 1.5 V = 6 V.
+                If you put one cell in the wrong way round, its line is on the left: 1.5 V − 1.5 V = 0 V, and the bulb stays dark.
+                With 4.5 V and 3 V on the right and 1.5 V on the left: 7.5 V − 1.5 V = 6 V. If you turn the 3 V battery around
+                there, its line is on the left: on the right 4.5 V, on the left 3 V + 1.5 V = 4.5 V, so 4.5 V − 4.5 V = 0 V.
   - type: section
     id: uebung
     title:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, deine Lehrerin zeichnet einen Schaltplan an die Tafel. Bevor jemand den Strom einschaltet, sollst du
+            vorhersagen, welche LEDs leuchten werden.
+
+            **Das siehst du:** den Schaltplan mit dem Schaltzeichen der Quelle links (das
+            + steht an der langen dünnen Platte) und drei Wegen mit vier LEDs.
+
+            **Das bedienst du:** Unter dem Bild tippst du bei
+            jeder LED, ob sie leuchtet oder dunkel bleibt, dann „Prüfen“. Stimmt alles, laufen die Punkte mit Pfeilspitzen, und
+            die LEDs leuchten.
+          en: >-
+            Imagine your teacher draws a circuit diagram on the board. Before anyone switches the current on, you are to predict
+            which LEDs will light.
+
+            **What you see:** the circuit diagram with the circuit symbol of the source on the left (the +
+            is at the longer thin line) and three branches with four LEDs.
+
+            **What you do:** below the picture you tap for each LED
+            whether it lights or stays dark, then “Check”. If everything is right, the dots with arrowheads run and the LEDs
+            light.
       - type: vue-component
         component: QuellenAufgabe
         props:
-          art: led
+          art: zweig
           texts:
             task:
               de: Die Quelle treibt den Strom an. Welche LEDs leuchten?
@@ -278,6 +350,9 @@ blocks:
             answerKette:
               de: Spannung zwischen den freien Enden
               en: Voltage between the free ends
+            answerZiel:
+              de: Welche Batterie drehst du um?
+              en: Which battery do you turn around?
             ledName:
               de: LED
               en: LED
@@ -289,10 +364,22 @@ blocks:
               en: stays dark
             boardLed:
               de: "Eine Quelle links und vier LEDs zwischen der oberen und der unteren Leitung. Die lange dünne Platte der Quelle liegt"
-              en: "A source on the left and four LEDs between the top and the bottom wire. The long thin plate of the source is"
+              en: "A source on the left and four LEDs between the top and the bottom wire. The longer thin line of the source is"
+            boardZweig:
+              de: "Eine Quelle links und drei Wege von der oberen zur unteren Leitung. Die lange dünne Platte der Quelle liegt"
+              en: "A source on the left and three branches from the top wire to the bottom wire. The longer thin line of the source is"
+            ways:
+              de: "Auf Weg {n} liegen zwei LEDs übereinander, auf den anderen Wegen je eine."
+              en: "On branch {n} two LEDs sit one above the other, on the other branches one each."
             boardKette:
               de: "Batterien hintereinander, von links nach rechts:"
               en: "Batteries in series, from left to right:"
+            boardZiel:
+              de: "Vier Batterien hintereinander, von links nach rechts."
+              en: "Four batteries in series, from left to right."
+            battery:
+              de: Batterie
+              en: Battery
             plateTop:
               de: oben.
               en: at the top.
@@ -307,7 +394,7 @@ blocks:
               en: triangle up
             cell:
               de: "{v} V, lange dünne Platte {side}"
-              en: "{v} V, long thin plate {side}"
+              en: "{v} V, longer thin line {side}"
             left:
               de: links
               en: on the left
@@ -315,43 +402,54 @@ blocks:
               de: rechts
               en: on the right
             whyAll:
-              de: Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch. Prüfe das für jede LED.
-              en: An LED passes current only in the direction of its triangle. Check that for each LED.
+              de: Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch. Prüfe bei jeder LED, wohin der Strom auf ihrem Weg fließt.
+              en: An LED passes current only in the direction of its triangle. For each LED check which way the current flows in its branch.
             whyReversed:
-              de: Du hast die Stromrichtung vertauscht. Sie beginnt am Pluspol, der langen dünnen Platte.
-              en: You swapped the current direction. It starts at the plus pole, the long thin plate.
+              de: Du hast die Stromrichtung vertauscht. Der Strom kommt aus dem Pluspol, der langen dünnen Platte, und läuft durch die Teile zum Minuspol.
+              en: You swapped the current direction. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal.
             whySingle:
-              de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch.
-              en: At least one LED is wrong. Go through each one on its own.
+              de: Mindestens eine LED stimmt nicht. Geh jeden Weg einzeln durch. Wohin fließt der Strom dort, und wohin zeigen die Dreiecke darauf?
+              en: At least one LED is wrong. Go through each branch on its own. Which way does the current flow there, and where do the triangles on it point?
+            whyPair:
+              de: Du hast jede LED für sich beurteilt. Auf dem Weg mit zwei LEDs muss der Strom durch beide. Lies den Kasten „Zwei LEDs auf einem Weg“.
+              en: You judged each LED on its own. On the branch with two LEDs the current has to pass through both. Read the box “Two LEDs on one branch”.
             whySum:
-              de: Du hast alle Spannungen addiert. Achte auf die Lage jeder Batterie.
-              en: You added all the voltages. Look at the position of each battery.
+              de: Du hast alle Spannungen addiert. Achte darauf, wie jede Batterie liegt. Eine Batterie, die anders herum liegt, wirkt gegen die anderen.
+              en: You added all the voltages. Look at how each battery lies. A battery that lies the other way round works against the others.
+            whyOrientation:
+              de: Bei mindestens einer Batterie hast du die Lage falsch gezählt. Suche bei jeder die lange dünne Platte.
+              en: You counted the position of at least one battery wrongly. Find the longer thin line of each one.
+            whyTurn:
+              de: Mit dieser Batterie umgedreht kommt eine andere Spannung heraus. Beim Umdrehen wechselt ihre Platte die Seite. Rechne für jede Batterie neu, wie im Kasten „Batterien hintereinander“.
+              en: With this battery turned around you get another voltage. Turned around, its line changes sides. Count again for each battery, as in the box “Batteries in series”.
             pause:
               de: Anhalten
               en: Pause
             resume:
               de: Fortsetzen
               en: Resume
-            whyOrientation:
-              de: Bei mindestens einer Batterie stimmt die Lage nicht. Suche bei jeder die lange dünne Platte.
-              en: The position of at least one battery is wrong. Find the long thin plate of each one.
         examples:
           accepted:
             - seed: 1
-              answer: [false, true, true, true]
-            - seed: 2
-              answer: [false, false, true, true]
+              answer: [false, false, false, true]
           rejected:
             - answer: [true, true, true, true]
-            - answer: [false, false, false, false]
+      - type: text
+        text:
+          de: >-
+            In der nächsten Aufgabe liegen vier Batterien hintereinander. Über jeder steht ihre Spannung, das + steht an der langen
+            dünnen Platte, darunter ihre Nummer. Du wählst die Batterie, die du umdrehen würdest.
+          en: >-
+            In the next exercise four batteries are in series. Above each one is its voltage, the + is at the longer thin line,
+            below it is its number. You choose the battery you would turn around.
       - type: vue-component
         component: QuellenAufgabe
         props:
-          art: kette
+          art: ziel
           texts:
             task:
-              de: Mehrere Batterien liegen hintereinander. Welche Spannung liegt zwischen den beiden freien Enden außen?
-              en: Several batteries are connected in series. What voltage is there between the two free ends on the outside?
+              de: Drehe genau eine Batterie um, sodass zwischen den beiden freien Enden außen {T} V liegen.
+              en: Turn exactly one battery around, so that there are {T} V between the two free ends on the outside.
             decimal:
               de: ","
               en: .
@@ -361,6 +459,9 @@ blocks:
             answerKette:
               de: Spannung zwischen den freien Enden
               en: Voltage between the free ends
+            answerZiel:
+              de: Welche Batterie drehst du um?
+              en: Which battery do you turn around?
             ledName:
               de: LED
               en: LED
@@ -372,10 +473,22 @@ blocks:
               en: stays dark
             boardLed:
               de: "Eine Quelle links und vier LEDs zwischen der oberen und der unteren Leitung. Die lange dünne Platte der Quelle liegt"
-              en: "A source on the left and four LEDs between the top and the bottom wire. The long thin plate of the source is"
+              en: "A source on the left and four LEDs between the top and the bottom wire. The longer thin line of the source is"
+            boardZweig:
+              de: "Eine Quelle links und drei Wege von der oberen zur unteren Leitung. Die lange dünne Platte der Quelle liegt"
+              en: "A source on the left and three branches from the top wire to the bottom wire. The longer thin line of the source is"
+            ways:
+              de: "Auf Weg {n} liegen zwei LEDs übereinander, auf den anderen Wegen je eine."
+              en: "On branch {n} two LEDs sit one above the other, on the other branches one each."
             boardKette:
               de: "Batterien hintereinander, von links nach rechts:"
               en: "Batteries in series, from left to right:"
+            boardZiel:
+              de: "Vier Batterien hintereinander, von links nach rechts."
+              en: "Four batteries in series, from left to right."
+            battery:
+              de: Batterie
+              en: Battery
             plateTop:
               de: oben.
               en: at the top.
@@ -390,7 +503,7 @@ blocks:
               en: triangle up
             cell:
               de: "{v} V, lange dünne Platte {side}"
-              en: "{v} V, long thin plate {side}"
+              en: "{v} V, longer thin line {side}"
             left:
               de: links
               en: on the left
@@ -398,100 +511,104 @@ blocks:
               de: rechts
               en: on the right
             whyAll:
-              de: Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch. Prüfe bei jeder LED, wohin der Strom in ihrem Zweig fließt.
+              de: Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch. Prüfe bei jeder LED, wohin der Strom auf ihrem Weg fließt.
               en: An LED passes current only in the direction of its triangle. For each LED check which way the current flows in its branch.
             whyReversed:
               de: Du hast die Stromrichtung vertauscht. Der Strom kommt aus dem Pluspol, der langen dünnen Platte, und läuft durch die Teile zum Minuspol.
-              en: You swapped the current direction. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole.
+              en: You swapped the current direction. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal.
             whySingle:
-              de: Mindestens eine LED stimmt nicht. Geh jede LED einzeln durch. Wohin fließt der Strom in ihrem Zweig, und wohin zeigt ihr Dreieck?
-              en: At least one LED is wrong. Go through each LED on its own. Which way does the current flow in its branch, and where does its triangle point?
+              de: Mindestens eine LED stimmt nicht. Geh jeden Weg einzeln durch. Wohin fließt der Strom dort, und wohin zeigen die Dreiecke darauf?
+              en: At least one LED is wrong. Go through each branch on its own. Which way does the current flow there, and where do the triangles on it point?
+            whyPair:
+              de: Du hast jede LED für sich beurteilt. Auf dem Weg mit zwei LEDs muss der Strom durch beide. Lies den Kasten „Zwei LEDs auf einem Weg“.
+              en: You judged each LED on its own. On the branch with two LEDs the current has to pass through both. Read the box “Two LEDs on one branch”.
             whySum:
               de: Du hast alle Spannungen addiert. Achte darauf, wie jede Batterie liegt. Eine Batterie, die anders herum liegt, wirkt gegen die anderen.
               en: You added all the voltages. Look at how each battery lies. A battery that lies the other way round works against the others.
+            whyOrientation:
+              de: Bei mindestens einer Batterie hast du die Lage falsch gezählt. Suche bei jeder die lange dünne Platte.
+              en: You counted the position of at least one battery wrongly. Find the longer thin line of each one.
+            whyTurn:
+              de: Mit dieser Batterie umgedreht kommt eine andere Spannung heraus. Beim Umdrehen wechselt ihre Platte die Seite. Rechne für jede Batterie neu, wie im Kasten „Batterien hintereinander“.
+              en: With this battery turned around you get another voltage. Turned around, its line changes sides. Count again for each battery, as in the box “Batteries in series”.
             pause:
               de: Anhalten
               en: Pause
             resume:
               de: Fortsetzen
               en: Resume
-            whyOrientation:
-              de: Bei mindestens einer Batterie hast du die Lage falsch gezählt. Suche bei jeder die lange dünne Platte und zähle, wie viele gleich herum liegen wie die meisten.
-              en: You counted the position of at least one battery wrongly. Find the long thin plate of each one and count how many lie the same way as most of them.
         examples:
           accepted:
             - seed: 1
-              answer: 0
-            - seed: 3
-              answer: 3
+              answer: 1
           rejected:
-            - answer: 100
-            - answer: -1
+            - answer: 0
+            - answer: 5
       - type: single-choice
         id: sq-pol
         text:
-          de: Welche Platte im Schaltzeichen der Batterie ist der Pluspol?
-          en: Which plate in the circuit symbol of the battery is the plus pole?
+          de: "Im Schaltplan steht links die Batterie senkrecht: Die kurze dicke Platte ist oben, die lange dünne unten. Rechts daneben führt ein Weg von der oberen zur unteren Leitung, darauf eine LED, ihr Dreieck zeigt nach unten. Tim sagt: „Die LED leuchtet.“ Was stimmt?"
+          en: "In the circuit diagram the battery stands upright on the left: the shorter thick line is at the top, the longer thin one at the bottom. To its right a branch leads from the top wire to the bottom wire with an LED on it, its triangle points down. Tim says: “The LED lights.” What is true?"
         options:
           - text:
-              de: Die kurze dicke Platte.
-              en: The short thick plate.
+              de: Tim hat recht, denn der Strom kommt oben aus dem Pluspol.
+              en: Tim is right, because the current comes out of the positive terminal at the top.
             correct: false
             info:
-              de: Das ist der andere Pol. Schau im Text bei „Pluspol und Minuspol“ nach, woran du sie erkennst.
-              en: That is the other pole. Look in the text at “Plus pole and minus pole” to see how to tell them apart.
+              de: Oben liegt die kurze dicke Platte, der Minuspol. Der Strom verlässt die Batterie am Pluspol.
+              en: At the top is the shorter thick line, the negative terminal. The current leaves the battery at the positive terminal.
           - text:
-              de: Die lange dünne Platte.
-              en: The long thin plate.
+              de: Tim irrt, denn der Pluspol ist unten und der Strom läuft gegen das Dreieck.
+              en: Tim is wrong, because the positive terminal is at the bottom and the current runs against the triangle.
             correct: true
             info:
-              de: Die lange dünne Platte ist der Pluspol, die kurze dicke der Minuspol.
-              en: The long thin plate is the plus pole, the short thick one the minus pole.
+              de: Die lange dünne Platte unten ist der Pluspol. Der Strom läuft außen von unten nach oben und damit gegen das Dreieck.
+              en: The longer thin line at the bottom is the positive terminal. Outside, the current runs from bottom to top and so against the triangle.
           - text:
-              de: Die Platte, die links gezeichnet ist.
-              en: The plate that is drawn on the left.
+              de: Tim hat recht, denn die LED lässt den Strom in beide Richtungen durch.
+              en: Tim is right, because the LED lets the current through both ways.
             correct: false
             info:
-              de: Die Lage im Bild sagt nichts. Man erkennt die Pole an der Länge und Dicke der Platten.
-              en: Where it is drawn tells you nothing. You recognise the poles by the length and thickness of the plates.
+              de: Das gilt für die Glühlampe. Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch.
+              en: That is true of a bulb. An LED passes current only in the direction of its triangle.
         explanation:
-          de: Lang und dünn ist der Pluspol, kurz und dick der Minuspol, egal wie die Batterie im Bild liegt.
-          en: Long and thin is the plus pole, short and thick the minus pole, however the battery lies in the drawing.
+          de: Lang und dünn ist der Pluspol. Der Strom verlässt die Batterie dort und fließt durch die Teile zum Minuspol.
+          en: Long and thin is the positive terminal. The current leaves the battery there and flows through the parts to the negative terminal.
         links:
           - title:
-              de: Elektrischer Stromkreis (Wikipedia)
-              en: Elektrischer Stromkreis (German Wikipedia)
-            url: https://de.wikipedia.org/wiki/Elektrischer_Stromkreis
+              de: Leuchtdiode (Wikipedia)
+              en: Leuchtdiode (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Leuchtdiode
       - type: single-choice
         id: sq-richtung
         text:
-          de: Welche Richtung nennt man die technische Stromrichtung?
-          en: Which direction is called the technical current direction?
+          de: Ein Stromkreis hat eine Batterie links und eine Lampe rechts. Die lange dünne Platte der Batterie liegt unten. In welche Richtung fließt der Strom durch die Lampe?
+          en: A circuit has a battery on the left and a lamp on the right. The longer thin line of the battery is at the bottom. Which way does the current flow through the lamp?
         options:
           - text:
-              de: Vom Minuspol durch den Verbraucher zum Pluspol.
-              en: From the minus pole through the load to the plus pole.
+              de: Von oben nach unten, denn der Strom fließt immer im Uhrzeigersinn.
+              en: From top to bottom, because the current always flows clockwise.
             correct: false
             info:
-              de: So ist es nicht vereinbart. Die Vereinbarung sagt, wo der Strom die Quelle verlässt. Schau bei „Technische Stromrichtung“ nach.
-              en: That is not how it is agreed. The agreement says where the current leaves the source. Look at “Technical current direction”.
+              de: Die Richtung hängt von der Lage der Pole ab, nicht vom Uhrzeigersinn.
+              en: The direction depends on where the poles are, not on clockwise.
           - text:
-              de: Immer im Uhrzeigersinn um den Stromkreis herum.
-              en: Always clockwise around the circuit.
+              de: In keine, denn eine Glühlampe hat keine Richtung.
+              en: In no direction, because a bulb has no direction.
             correct: false
             info:
-              de: Die Richtung hängt davon ab, wie die Quelle liegt, nicht vom Uhrzeigersinn. Dreht man die Quelle um, läuft der Strom andersherum.
-              en: The direction depends on how the source lies, not on clockwise. If you turn the source around, the current runs the other way.
+              de: Die Lampe leuchtet in beiden Richtungen, aber der Strom fließt trotzdem in eine bestimmte Richtung durch sie.
+              en: The lamp lights in both directions, but the current still flows through it in one particular direction.
           - text:
-              de: Vom Pluspol durch den Verbraucher zum Minuspol.
-              en: From the plus pole through the load to the minus pole.
+              de: Von unten nach oben, denn er verlässt die Batterie unten am Pluspol.
+              en: From bottom to top, because it leaves the battery at the positive terminal at the bottom.
             correct: true
             info:
-              de: So ist es vereinbart. Im Wasserbild fließt das Wasser aus dem Ausgang der Pumpe durch die Rohre zurück zur Pumpe.
-              en: That is how it is agreed. In the water picture the water leaves the outlet of the pump and flows through the pipes back to the pump.
+              de: Der Strom kommt unten aus dem Pluspol, läuft unten nach rechts, in der Lampe nach oben und oben zurück zum Minuspol.
+              en: The current comes out of the positive terminal at the bottom, runs along the bottom to the right, up through the lamp and back along the top to the negative terminal.
         explanation:
-          de: Außerhalb der Quelle fließt der Strom vom Pluspol zum Minuspol. Dreht man die Quelle um, kehrt sich die Richtung um.
-          en: Outside the source the current flows from the plus pole to the minus pole. If you turn the source around, the direction reverses.
+          de: Außerhalb der Quelle fließt der Strom vom Pluspol durch die Teile zum Minuspol. Liegt der Pluspol unten, fließt er unten hinaus.
+          en: Outside the source the current flows from the positive terminal through the parts to the negative terminal. If the positive terminal is at the bottom, it flows out at the bottom.
         links:
           - title:
               de: Elektrischer Stromkreis (Wikipedia)
@@ -501,18 +618,18 @@ blocks:
         id: sq-umdrehen
         text:
           de: In einem Versuch hängen eine Glühlampe und eine LED an derselben Batterie. Du drehst die ganze Batterie um. Was passiert?
-          en: In an experiment an incandescent bulb and an LED hang on the same battery. You turn the whole battery around. What happens?
+          en: In an experiment an incandescent bulb and an LED are connected to the same battery. You turn the whole battery around. What happens?
         options:
           - text:
               de: Beide leuchten weiter.
-              en: Both go on lighting.
+              en: Both stay lit.
             correct: false
             info:
               de: Die LED lässt den Strom nur in Richtung ihres Dreiecks durch. Nach dem Umdrehen fließt er dagegen.
               en: The LED lets current through only in the direction of its triangle. After turning, it flows against it.
           - text:
               de: Die Glühlampe leuchtet weiter, die LED bleibt dunkel.
-              en: The bulb goes on lighting, the LED stays dark.
+              en: The bulb stays lit, the LED stays dark.
             correct: true
             info:
               de: Eine Glühlampe leuchtet bei jeder Stromrichtung. Die LED lässt den Strom nur in eine Richtung durch.
@@ -526,7 +643,7 @@ blocks:
               en: For the bulb the direction does not matter. Only the LED notices which way the current flows.
           - text:
               de: Die Glühlampe geht aus, die LED leuchtet weiter.
-              en: The bulb goes out, the LED goes on lighting.
+              en: The bulb goes out, the LED stays lit.
             correct: false
             info:
               de: Es ist genau andersherum. Die Glühlampe ist von der Richtung unabhängig.
@@ -542,49 +659,77 @@ blocks:
       - type: single-choice
         id: sq-einstellbar
         text:
-          de: Im Physikraum sollst du eine Lampe nacheinander mit 3 V, 4,5 V und 6 V testen. Welche Quelle brauchst du?
-          en: In the physics room you are to test a lamp one after the other with 3 V, 4.5 V and 6 V. Which source do you need?
+          de: Eine Gartenlampe soll jede Nacht leuchten. Es gibt kein Kabel zur Steckdose. Was eignet sich am besten?
+          en: A garden light is to shine every night. There is no cable to the socket. What suits it best?
         options:
           - text:
-              de: Eine große, starke Batterie, denn die kann jede Spannung liefern.
-              en: A big, strong battery, because it can give any voltage.
+              de: ein Solarmodul allein, das die Lampe direkt antreibt
+              en: a solar module on its own that drives the lamp directly
             correct: false
             info:
-              de: Auch eine große Batterie hat eine feste Spannung. Sie ist nur länger leer, sie lässt sich nicht verstellen.
-              en: Even a big battery has a fixed voltage. It only lasts longer, it cannot be adjusted.
+              de: Ohne Licht gibt ein Solarmodul keine Spannung. Nachts bliebe die Lampe dunkel.
+              en: Without light a solar module gives no voltage. At night the lamp would stay dark.
           - text:
-              de: Ein Netzgerät, an dem du die Spannung einstellst.
-              en: A power supply on which you set the voltage.
+              de: ein Netzgerät, das die Spannung passend einstellt
+              en: a power supply that sets the voltage to fit
+            correct: false
+            info:
+              de: Ein Netzgerät braucht die Steckdose. Die gibt es hier nicht.
+              en: A power supply needs the socket. There is none here.
+          - text:
+              de: ein Solarmodul, das tagsüber einen Akku auflädt
+              en: a solar module that charges a rechargeable battery by day
             correct: true
             info:
-              de: Ein Netzgerät macht aus der Steckdose eine kleine Spannung, die du verstellen kannst.
-              en: A power supply turns the socket into a small voltage that you can change.
+              de: Am Tag lädt das Solarmodul den Akku, nachts treibt der Akku die Lampe an.
+              en: By day the solar module charges the battery, at night the battery drives the lamp.
           - text:
-              de: Ein Solarmodul, das du mehr oder weniger ans Licht hältst.
-              en: A solar module that you hold more or less toward the light.
+              de: eine Batterie, die sich am Tag von selbst auflädt
+              en: a battery that charges itself by day
             correct: false
             info:
-              de: Ein Solarmodul gibt nur Spannung ab, solange Licht darauf fällt. Eine bestimmte Spannung stellst du so nicht ein.
-              en: A solar module gives voltage only as long as light falls on it. You do not set a particular voltage that way.
+              de: Eine Batterie ist leer, wenn ihre Energie verbraucht ist. Aufladen lässt sich nur ein Akku, und nicht von selbst.
+              en: A battery is empty once its energy is used. Only a rechargeable battery can be charged, and not by itself.
         explanation:
-          de: Nur ein Netzgerät lässt sich verstellen.
-          en: Only a power supply can be adjusted.
+          de: Das Solarmodul liefert nur bei Licht Spannung, der Akku speichert sie für die Nacht.
+          en: The solar module gives voltage only in the light; the rechargeable battery stores it for the night.
         links:
           - title:
-              de: Netzteil (Wikipedia)
-              en: Netzteil (German Wikipedia)
-            url: https://de.wikipedia.org/wiki/Netzteil
-      - type: true-false
+              de: Solarmodul (Wikipedia)
+              en: Solarmodul (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Solarmodul
+      - type: single-choice
         id: sq-steckdose
         text:
-          de: Die Steckdose ist keine Spannungsquelle, weil sie keine Energie speichert.
-          en: The socket is not a voltage source, because it stores no energy.
-        answer: false
+          de: "Ben sagt: „Ein Solarmodul ist keine Spannungsquelle, denn es speichert keine Energie.“ Was stimmt?"
+          en: "Ben says: “A solar module is not a voltage source, because it stores no energy.” What is true?"
+        options:
+          - text:
+              de: Ben hat recht, denn nur eine Batterie ist eine Spannungsquelle.
+              en: Ben is right, because only a battery is a voltage source.
+            correct: false
+            info:
+              de: Auch Netzgerät und Solarmodul treiben den Strom an. Schau in die Tabelle der Quellen.
+              en: A power supply and a solar module drive the current too. Look at the table of sources.
+          - text:
+              de: Ben irrt, denn eine Quelle muss den Strom nur antreiben.
+              en: Ben is wrong, because a source only has to drive the current.
+            correct: true
+            info:
+              de: Das Solarmodul treibt den Strom an, solange Licht darauf fällt. Speichern muss es dafür nichts.
+              en: The solar module drives the current as long as light falls on it. It does not need to store anything for that.
+          - text:
+              de: Ben irrt, denn ein Solarmodul speichert das Licht.
+              en: Ben is wrong, because a solar module stores the light.
+            correct: false
+            info:
+              de: Ein Solarmodul speichert nichts. Ohne Licht gibt es sofort keine Spannung mehr.
+              en: A solar module stores nothing. Without light there is no voltage at once.
         explanation:
-          de: Die Steckdose treibt den Strom an. Mit 230 V ist sie lebensgefährlich.
-          en: The socket drives the current. With 230 V it can kill.
+          de: Eine Spannungsquelle treibt den Strom an. Ob sie Energie speichert wie eine Batterie oder umwandelt wie ein Solarmodul, ist dafür egal.
+          en: A voltage source drives the current. Whether it stores energy like a battery or converts it like a solar module does not matter.
         links:
           - title:
-              de: Stromunfall (Wikipedia)
-              en: Stromunfall (German Wikipedia)
-            url: https://de.wikipedia.org/wiki/Stromunfall
+              de: Spannungsquelle (Wikipedia)
+              en: Spannungsquelle (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Spannungsquelle

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { angle, marks, onDial } from "./Skalenzeiger.ts";
+import { angle, dial, marks, onDial } from "./Skalenzeiger.ts";
 
 describe("angle", () => {
   it("turns the needle from -60 to +60 degrees over the scale, with the zero in the middle for a scale about zero", () => {
@@ -28,5 +28,19 @@ describe("onDial", () => {
     const right = onDial(100, 100, 10, 90);
     expect(right.x).toBeCloseTo(110, 9);
     expect(right.y).toBeCloseTo(100, 9);
+  });
+});
+
+describe("dial", () => {
+  it("gives a round end, at most 20 marks and at most six numbers", () => {
+    for (const largest of [0.06, 0.1, 0.25, 0.6, 0.9, 1.2, 3, 4.8, 6, 9, 12]) {
+      const d = dial(largest);
+      expect(d.max).toBeGreaterThanOrEqual(largest);
+      expect(d.max / d.step).toBeLessThanOrEqual(20);
+      expect(d.max / d.label).toBeLessThanOrEqual(5);
+      expect(Number.isInteger(Math.round((d.label / d.step) * 1e6) / 1e6)).toBe(true);
+    }
+    expect(dial(0.9)).toEqual({ max: 1, step: 0.05, label: 0.2 });
+    expect(dial(12)).toEqual({ max: 12, step: 1, label: 3 });
   });
 });

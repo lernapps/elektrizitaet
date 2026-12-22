@@ -1,8 +1,10 @@
 <script setup lang="ts">
 // The exercises on the page "Gleich- und Wechselstrom". The component is only the input of its task: it draws the circuit or
 // the curves and emits the answer; "Prüfen", the feedback and "Neue Aufgabe" come from the explainer. Logic: WechselAufgabe.ts.
-//  - art "leds": a source and two LEDs with opposite triangles; the learner says what each LED does.
+//  - art "leds": a source and two LEDs, triangles the same way or opposite; the learner says what each LED does.
 //  - art "kurven": four curves of a voltage over time; the learner marks the alternating ones.
+//  - art "frequenz": one curve of an alternating voltage over 2 or 4 seconds; the learner chooses its frequency. It stands
+//    still: the time axis with its seconds is what the learner reads.
 // After "Prüfen" with a right answer the LED picture runs with the clock, one second per second, and goes on until the
 // learner asks for a new task or stops it; with prefers-reduced-motion it stands still. A wrong answer shows nothing more.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
@@ -20,6 +22,7 @@ import {
   type Answer,
   type Art,
   type Does,
+  type FrequenzTask,
   type KurvenTask,
   type LedsTask,
 } from "./WechselAufgabe.ts";
@@ -66,9 +69,16 @@ interface Texts {
   whyCurves: string;
   solutionDirect: string;
   solutionAlternating: string;
+  solutionAlternatingSame: string;
+  /** frequenz */
+  answerFrequenz: string;
+  boardFrequenz: string;
+  whyCycles: string;
+  whyPeriod: string;
+  whyFrequency: string;
 }
 const props = defineProps<{
-  art: "leds" | "kurven";
+  art: "leds" | "kurven" | "frequenz";
   seed: number;
   texts: Texts;
   /** Whether the explainer checked the answer that stands now. */
@@ -79,11 +89,18 @@ const emit = defineEmits<{ answer: [Answer | undefined] }>();
 const task = computed(() => generate(props.seed, { art: props.art as Art }));
 const leds = computed(() => task.value as LedsTask);
 const curves = computed(() => task.value as KurvenTask);
+const freq = computed(() => task.value as FrequenzTask);
 const sep = computed(() => props.texts.decimal);
 
 const picked = ref<(Does | undefined)[]>([undefined, undefined]);
 const marked = ref<boolean[]>([false, false, false, false]);
+const chosen = ref<number | undefined>(undefined);
+function choose(v: number) {
+  chosen.value = v;
+  emit("answer", v);
+}
 function clear() {
+  chosen.value = undefined;
   picked.value = [undefined, undefined];
   marked.value = [false, false, false, false];
   running.value = true;
@@ -117,13 +134,18 @@ const u = computed(() =>
   play.value ? sourceVolts(leds.value.alternating, t.value, leds.value.f, leds.value.sign) : 0,
 );
 const level = (i: 0 | 1) => (play.value ? ledLevel(u.value, leds.value.triangles[i]) : 0);
-const xs = computed(() => (leds.value.triangles[0] === 1 ? [A_X, B_X] : [B_X, A_X]));
+// the current runs through every LED whose triangle points the way it flows now
+const open = computed(() =>
+  [A_X, B_X].filter((_, i) => (u.value > 0 ? leds.value.triangles[i] === 1 : leds.value.triangles[i] === -1)),
+);
 const wires = computed(() =>
-  pieces(u.value, xs.value[0]!, xs.value[1]!).map((p) => ({
-    d: pathOf(p),
-    stufe: p.stufe,
-    ...pfeil(p.arrow[0], p.arrow[1], p.arrow[2], p.arrow[3]),
-  })),
+  open.value
+    .flatMap((x) => pieces(u.value, x, x))
+    .map((p) => ({
+      d: pathOf(p),
+      stufe: p.stufe,
+      ...pfeil(p.arrow[0], p.arrow[1], p.arrow[2], p.arrow[3]),
+    })),
 );
 const keyOf = (i: number) => `${i}${u.value > 0 ? "d" : "u"}`;
 watch(play, (on) => {
@@ -187,6 +209,29 @@ const curveText = (i: number) => {
 const boardCurves = computed(
   () => `${props.texts.boardCurves} ${curves.value.curves.map((_, i) => curveText(i)).join("; ")}`,
 );
+
+// frequenz: one graph across the width, the seconds on the time axis, a short mark every half second
+const F = { x0: 44, x1: 340, y0: 110, perVolt: 13 };
+const fx = (t: number) => F.x0 + ((F.x1 - F.x0) * t) / freq.value.seconds;
+const fy = (u: number) => F.y0 - F.perVolt * u;
+const halves = computed(() => Array.from({ length: freq.value.seconds * 2 + 1 }, (_, i) => i / 2));
+const freqPath = computed(() => {
+  const t0 = freq.value;
+  const pts: string[] = [];
+  const n = 400;
+  for (let i = 0; i <= n; i++) {
+    const t = (t0.seconds * Math.min(i, n - 0.01)) / n;
+    const u = waveAt(t0.kind, t * 1000, 1000 / t0.f);
+    pts.push(`${i === 0 ? "M" : "L"}${fx(t).toFixed(1)} ${fy(u).toFixed(1)}`);
+  }
+  return pts.join("");
+});
+const boardFrequenz = computed(() =>
+  fill(props.texts.boardFrequenz, {
+    T: String(freq.value.seconds),
+    n: fmt(freq.value.f * freq.value.seconds, 2, sep.value),
+  }),
+);
 </script>
 
 <template>
@@ -208,6 +253,10 @@ const boardCurves = computed(
         />
         <Bauteil v-else art="wechsel" :x="50" :y="95" :senkrecht="true" :richtung="1" :hell="0" />
         <text v-if="leds.alternating" x="6" y="66">{{ sourceShort }}</text>
+        <template v-else>
+          <text x="6" y="66">{{ fmt(4.5, 1, sep) }} V</text>
+          <text x="26" :y="leds.sign === 1 ? 93 : 113" text-anchor="end" class="plus">+</text>
+        </template>
         <Bauteil art="led" :x="A_X" :y="95" :senkrecht="true" :richtung="leds.triangles[0]" :hell="level(0)" />
         <Bauteil art="led" :x="B_X" :y="95" :senkrecht="true" :richtung="leds.triangles[1]" :hell="level(1)" />
         <text :x="A_X + 12" y="62">{{ ledLabel(0) }}</text>
@@ -223,6 +272,34 @@ const boardCurves = computed(
         <label v-for="d in DOES" :key="d">
           <input type="radio" :name="`wechsel-led-${i}`" :checked="picked[i] === d" @change="pickDoes(i, d)" />
           <span>{{ texts[d] }}</span>
+        </label>
+      </fieldset>
+    </template>
+
+    <template v-else-if="art === 'frequenz'">
+      <svg viewBox="0 0 360 230" role="img" :aria-label="boardFrequenz" focusable="false">
+        <path class="achse" :d="`M${F.x0} ${fy(7.5)}V${fy(-7.5)}M${F.x0} ${F.y0}H${F.x1 + 6}`" />
+        <path
+          v-for="h in halves"
+          :key="h"
+          class="achse"
+          :d="`M${fx(h)} ${F.y0 - (h % 1 === 0 ? 7 : 4)}V${F.y0 + (h % 1 === 0 ? 7 : 4)}`"
+        />
+        <text :x="F.x0 - 6" :y="fy(6) + 5" text-anchor="end">+6</text>
+        <text :x="F.x0 - 6" :y="F.y0 + 5" text-anchor="end">0</text>
+        <text :x="F.x0 - 6" :y="fy(-6) + 5" text-anchor="end">−6</text>
+        <text :x="F.x0 + 6" y="16">{{ texts.axisVolt }}</text>
+        <g v-for="s in freq.seconds + 1" :key="s">
+          <text :x="fx(s - 1)" y="222" text-anchor="middle">{{ s - 1 }}</text>
+        </g>
+        <text :x="F.x1 + 14" y="206" text-anchor="end">{{ texts.axisTime }}</text>
+        <path class="kurve" :d="freqPath" />
+      </svg>
+      <fieldset class="wa-wahl wa-reihe">
+        <legend>{{ texts.answerFrequenz }}</legend>
+        <label v-for="o in freq.options" :key="o">
+          <input type="radio" name="wechsel-frequenz" :checked="chosen === o" @change="choose(o)" />
+          <span>{{ fmt(o, 3, sep) }} Hz</span>
         </label>
       </fieldset>
     </template>
@@ -287,6 +364,10 @@ text {
   font-size: 14px;
   font-family: inherit;
 }
+.plus {
+  font-size: 18px;
+  font-weight: bold;
+}
 .fett {
   font-weight: bold;
 }
@@ -312,6 +393,11 @@ text {
   border: 1px solid var(--page-border);
   border-radius: 0.25rem;
   padding: 0.5rem 0.75rem;
+}
+.wa-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
 }
 .wa-wahl label {
   display: flex;

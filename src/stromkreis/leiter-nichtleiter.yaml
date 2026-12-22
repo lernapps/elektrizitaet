@@ -17,11 +17,14 @@ blocks:
       - type: text
         text:
           de: |
-            Ein Kabel besteht innen aus Kupfer und außen aus Kunststoff. Warum nicht ganz aus Kupfer oder ganz aus
-            Kunststoff? Weil manche Stoffe den Strom durchlassen und andere nicht.
+            Du baust einen Stromkreis aus Batterie, Lampe und Kabeln und lässt an einer Stelle eine Lücke: zwei Kabelenden,
+            die sich nicht berühren. Die Lampe ist aus. Jetzt hältst du verschiedene Dinge so in die Lücke, dass sie beide
+            Enden berühren: eine Büroklammer, ein Radiergummi, ein Glas Wasser. Bei manchen leuchtet die Lampe, bei anderen
+            nicht. Woran liegt das?
           en: |
-            Inside, a cable is made of copper; outside, of plastic. Why not all copper or all plastic? Because some
-            materials let current through and others do not.
+            You build a circuit of a battery, a lamp and wires and leave a gap at one place: two wire ends that do not touch.
+            The lamp is off. Now you hold different things into the gap so that they touch both ends: a paper clip, an eraser,
+            a glass of water. With some the lamp lights, with others it does not. Why?
   - type: section
     id: merke
     title:
@@ -34,62 +37,68 @@ blocks:
           en: Conductor
         explanation:
           de: Ein Leiter lässt den elektrischen Strom gut durch. Dazu gehören alle Metalle, zum Beispiel Kupfer, Eisen
-            und Aluminium.
+            und Aluminium. Auch Graphit, der Stoff der Bleistiftmine, ist ein Leiter, obwohl er kein Metall ist.
           en: A conductor lets electric current through well. All metals are conductors, for example copper, iron and
-            aluminium.
+            aluminium. Graphite, the material of a pencil lead, is a conductor too, although it is not a metal.
       - type: definition
         term:
           de: Nichtleiter
           en: Insulator
         explanation:
-          de:
-            Ein Nichtleiter (auch Isolator) lässt den elektrischen Strom praktisch nicht durch, zum Beispiel Kunststoff,
-            Gummi, Glas, Holz und Porzellan.
-          en: An insulator (also called a non-conductor) hardly lets any electric current through, for example plastic,
-            rubber, glass, wood and porcelain.
+          de: Ein Nichtleiter (auch Isolator) lässt so wenig Strom durch, dass keine Lampe leuchtet. Beispiele sind
+            Kunststoff, Gummi, Glas, Porzellan und trockenes Holz.
+          en: An insulator lets so little current through that no lamp lights. Examples are plastic, rubber, glass,
+            porcelain and dry wood.
+      - type: note
+        title:
+          de: So prüfst du einen Stoff
+          en: How to test a material
+        blocks:
+          - type: text
+            text:
+              de: |
+                Die Lücke im Stromkreis heißt **Prüfstrecke**. Leuchtet die Lampe, wenn der Gegenstand beide Kabelenden
+                berührt, ist der Stoff zwischen den Enden ein Leiter. Bleibt sie dunkel, ist es ein Nichtleiter. Achte
+                darauf, welcher Stoff die beiden Enden berührt: Nur über ihn sagt die Lampe etwas.
+              en: |
+                The gap in the circuit is called a **test gap**. If the lamp lights when the object touches both wire ends,
+                the material between the ends is a conductor. If it stays dark, it is an insulator. Watch which part of the
+                material touches both ends: the lamp tells you only about that one.
       - type: table
         caption:
-          de: Wichtige Stoffe und ob sie den Strom leiten
-          en: Important materials and whether they conduct electricity
+          de: Ergebnisse an der Prüfstrecke
+          en: Results at the test gap
         header:
           - de: Stoff
             en: Material
-          - de: Leiter oder Nichtleiter?
-            en: Conductor or insulator?
+          - de: Was die Lampe macht
+            en: What the lamp does
         rowHeaders: true
         rows:
-          - - de: Kupfer
-              en: Copper
-            - de: Leiter
-              en: Conductor
-          - - de: Eisen
-              en: Iron
-            - de: Leiter
-              en: Conductor
-          - - de: Aluminium
-              en: Aluminium
-            - de: Leiter
-              en: Conductor
+          - - de: Kupfer, Eisen, Aluminium (Metalle)
+              en: Copper, iron, aluminium (metals)
+            - de: leuchtet hell
+              en: lights brightly
           - - de: Graphit (Bleistiftmine)
               en: Graphite (pencil lead)
-            - de: Leiter
-              en: Conductor
-          - - de: Kunststoff
-              en: Plastic
-            - de: Nichtleiter
-              en: Insulator
-          - - de: Gummi
-              en: Rubber
-            - de: Nichtleiter
-              en: Insulator
-          - - de: Glas
-              en: Glass
-            - de: Nichtleiter
-              en: Insulator
-          - - de: Holz (trocken)
-              en: Wood (dry)
-            - de: Nichtleiter
-              en: Insulator
+            - de: leuchtet
+              en: lights
+          - - de: Salzwasser mit viel Salz
+              en: Salt water with a lot of salt
+            - de: leuchtet schwach
+              en: lights dimly
+          - - de: Leitungswasser
+              en: Tap water
+            - de: "bleibt dunkel, aber ein wenig Strom fließt"
+              en: "stays dark, but a little current flows"
+          - - de: destilliertes (ganz reines) Wasser
+              en: distilled (very pure) water
+            - de: bleibt dunkel, fast kein Strom
+              en: stays dark, almost no current
+          - - de: Kunststoff, Gummi, Glas, Porzellan, trockenes Holz
+              en: Plastic, rubber, glass, porcelain, dry wood
+            - de: bleibt dunkel
+              en: stays dark
       - type: note
         title:
           de: Auch Wasser kann leiten
@@ -98,11 +107,15 @@ blocks:
           - type: text
             text:
               de: |
-                Leitungswasser und Salzwasser leiten den Strom, weil Stoffe darin gelöst sind. Deshalb sind nasse Hände
-                und Strom eine gefährliche Mischung. Mehr dazu auf der Seite „Sicherheit“.
+                Leitungswasser und Salzwasser leiten den Strom, weil Salze darin gelöst sind, zum Beispiel Kochsalz. Leitungswasser
+                leitet schwach: Mit einer Batterie leuchtet die Lampe nicht, an der Steckdose mit viel höherer Spannung fließt aber
+                genug Strom, um dich zu verletzen. Ganz reines, destilliertes Wasser hat keine Salze und leitet kaum. Deshalb sind
+                nasse Hände und Strom eine gefährliche Mischung. Mehr dazu auf der Seite [Sicherheit](/alltag/sicherheit/).
               en: |
-                Tap water and salt water conduct electricity because substances are dissolved in them. That is why wet
-                hands and electricity are a dangerous mix. More on the page “Staying safe”.
+                Tap water and salt water conduct electricity because salts are dissolved in them, for example table salt. Tap
+                water conducts weakly: with a battery the lamp does not light, but at the socket, with a much higher voltage, enough
+                current flows to hurt you. Very pure, distilled water has no salts and hardly conducts. That is why wet hands and electricity are a dangerous mix. More on the page
+                [Staying safe](/alltag/sicherheit/).
   - type: section
     id: beispiel
     title:
@@ -117,12 +130,14 @@ blocks:
           - type: text
             text:
               de: |
-                Der **Kupferdraht** im Inneren ist ein Leiter: In ihm fließt der Strom. Die **Hülle** aus Kunststoff ist
-                ein Nichtleiter: Sie schützt dich, wenn du das Kabel anfasst, und verhindert, dass zwei Drähte sich
-                berühren.
+                Ein Kabel besteht innen aus Kupfer und außen aus Kunststoff. Der **Kupferdraht** im Inneren ist ein Leiter:
+                In ihm fließt der Strom. Die **Hülle** aus Kunststoff ist ein Nichtleiter: Sie schützt dich, wenn du das
+                Kabel anfasst. In einem Stromkabel liegen mehrere Drähte nebeneinander, jeder mit eigener Hülle, damit sie
+                sich nicht berühren.
               en: |
-                The **copper wire** inside is a conductor: the current flows in it. The **sheath** of plastic is an
-                insulator: it protects you when you touch the cable and stops two wires from touching each other.
+                A cable is made of copper inside and plastic outside. The **copper wire** inside is a conductor: the current
+                flows in it. The **sheath** of plastic is an insulator: it protects you when you touch the cable. A mains
+                cable holds several wires side by side, each in its own sheath, so that they do not touch.
   - type: section
     id: uebung
     title:
@@ -132,40 +147,54 @@ blocks:
       - type: multiple-choice
         id: ln-leiter
         text:
-          de: Welche Stoffe sind Leiter?
-          en: Which materials are conductors?
+          de: Ben hält nacheinander sechs Dinge in die Prüfstrecke, so dass sie beide Kabelenden berühren. Bei welchen leuchtet die Lampe?
+          en: Ben holds six things into the test gap one after the other, so that they touch both wire ends. With which does the lamp light?
         options:
           - text:
-              de: Kupfer
-              en: Copper
+              de: ein Schlüssel aus Eisen
+              en: an iron key
             correct: true
             info:
-              de: Kupfer ist ein Metall und leitet den Strom sehr gut. Deshalb sind Kabel innen aus Kupfer.
-              en: Copper is a metal and conducts electricity very well. That is why cables are made of copper inside.
+              de: Eisen ist ein Metall, und alle Metalle leiten.
+              en: Iron is a metal, and all metals conduct.
           - text:
-              de: Eisen
-              en: Iron
+              de: eine Bleistiftmine ohne Holz
+              en: a pencil lead without the wood
             correct: true
             info:
-              de: Auch Eisen ist ein Metall und leitet den Strom.
-              en: Iron is a metal too and conducts electricity.
+              de: Die Mine ist aus Graphit. Graphit leitet, obwohl er kein Metall ist.
+              en: The lead is made of graphite. Graphite conducts, although it is not a metal.
           - text:
-              de: Gummi
-              en: Rubber
+              de: ein Glas mit viel Salz im Wasser
+              en: a glass of water with a lot of salt
+            correct: true
+            info:
+              de: Im Salzwasser sind Salze gelöst. Die Lampe leuchtet, wenn auch schwach.
+              en: Salts are dissolved in salt water. The lamp lights, though dimly.
+          - text:
+              de: ein Glas mit destilliertem Wasser
+              en: a glass of distilled water
             correct: false
             info:
-              de: Gummi leitet den Strom nicht. Deshalb ist es als Hülle um Kabel und Griffe geeignet.
-              en: Rubber does not conduct electricity. That is why it is suitable as a sheath around cables and on handles.
+              de: Ganz reines Wasser hat keine Salze und leitet kaum. Die Lampe bleibt dunkel.
+              en: Very pure water has no salts and hardly conducts. The lamp stays dark.
           - text:
-              de: Glas
-              en: Glass
+              de: ein trockenes Holzlineal
+              en: a dry wooden ruler
             correct: false
             info:
-              de: Glas leitet den Strom nicht und gehört zu den Nichtleitern.
-              en: Glass does not conduct electricity and is an insulator.
+              de: Trockenes Holz ist ein Nichtleiter.
+              en: Dry wood is an insulator.
+          - text:
+              de: eine Murmel aus Glas
+              en: a glass marble
+            correct: false
+            info:
+              de: Glas ist ein Nichtleiter.
+              en: Glass is an insulator.
         explanation:
-          de: Alle Metalle sind Leiter. Gummi und Glas sind Nichtleiter.
-          en: All metals are conductors. Rubber and glass are insulators.
+          de: Es leuchtet bei Metallen, bei Graphit und bei Wasser mit gelösten Salzen. Holz, Glas und reines Wasser bleiben dunkel.
+          en: The lamp lights with metals, graphite and water with dissolved salts. Wood, glass and pure water stay dark.
         links:
           - title:
               de: Elektrischer Leiter (Wikipedia)
@@ -174,48 +203,75 @@ blocks:
       - type: single-choice
         id: ln-huelle
         text:
-          de: Aus welchem Stoff ist die Hülle eines Kabels, die dich schützt?
-          en: What is the sheath of a cable, which protects you, made of?
+          de: "Lea sagt: „Nur Metalle leiten den Strom.“ Was stimmt?"
+          en: "Lea says: “Only metals conduct electricity.” What is true?"
         options:
           - text:
-              de: Kunststoff, ein Nichtleiter
-              en: Plastic, an insulator
+              de: Lea irrt, denn auch Gummi leitet, nur schlechter als Metall.
+              en: Lea is wrong, because rubber conducts too, only worse than metal.
+            correct: false
+            info:
+              de: An der Prüfstrecke bleibt die Lampe mit Gummi dunkel. Gummi ist ein Nichtleiter.
+              en: At the test gap the lamp stays dark with rubber. Rubber is an insulator.
+          - text:
+              de: Lea irrt, denn auch Graphit leitet, obwohl er kein Metall ist.
+              en: Lea is wrong, because graphite conducts too, although it is not a metal.
             correct: true
             info:
-              de: Kunststoff lässt keinen Strom durch. Deshalb kannst du die Hülle gefahrlos anfassen.
-              en: Plastic does not let current through. That is why you can touch the sheath safely.
+              de: Die Bleistiftmine aus Graphit lässt die Lampe leuchten. Auch Wasser mit gelösten Salzen leitet.
+              en: A pencil lead made of graphite makes the lamp light. Water with dissolved salts conducts too.
           - text:
-              de: Kupfer, ein Leiter
-              en: Copper, a conductor
+              de: Lea hat recht, denn alles außer Metall ist ein Nichtleiter.
+              en: Lea is right, because everything except metal is an insulator.
             correct: false
             info:
-              de: Kupfer ist der Draht im Inneren. Er leitet den Strom und wäre als Hülle gefährlich.
-              en: Copper is the wire inside. It conducts the current and would be dangerous as a sheath.
+              de: Graphit und Salzwasser sind keine Metalle und leiten doch. Schau in die Tabelle.
+              en: Graphite and salt water are not metals and still conduct. Look at the table.
           - text:
-              de: Eisen, ein Leiter
-              en: Iron, a conductor
+              de: Lea irrt, denn auch trockenes Holz leitet, weil es gewachsen ist.
+              en: Lea is wrong, because dry wood conducts too, because it has grown.
             correct: false
             info:
-              de: Eisen leitet den Strom und eignet sich nicht als Schutzhülle.
-              en: Iron conducts electricity and is not suitable as a protective sheath.
+              de: Trockenes Holz ist ein Nichtleiter. Ob ein Stoff gewachsen ist, sagt nichts darüber.
+              en: Dry wood is an insulator. Whether a material has grown tells you nothing about it.
         explanation:
-          de: Die Hülle muss ein Nichtleiter sein, damit der Strom nur im Draht fließt und du geschützt bist.
-          en: The sheath must be an insulator so that the current flows only in the wire and you are protected.
+          de: Alle Metalle leiten, aber nicht nur sie. Graphit und Wasser mit gelösten Salzen leiten auch.
+          en: All metals conduct, but not only they. Graphite and water with dissolved salts conduct too.
         links:
           - title:
-              de: Isolator (Elektrotechnik) (Wikipedia)
-              en: Isolator (Elektrotechnik) (German Wikipedia)
-            url: https://de.wikipedia.org/wiki/Isolator_(Elektrotechnik)
-      - type: true-false
+              de: Elektrischer Leiter (Wikipedia)
+              en: Elektrischer Leiter (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Elektrischer_Leiter
+      - type: single-choice
         id: ln-wasser
         text:
-          de: Leitungswasser leitet den elektrischen Strom.
-          en: Tap water conducts electric current.
-        answer: true
+          de: "Tim hält einen Bleistift so in die Prüfstrecke, dass beide Kabelenden das Holz außen berühren. Die Lampe bleibt dunkel. Was folgt daraus?"
+          en: "Tim holds a pencil in the test gap so that both wire ends touch the wood on the outside. The lamp stays dark. What follows from this?"
+        options:
+          - text:
+              de: Graphit leitet nicht, denn die Lampe bleibt dunkel.
+              en: Graphite does not conduct, because the lamp stays dark.
+            correct: false
+            info:
+              de: Die Kabelenden berühren die Mine gar nicht. Über den Graphit sagt der Versuch nichts.
+              en: The wire ends do not touch the lead at all. The test says nothing about the graphite.
+          - text:
+              de: Die Batterie ist zu schwach, um durch die Mine zu kommen.
+              en: The battery is too weak to get through the lead.
+            correct: false
+            info:
+              de: An der Mine selbst leuchtet die Lampe mit derselben Batterie. Hier liegt Holz zwischen den Enden.
+              en: With the lead itself the lamp lights with the same battery. Here there is wood between the ends.
+          - text:
+              de: Trockenes Holz leitet nicht, über die Mine sagt das nichts.
+              en: Dry wood does not conduct; that says nothing about the lead.
+            correct: true
+            info:
+              de: Zwischen den Kabelenden liegt nur Holz, ein Nichtleiter. Berühren die Enden die Mine, leuchtet die Lampe.
+              en: There is only wood between the wire ends, an insulator. If the ends touch the lead, the lamp lights.
         explanation:
-          de: Im Leitungswasser sind Salze gelöst, und sie lassen den Strom durch. Reines, destilliertes Wasser leitet
-            kaum.
-          en: Salts are dissolved in tap water, and they let current through. Pure, distilled water hardly conducts.
+          de: Die Prüfstrecke prüft nur den Stoff, der beide Kabelenden berührt. Hier ist das Holz.
+          en: The test gap tests only the material that touches both wire ends. Here that is the wood.
         links:
           - title:
               de: Elektrischer Leiter (Wikipedia)

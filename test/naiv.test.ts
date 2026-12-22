@@ -14,9 +14,9 @@ const PAGES = ["/stromkreis/spannungsquellen.yaml", "/wechselstrom/gleich-wechse
 // @ts-expect-error -- vp check does not know import.meta.glob; Vite replaces the call when the tests run
 const files = import.meta.glob(["./naiv/*.ts", "!./naiv/typ.ts"], { eager: true, import: "default" }) as Record<
   string,
-  Record<string, Naiv>
+  Record<string, Naiv | Naiv[]>
 >;
-const NAIV: Record<string, Naiv> = Object.assign({}, ...Object.values(files));
+const NAIV: Record<string, Naiv | Naiv[]> = Object.assign({}, ...Object.values(files));
 
 const THRESHOLD = 0.7;
 const SEEDS = Array.from({ length: 67 }, (_, i) => i + 1);
@@ -55,21 +55,30 @@ test("both new pages are read and every generated block has a naive solver", () 
   expect(all.map((b) => b.id as string).filter((id) => !(id in NAIV))).toEqual([]);
 });
 
+const draw = (block: Record<string, unknown>, seed: number) => {
+  const task = generate(block as unknown as Parameters<typeof generate>[0], seed, {} as Parameters<typeof generate>[2]);
+  return { right: plain(task.answer), values: plain(task.values) as Record<string, Wert> };
+};
+
 for (const block of all) {
-  const naiv = NAIV[block.id as string];
-  if (naiv === undefined) continue;
-  test(`the naive solver is mostly wrong at ${String(block.id)}`, () => {
-    let wrong = 0;
+  const entry = NAIV[block.id as string];
+  if (entry === undefined) continue;
+  const solvers = Array.isArray(entry) ? entry : [entry];
+  solvers.forEach((naiv, i) =>
+    test(`the naive solver ${i + 1} is mostly wrong at ${String(block.id)}`, () => {
+      const wrong = SEEDS.filter((seed) => {
+        const { right, values } = draw(block, seed);
+        return naiv(values) !== right;
+      }).length;
+      expect(wrong / SEEDS.length).toBeGreaterThanOrEqual(THRESHOLD);
+    }),
+  );
+  test(`no fixed answer is right on more than 30 % of the tasks at ${String(block.id)}`, () => {
+    const count = new Map<string, number>();
     for (const seed of SEEDS) {
-      const task = generate(
-        block as unknown as Parameters<typeof generate>[0],
-        seed,
-        {} as Parameters<typeof generate>[2],
-      );
-      const right = plain(task.answer);
-      const values = plain(task.values) as Record<string, Wert>;
-      if (naiv(values) !== right) wrong++;
+      const key = JSON.stringify(draw(block, seed).right);
+      count.set(key, (count.get(key) ?? 0) + 1);
     }
-    expect(wrong / SEEDS.length).toBeGreaterThanOrEqual(THRESHOLD);
+    expect(Math.max(...count.values()) / SEEDS.length).toBeLessThanOrEqual(0.3);
   });
 }

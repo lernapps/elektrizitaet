@@ -51,16 +51,22 @@ blocks:
         source: https://github.com/lernapps/elektrizitaet
         licence: CC0-1.0
         alt:
-          de: Vier Schaltzeichen untereinander. Batterie, zwei Striche, ein langer dünner und ein kurzer dicker. Lampe,
-            ein Kreis mit Kreuz. Schalter offen, eine Linie mit einer Lücke, die schräg nach oben zeigt. Schalter geschlossen,
-            eine durchgehende Linie.
-          en: Four circuit symbols one below the other. Battery, two bars, a long thin one and a short thick one. Lamp,
-            a circle with a cross. Open switch, a line with a gap that slants upwards. Closed switch, an unbroken line.
+          de:
+            Vier Schaltzeichen untereinander. Batterie, zwei Striche, ein langer dünner mit Plus und ein kurzer dicker. Lampe,
+            ein Kreis mit Kreuz. Schalter offen, zwei Punkte, der Hebel steht schräg nach oben. Schalter geschlossen, zwei
+            Punkte, der Hebel liegt dick auf der Linie.
+          en:
+            Four circuit symbols one below the other. Battery, two bars, a long thin one with a plus and a short thick one.
+            Lamp, a circle with a cross. Open switch, two dots, the lever sticks up at a slant. Closed switch, two dots, the
+            lever lies thick on the line.
         caption:
-          de: "Die wichtigsten Schaltzeichen. Beim offenen Schalter ist die Linie **unterbrochen**, beim geschlossenen
-            durchgehend. Beschriftung: 1 Batterie, 2 Lampe, 3 Schalter offen, 4 Schalter geschlossen."
-          en: "The most important circuit symbols. With the open switch the line is **broken**; with the closed switch
-            it is unbroken. Labels: 1 battery, 2 lamp, 3 open switch, 4 closed switch."
+          de:
+            "Die wichtigsten Schaltzeichen. Achte beim Schalter auf die zwei Punkte: Sie zeigen, wo der Schalter sitzt. Eine
+            Lücke ohne Punkte ist dagegen ein unterbrochenes Kabel. Beschriftung: 1 Batterie, 2 Lampe, 3 Schalter offen,
+            4 Schalter geschlossen."
+          en:
+            "The most important circuit symbols. With the switch, look for the two dots: they show where the switch sits. A
+            gap without dots is a broken wire instead. Labels: 1 battery, 2 lamp, 3 open switch, 4 closed switch."
       - type: table
         caption:
           de: Schaltzeichen und Bauteile
@@ -74,20 +80,20 @@ blocks:
         rows:
           - - de: Batterie
               en: Battery
-            - de: zwei Striche, ein langer dünner und ein kurzer dicker
-              en: two bars, a long thin one and a short thick one
+            - de: zwei Striche, ein langer dünner (Pluspol, +) und ein kurzer dicker (Minuspol)
+              en: two bars, a long thin one (positive terminal, +) and a short thick one (negative terminal)
           - - de: Lampe
               en: Lamp
             - de: ein Kreis mit einem Kreuz darin
               en: a circle with a cross inside
           - - de: Schalter offen
               en: Open switch
-            - de: eine Linie mit Lücke; der Strom fließt nicht
-              en: a line with a gap; the current does not flow
+            - de: zwei Punkte, der Hebel steht schräg nach oben ab; der Strom fließt nicht
+              en: two dots, the lever sticks up at a slant; the current does not flow
           - - de: Schalter geschlossen
               en: Closed switch
-            - de: eine durchgehende Linie; der Strom fließt
-              en: an unbroken line; the current flows
+            - de: zwei Punkte, der Hebel liegt dick auf der Linie; der Strom fließt
+              en: two dots, the lever lies thick on the line; the current flows
   - type: section
     id: beispiel
     title:
@@ -125,46 +131,94 @@ blocks:
       - type: matching
         id: sz-zuordnen
         text:
-          de: Ordne jedes Schaltzeichen dem Bauteil zu.
-          en: Match each circuit symbol with the part.
+          de: Was macht die Lampe in den Plänen 1, 2 und 3?
+          en: What does the lamp do in diagrams 1, 2 and 3?
+        material:
+          - type: figure
+            image: images/schaltplaene.svg
+            source: https://github.com/lernapps/elektrizitaet
+            licence: CC0-1.0
+            alt:
+              de: "Vier kleine Schaltpläne mit Batterie links und Lampe oben. Plan 1: rechts ein Schalter, Hebel liegt auf der Linie. Plan 2: rechts ein Schalter, Hebel steht schräg ab. Plan 3: rechts ein Schalter, Hebel liegt auf der Linie, unten hat das Kabel eine Lücke ohne Punkte. Plan 4: rechts ein Schalter mit Hebel auf der Linie, unten ein zweiter Schalter, dessen Hebel schräg absteht."
+              en: "Four small circuit diagrams with the battery on the left and the lamp at the top. Diagram 1: a switch on the right, lever lying on the line. Diagram 2: a switch on the right, lever sticking up. Diagram 3: a switch on the right, lever on the line, and a gap without dots in the bottom wire. Diagram 4: a switch on the right with the lever on the line, and a second switch at the bottom whose lever sticks up."
+            caption:
+              de: Vier Schaltpläne, nummeriert 1 bis 4.
+              en: Four circuit diagrams, numbered 1 to 4.
         pairs:
           - left:
-              de: ein Kreis mit einem Kreuz
-              en: a circle with a cross
+              de: Plan 1
+              en: Diagram 1
             right:
-              de: Lampe
-              en: Lamp
+              de: leuchtet
+              en: lights
           - left:
-              de: zwei Striche, ein langer und ein kurzer dicker
-              en: two bars, a long one and a short thick one
+              de: Plan 2
+              en: Diagram 2
             right:
-              de: Batterie
-              en: Battery
+              de: dunkel, ein Schalter ist offen
+              en: dark, a switch is open
           - left:
-              de: eine Linie mit Lücke
-              en: a line with a gap
+              de: Plan 3
+              en: Diagram 3
             right:
-              de: offener Schalter
-              en: open switch
+              de: dunkel, ein Kabel ist unterbrochen
+              en: dark, a wire is broken
         explanation:
-          de: Der Kreis mit Kreuz steht für die Lampe, die zwei Striche für die Batterie, und die Lücke in der Linie
-            zeigt einen offenen Schalter.
-          en: The circle with a cross stands for the lamp, the two bars for the battery, and the gap in the line shows
-            an open switch.
+          de: In Plan 1 ist der Kreis geschlossen. In Plan 2 steht der Hebel des Schalters ab. In Plan 3 hat das Kabel unten eine Lücke ohne Punkte, also ist es unterbrochen.
+          en: In diagram 1 the circuit is closed. In diagram 2 the lever of the switch sticks up. In diagram 3 the bottom wire has a gap without dots, so it is broken.
         links:
           - title:
               de: Schaltzeichen (Wikipedia)
               en: Schaltzeichen (German Wikipedia)
             url: https://de.wikipedia.org/wiki/Schaltzeichen
-      - type: true-false
+      - type: single-choice
         id: sz-offen
         text:
-          de: Ein Schalter, dessen Schaltzeichen eine Lücke hat, ist geschlossen.
-          en: A switch whose circuit symbol has a gap is closed.
-        answer: false
+          de: In Plan 4 liegen zwei Schalter hintereinander. Was macht die Lampe?
+          en: In diagram 4 two switches are one after the other. What does the lamp do?
+        material:
+          - type: figure
+            image: images/schaltplaene.svg
+            source: https://github.com/lernapps/elektrizitaet
+            licence: CC0-1.0
+            alt:
+              de: "Vier kleine Schaltpläne mit Batterie links und Lampe oben. Plan 1: rechts ein Schalter, Hebel liegt auf der Linie. Plan 2: rechts ein Schalter, Hebel steht schräg ab. Plan 3: rechts ein Schalter, Hebel liegt auf der Linie, unten hat das Kabel eine Lücke ohne Punkte. Plan 4: rechts ein Schalter mit Hebel auf der Linie, unten ein zweiter Schalter, dessen Hebel schräg absteht."
+              en: "Four small circuit diagrams with the battery on the left and the lamp at the top. Diagram 1: a switch on the right, lever lying on the line. Diagram 2: a switch on the right, lever sticking up. Diagram 3: a switch on the right, lever on the line, and a gap without dots in the bottom wire. Diagram 4: a switch on the right with the lever on the line, and a second switch at the bottom whose lever sticks up."
+            caption:
+              de: Vier Schaltpläne, nummeriert 1 bis 4.
+              en: Four circuit diagrams, numbered 1 to 4.
+        options:
+          - text:
+              de: Sie leuchtet, weil ein Schalter geschlossen ist.
+              en: It lights, because one switch is closed.
+            correct: false
+            info:
+              de: Der Strom muss durch beide Schalter. Einer genügt nicht.
+              en: The current has to pass through both switches. One is not enough.
+          - text:
+              de: Sie leuchtet halb so hell, weil ein Schalter offen ist.
+              en: It lights half as brightly, because one switch is open.
+            correct: false
+            info:
+              de: Ein offener Schalter unterbricht den ganzen Kreis. Halb hell gibt es dabei nicht.
+              en: An open switch breaks the whole circuit. There is no half brightness.
+          - text:
+              de: Sie bleibt dunkel, weil ein Schalter offen ist.
+              en: It stays dark, because one switch is open.
+            correct: true
+            info:
+              de: Der Hebel des unteren Schalters steht ab. Der Kreis ist dort offen, und nirgends fließt Strom.
+              en: The lever of the bottom switch sticks up. The circuit is open there, and no current flows anywhere.
+          - text:
+              de: Sie bleibt dunkel, weil zwei Schalter zu viel sind.
+              en: It stays dark, because two switches are too many.
+            correct: false
+            info:
+              de: Mit zwei geschlossenen Schaltern leuchtet sie. Hier ist einer offen.
+              en: With two closed switches it lights. Here one is open.
         explanation:
-          de: Die Lücke bedeutet, dass der Kreis dort unterbrochen ist. Der Schalter ist offen, und es fließt kein Strom.
-          en: The gap means that the circuit is broken there. The switch is open and no current flows.
+          de: Liegen Schalter hintereinander, leuchtet die Lampe nur, wenn alle geschlossen sind.
+          en: If switches are one after the other, the lamp lights only when all of them are closed.
         links:
           - title:
               de: Elektrischer Schalter (Wikipedia)
@@ -173,39 +227,70 @@ blocks:
       - type: single-choice
         id: sz-schalter
         text:
-          de: Eine Lampe und ein Schalter liegen in Reihe in einem Stromkreis. Die Lampe leuchtet. Was weißt du über
-            den Schalter?
-          en: A lamp and a switch are in series in a circuit. The lamp is lit. What do you know about the switch?
+          de: "Tim zeichnet einen Schaltplan: die Lampe als Kreis ohne Kreuz, den geschlossenen Schalter als einfache Linie ohne Punkte. Was stimmt?"
+          en: "Tim draws a circuit diagram: the lamp as a circle without a cross, the closed switch as a plain line without dots. What is true?"
         options:
           - text:
-              de: Er ist geschlossen.
-              en: It is closed.
+              de: Beides ist falsch, denn so erkennt niemand Lampe und Schalter.
+              en: Both are wrong, because nobody can recognise the lamp and the switch this way.
             correct: true
             info:
-              de: Nur wenn der Schalter geschlossen ist, ist der ganze Kreis geschlossen, und der Strom kann fließen.
-              en: Only when the switch is closed is the whole circuit closed, so that the current can flow.
+              de: Die Lampe braucht das Kreuz im Kreis. Ohne die zwei Punkte sieht der Schalter aus wie ein Kabel.
+              en: The lamp needs the cross in the circle. Without the two dots the switch looks like a wire.
           - text:
-              de: Er ist offen.
-              en: It is open.
+              de: Nur die Lampe ist falsch, denn ein Schalter ist ein Kabel.
+              en: Only the lamp is wrong, because a switch is a wire.
             correct: false
             info:
-              de: Bei offenem Schalter ist der Kreis unterbrochen, und die Lampe bleibt dunkel.
-              en: With an open switch the circuit is broken and the lamp stays dark.
+              de: Der Schalter muss erkennbar sein, sonst weiß niemand, wo man ihn öffnet. Er braucht seine zwei Punkte.
+              en: The switch must be recognisable, or nobody knows where to open it. It needs its two dots.
           - text:
-              de: Das kann man nicht sagen.
-              en: You cannot tell.
+              de: Nur der Schalter ist falsch, denn eine Lampe ist ein Kreis.
+              en: Only the switch is wrong, because a lamp is a circle.
             correct: false
             info:
-              de: Doch. Leuchtet die Lampe, muss der Kreis überall geschlossen sein, auch am Schalter.
-              en: Yes, you can. If the lamp is lit, the circuit must be closed everywhere, including at the switch.
+              de: Ein Kreis ohne Kreuz ist kein Zeichen für eine Lampe. Das Kreuz gehört dazu.
+              en: A circle without a cross is no symbol for a lamp. The cross belongs to it.
+          - text:
+              de: Nichts ist falsch, denn jeder malt Zeichen anders.
+              en: Nothing is wrong, because everyone draws symbols differently.
+            correct: false
+            info:
+              de: Schaltzeichen sind vereinbart, damit alle denselben Plan lesen.
+              en: Circuit symbols are agreed so that everyone reads the same diagram.
         explanation:
-          de: Die Lampe leuchtet nur, wenn der Strom durch den Schalter fließen kann. Also muss er geschlossen sein.
-          en: The lamp only lights up when the current can flow through the switch. So it must be closed.
+          de: Schaltzeichen sind vereinbart. Die Lampe ist ein Kreis mit Kreuz, der Schalter hat zwei Punkte und einen Hebel.
+          en: Circuit symbols are agreed. The lamp is a circle with a cross, the switch has two dots and a lever.
         links:
           - title:
-              de: Elektrischer Schalter (Wikipedia)
-              en: Elektrischer Schalter (German Wikipedia)
-            url: https://de.wikipedia.org/wiki/Elektrischer_Schalter
+              de: Schaltzeichen (Wikipedia)
+              en: Schaltzeichen (German Wikipedia)
+            url: https://de.wikipedia.org/wiki/Schaltzeichen
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, du baust mit einem Baukasten aus dem Physikraum: Auf einem Brett liegen eine Batterie und Kabel, und
+            an einigen Stellen ist noch Platz für ein Bauteil. Bevor du den Strom einschaltest, überlegst du, wohin die Lampe und
+            der Schalter müssen.
+
+            **Das siehst du:** den Schaltplan auf dem Brett, links die Batterie mit + und 4,5 V, gestrichelte Kästen sind freie
+            Plätze. Ein leerer Platz ist einfach ein Stück Kabel. Wenn Strom fließt, laufen Punkte mit Pfeilspitzen durch die
+            Leitungen, und eine leuchtende Lampe wird gelb.
+
+            **Das bedienst du:** Wähle oben ein Bauteil und tippe auf einen Platz. Mit „Strom einschalten“ testest du: Jetzt legst
+            du Schalter um und schraubst Lampen heraus. Zum Umbauen schaltest du den Strom wieder aus. „Prüfen“ testet alle
+            Schalterstellungen auf einmal.
+          en: >-
+            Imagine you are building with a kit from the physics room: a battery and wires lie on a board, and there is still
+            room for a part in some places. Before you switch the current on, you think about where the lamp and the switch
+            must go.
+
+            **What you see:** the circuit diagram on the board, on the left the battery with + and 4.5 V; dashed boxes are free
+            places. An empty place is simply a piece of wire. When current flows, dots with arrowheads run through the wires,
+            and a lamp that shines turns yellow.
+
+            **What you do:** choose a part at the top and tap a place. With “Switch the power on” you test: now you flip
+            switches and unscrew lamps. To rebuild, you switch the power off again. “Check” tests all switch positions at once.
       - type: vue-component
         component: SchaltungBauen
         props:
@@ -214,8 +299,8 @@ blocks:
             - schalter
           texts:
             battery:
-              de: Batterie
-              en: Battery
+              de: 4,5 V
+              en: 4.5 V
             board:
               de: "Schaltbrett mit sechs Plätzen: oben und unten die Hauptleitung, daneben zwei Zweige"
               en: "Circuit board with six places: the main wire at the top and bottom, and two branches beside it"
@@ -252,6 +337,9 @@ blocks:
             status:
               de: "Leuchtende Lampen: {n}"
               en: "Lamps shining: {n}"
+            shortSimple:
+              de: "Kurzschluss! Ohne Lampe verbinden die Kabel die beiden Pole der Batterie direkt: Es fließt sehr viel Strom, und die Kabel werden heiß."
+              en: "Short circuit! Without a lamp the wires connect the two terminals of the battery directly: a lot of current flows, and the wires get hot."
             short:
               de: Kurzschluss! Ein Kabel ohne Lampe überbrückt die Lampen im anderen Zweig, und der Strom fließt an
                 ihnen vorbei.

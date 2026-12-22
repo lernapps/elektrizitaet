@@ -40,7 +40,8 @@ Kapitel `stromkreis` (Der Stromkreis)
 Kapitel `stromkreis`, dritte Seite
 - Ich kann Spannungsquellen (Batterie, Netzgerät, Solarmodul) nennen, ihre Pole und die technische Stromrichtung beschreiben und
   sagen, wofür sie sich eignen. Seite `stromkreis/spannungsquellen` (Baustein `spannungsquellen`, 5-6); Komponenten `Quellen`
-  (ausprobieren) und `QuellenAufgabe` (`led`, `kette`), `sq-pol`, `sq-richtung`, `sq-umdrehen`, `sq-quellen`, `sq-steckdose`.
+  (ausprobieren) und `QuellenAufgabe` (`zweig`, `ziel`; die älteren Arten `led`, `kette` sind im Code, aber auf keiner Seite),
+  `sq-pol`, `sq-richtung`, `sq-umdrehen`, `sq-einstellbar`, `sq-steckdose`.
 
 Kapitel `schaltungen` (Schaltungen)
 - Ich kann die Schaltzeichen für Batterie, Lampe und Schalter lesen und die Wirkung eines Schalters erklären. Seite
@@ -80,8 +81,8 @@ Kapitel `schaltungen-messen` (Schaltungen mit Messgeräten)
 
 Kapitel `wechselstrom` (Gleich- und Wechselstrom)
 - Ich kann Gleich- und Wechselspannung unterscheiden und Beispiele für beide nennen. Seite `wechselstrom/gleich-wechselstrom`
-  (Baustein `gleich-wechselstrom`, 7-8); Komponenten `WechselLabor` (ausprobieren) und `WechselAufgabe` (`leds`, `kurven`),
-  `gw-richtungswechsel` (`generated`), `gw-quellen`, `gw-ladegeraet`, `gw-batterie`.
+  (Baustein `gleich-wechselstrom`, 7-8); Komponenten `WechselLabor` (ausprobieren) und `WechselAufgabe` (`leds`, `kurven`,
+  `frequenz`), `gw-richtungswechsel` und `gw-frequenz` (`generated`), `gw-quellen`, `gw-ladegeraet`, `gw-batterie`.
 
 
 ## Content structure
@@ -132,11 +133,16 @@ diagram, series circuit, parallel circuit, short circuit, fuse, conductor, insul
   ersten Widerstand genommen“, „Parallelschaltung gerechnet“, „mA nicht umgerechnet“), einen Tipp und die Schritte mit Formel.
   Beispiel: `src/groessen/ohmsches-gesetz.yaml`, `og-strom`.
 - **Sehen und messen** (Kompetenz: Größen ablesen, Messgeräte richtig anschließen, Zusammenhänge erkennen): Komponenten, in
-  denen man den Stromkreis sieht, statt Zahlen zu tippen. Gemeinsam ist ihnen die Darstellung: der Strom läuft als Punkte durch
-  die Leitungen, dichter und schneller bei größerer Stromstärke (`Fluss.vue`, Aussehen in `Fluss.ts`, bei reduzierter Bewegung
-  stehen die Punkte still und tragen die Stärke noch in ihrer Dichte); Messgeräte haben Zeiger und Zahl (`Zeiger.vue`); die
-  Zahlen jeder Aufgabe kommen aus einem Startwert, Ziele sind runde Werte und werden aus einer echten Lösung gerechnet; geprüft
-  wird, was die Messgeräte zeigen, nicht der Aufbau. Eine Komponente je Kompetenz:
+  denen man den Stromkreis sieht, statt Zahlen zu tippen. Gemeinsam ist ihnen die Darstellung (seit Runde 2 in allen Komponenten gleich): der Strom läuft als
+  Punkte mit einer Pfeilspitze durch die Leitungen, dichter und schneller bei größerer Stromstärke (`Fluss.vue`, Aussehen in
+  `Fluss.ts`; die Pfeilspitze sitzt auf dem längsten Stück und zeigt die technische Stromrichtung von + nach −, `pfeil` schiebt sie
+  weg von Messplätzen); bei reduzierter Bewegung stehen die Punkte still und tragen die Stärke in ihrer Dichte. Die Batterie ist das
+  Schaltzeichen mit „+“ links an der langen dünnen Platte und der Spannung daneben („6 V“, in `SchaltungBauen` „4,5 V“). Ein
+  Messgerät steht im Schaltplan als Kreis mit A oder V; sein Zeiger mit Skala (`Skalenzeiger`, `dial` wählt Ende, Striche und
+  Zahlen, `size` 1,4 unter dem Schaltplan) zeigt den Wert, nie eine Zahl. Der Text unter der Zeichnung sagt nur „Lies am Zeiger
+  ab“; für Screenreader steht der Wert unsichtbar daneben (Text `needle`). Farben nur aus den Seitenvariablen. Die Zahlen jeder
+  Aufgabe kommen aus einem Startwert, Ziele sind runde Werte und werden aus einer echten Lösung gerechnet; geprüft wird, was die
+  Messgeräte zeigen, nicht der Aufbau. Eine Komponente je Kompetenz:
   - `StromMessen` (`groessen/stromstaerke`): ein Amperemeter an einer von drei Stellen einbauen (obere oder untere Leitung:
     richtig, quer über der Batterie: Kurzschluss), dann den Widerstand wählen, bis der Zielstrom fließt.
   - `SpannungMessen` (`groessen/spannung`): ein Voltmeter an zwei der vier Punkte eines Kreises mit zwei Widerständen
@@ -151,7 +157,7 @@ diagram, series circuit, parallel circuit, short circuit, fuse, conductor, insul
     nicht verrät.
   Jede Komponente liegt als `<Name>.vue`, `<Name>.ts` (Logik: `generate`, `check`, `solution`, `wrong`) und `<Name>.test.ts` in
   `src/components/` (der Build erlaubt nur diese Namensform). Gemeinsame Hilfen (Zufall, Runden, Zahlenformat mit Dezimalzeichen
-  der Sprache, Texte füllen, Aussehen des Flusses) stehen in `Fluss.ts`, die des Zeigers in `Zeiger.ts`. Die Props einer
+  der Sprache, Texte füllen, Aussehen des Flusses, Lage der Pfeilspitze) stehen in `Fluss.ts`, die des Messgeräts in `Skalenzeiger.ts`. Die Props einer
   Komponente sind einfache Typen (`string`, `number`, Literal-Unions im Text von `defineProps`, kein `null`). Die Komponenten
   können nicht: Wechselstrom, Innenwiderstände, nicht-ohmsche Bauteile, mehr als zwei Widerstände (außer dem Draht), Leistung. Eine
   neue Aufgabenart braucht: einen Eintrag in `generate`, `check` und der Darstellung, einen Test, den Text `task…` in den `texts`
@@ -173,18 +179,30 @@ Eine Datendatei in `src/data/` gibt es noch nicht; sobald Stoffe oder Bauteile i
 
 - **Quellen, Richtung, Wechselstrom** (neue Seiten, seit der Erweiterung um `spannungsquellen` und `gleich-wechselstrom`): Die Aufgaben
   prüfen, was nur die Seite lehrt, nicht Alltagswissen.
-  - `QuellenAufgabe`, Art `led`: vier LEDs zwischen zwei Leitungen, Dreiecke nach oben oder unten, die Quelle mit der langen dünnen
+  - `QuellenAufgabe`, Art `zweig` (Seite): drei Wege zwischen den Leitungen, auf einem zwei LEDs übereinander; ein Weg leitet nur, wenn
+    jede LED darauf in Stromrichtung zeigt (Kasten „Zwei LEDs auf einem Weg“). Etwa 85 % der Aufgaben haben ein gemischtes Paar, damit
+    das Beurteilen jeder LED für sich falsch ist.
+  - `QuellenAufgabe`, Art `ziel` (Seite): vier Batterien, Spannung und + nur im Bild, die Zielspannung im Text; genau eine Batterie
+    umzudrehen gibt sie. Die richtige Batterie steht in jedem Block von vier Aufgabennummern an jeder Stelle einmal; Abkürzungen
+    (größte, anders liegende, Spannung = Unterschied, Summe minus eine) treffen höchstens in 15 % der Ziehungen.
+  - `QuellenAufgabe`, Art `led` (nicht mehr auf der Seite): vier LEDs zwischen zwei Leitungen, Dreiecke nach oben oder unten, die Quelle mit der langen dünnen
     Platte (Pluspol) oben oder unten; man sagt, welche LEDs leuchten (technische Stromrichtung, die LED sperrt gegen ihr Dreieck).
-  - `QuellenAufgabe`, Art `kette`: zwei oder drei Zellen hintereinander, manche umgedreht, die Spannungen stehen an den Zellen, nicht im
+  - `QuellenAufgabe`, Art `kette` (nicht mehr auf der Seite): zwei oder drei Zellen hintereinander, manche umgedreht, die Spannungen stehen an den Zellen, nicht im
     Text; man wählt die Spannung zwischen den freien Enden (gleich liegende addieren, eine umgedrehte zieht ab). Die vier Werte sind
     Lesarten der Pole, die Summe aller ist immer dabei, die Reihenfolge ist zufällig.
-  - `WechselAufgabe`, Art `leds`: Quelle (Batterie oder Wechselspannung) und zwei LEDs mit gegensinnigen Dreiecken; je LED „leuchtet
-    immer“, „blinkt im Takt der Quelle“ oder „bleibt dunkel“. Nach einer richtigen Antwort läuft das Bild in Echtzeit weiter.
+  - `WechselAufgabe`, Art `leds`: Quelle (Batterie oder Wechselspannung) und zwei LEDs, Dreiecke gleich oder entgegengesetzt; je LED
+    „leuchtet ständig“, „leuchtet nur zeitweise“ oder „bleibt dunkel“. Die fünf möglichen Antworten sind etwa gleich oft richtig
+    (Wechselspannung in einem Fünftel). Nach einer richtigen Antwort läuft das Bild in Echtzeit weiter.
+  - `WechselAufgabe`, Art `frequenz`: eine Kurve über 2 oder 4 s, Strich je halbe Sekunde, ganze Zahl von Schwingungen; vier Frequenzen
+    zur Wahl (richtig, Schwingungen der ganzen Zeit, die Hälfte, Dauer einer Schwingung oder das Doppelte), die richtige je Viererblock
+    an jeder Stelle einmal, die kleinste Zahl nie richtig. Kasten „Die Frequenz an einer Kurve ablesen“.
+  - `gw-frequenz` (`generated`): Frequenz aus n Richtungswechseln in t Sekunden, f = n / (2 t).
   - `WechselAufgabe`, Art `kurven`: vier Kurven der Spannung über der Zeit, man markiert die Wechselspannung. Immer dabei: eine Welle, die
     über der Nulllinie bleibt (Gleichspannung), und eine sinkende oder waagerechte Linie, auch unter der Nulllinie.
   - `gw-richtungswechsel` (`generated`): Richtungswechsel in t Sekunden bei f Hz = 2 · f · t. Der naive Löser (f · t) steht in
-    `test/naiv/neue-seiten.ts`; `test/naiv.test.ts` verlangt, dass er auf mindestens 70 % der Seeds 1 bis 67 falsch liegt, und
-    prüft jeden `generated`-Block der beiden neuen Seiten auf einen Löser. Die Aufgabenkomponenten haben ihren naiven Löser (`naiv`)
+    `test/naiv/neue-seiten.ts` (mehrere je Block erlaubt); `test/naiv.test.ts` verlangt, dass jeder auf mindestens 70 % der Seeds 1 bis
+    67 falsch liegt, dass keine feste Antwort auf mehr als 30 % richtig ist, und prüft jeden `generated`-Block der beiden Seiten auf
+    einen Löser. Die Aufgabenkomponenten haben ihren naiven Löser (`naiv`)
     in der `.ts` und testen ihn selbst.
 - Alle neuen Komponenten: Farben nur aus den Seitenvariablen (`--page-text`, `--page-surface`, …), Bedeutung durch Form, Strich und
   Beschriftung (der Strom: Perlen mit Pfeilspitze, damit die Richtung auch im Standbild gilt). Schrift in den Zeichnungen 14 im
@@ -197,10 +215,36 @@ Eine Datendatei in `src/data/` gibt es noch nicht; sobald Stoffe oder Bauteile i
   technische Stromrichtung (außerhalb der Quelle vom Pluspol durch die Verbraucher zum Minuspol) gilt in allen Bildern; im Wasserbild
   ist der Pluspol der Ausgang der Pumpe; Gleichstrom ist die Pumpe mit einer Richtung, Wechselstrom die Kolbenpumpe.
 
+
+## Components: one list, used the same everywhere
+
+Jede Komponente wird beim **ersten Einsatz** mit einer kleinen Geschichte eingeführt („Stell dir vor …“, 2 bis 3 Sätze, eine
+Lage aus Alltag oder Physikraum), danach **„Das siehst du: …“** und **„Das bedienst du: …“** (fett, in einem `text`-Block direkt
+vor dem Block). Spätere Einsätze nennen nur die Aufgabe. Gemeinsam in allen: der Strom als **Punkte mit Pfeilspitzen**
+(technische Stromrichtung von + nach −, nie „Elektronen“), die Batterie als Schaltzeichen mit **„+“** an der langen dünnen
+Platte und ihrer Spannung daneben (nur `Quellen` zeichnet Kästen), Messgeräte als **Kreis mit A oder V** im Schaltplan und
+**Zeiger mit Skala** darunter (`Skalenzeiger`, keine Zahl), Knöpfe **„Strom einschalten“/„Strom ausschalten“**, **„Neu
+anfangen“**, **„Anhalten“/„Fortsetzen“**, Antworten bei LEDs **„leuchtet“/„bleibt dunkel“**.
+
+| Komponente | Bedienung | Begriffe | Beschriftung im Bild | Einführung |
+|---|---|---|---|---|
+| `Quellen` | Quelle wählen (Batterie, Netzgerät, Solarmodul), „Quelle umdrehen“, Spannung am Netzgerät, „Licht: an“/„Licht: aus“, „Anhalten“ | Spannungsquelle, Pol, Pluspol, Minuspol, LED, Lampe | Kasten mit + und −, Spannung im Kasten, „Lampe“, „LED“ | `stromkreis/spannungsquellen` (Physikraum, drei Quellen) |
+| `QuellenAufgabe` | `zweig`: je LED „leuchtet“/„bleibt dunkel“; `ziel`: Batterie 1 bis 4 wählen | Weg, lange dünne Platte, freie Enden | `zweig`: „LED 1“ bis „LED 4“, +; `ziel`: Spannung über, Nummer unter jeder Batterie, + | `stromkreis/spannungsquellen` (Schaltplan an der Tafel) |
+| `SchaltungBauen` | Bauteil wählen (Lampe, Schalter, Kabel), auf Platz tippen, „Strom einschalten“, im Strom Schalter umlegen und Lampen herausschrauben, „Neu anfangen“ | Platz, Schalter, Lampe, Kabel | Batterie mit + und „4,5 V“, gestrichelte Plätze | `schaltungen/schalter-schaltzeichen` |
+| `StromMessen` | Stelle 1 bis 3 antippen (Amperemeter einbauen), Widerstand wählen, „Strom einschalten“, „Neu anfangen“ | Amperemeter, Stromstärke, Widerstand | Batterie mit + und Spannung, „… Ω“, Stellen 1 bis 3, Kreis mit A, Skala in A | `groessen/stromstaerke` (Wasseruhr) |
+| `SpannungMessen` | zwei Punkte antippen (Voltmeter anschließen), „Strom einschalten“, „Neu anfangen“ | Voltmeter, Spannung, Punkt | Punkte 1 bis 4, rot bis blau gefärbte Leitung, Kreis mit V, Skala in V | `groessen/spannung` |
+| `DrahtLabor` | Regler „Länge des Drahts“ (1 bis 6 m), „Dicke des Drahts“ (0,1 bis 0,5 mm²), „Neu anfangen“ | Draht, Länge, Dicke, Widerstand | Batterie 3 V, Kreis mit A, Skala in A | `groessen/widerstand` |
+| `OhmLabor` | Regler „Spannung“ (0 bis 12 V in 1,5-V-Schritten), „Messpunkt setzen“, Widerstand eintippen, „Neu anfangen“ | Messpunkt, Diagramm, Widerstand | „?“ am Widerstand, Kreise mit V und A, zwei Skalen, Achsen „U in V“, „I in A“ | `groessen/ohmsches-gesetz` |
+| `SchaltungVorhersage` | Vorhersage eintippen, „Prüfen“; nur eine richtige schaltet ein; „Neu anfangen“ | Vorhersage, Hauptleitung, Zweig | Batterie mit + und Spannung, „… Ω“, Kreis mit A oder V, Skala | `schaltungen-messen/reihenschaltung` |
+| `WechselLabor` | Quelle wählen (Batterie oder Wechselspannungsquelle), „Batterie umdrehen“, Regler Frequenz (0,25 bis 1,5 Hz), „Anhalten“ | Gleichspannung, Wechselspannung, Frequenz, Nulllinie | Batterie mit + und „4,5 V“ oder Wellenzeichen mit Hz, „LED 1“, „LED 2“, Skala −6 bis 6 V, Kurve „U in V“, Sekunden | `wechselstrom/gleich-wechselstrom` (Fahrraddynamo) |
+| `WechselAufgabe` | `leds`: je LED „leuchtet ständig“/„leuchtet nur zeitweise“/„bleibt dunkel“; `kurven`: je Kurve markieren; `frequenz`: eine von vier Frequenzen | Schwingung, Frequenz, Nulllinie | wie `WechselLabor`; Kurven 1 bis 4; `frequenz`: „U in V“, „t in s“, Sekunden, Strich je halbe Sekunde | `wechselstrom/gleich-wechselstrom` (Schaltungen unter dem Tuch) |
+
 ## Figures
 
 Schaltbilder sind eigene SVG-Zeichnungen in `src/images/` (`stromkreis`, `reihenschaltung`, `parallelschaltung`,
-`schaltzeichen`), schwarze Linien auf weißem Grund. Seit Klasse 7 und 8 auch `amperemeter`, `voltmeter`, `kennlinie`, `reihe-messen`, `parallel-messen`: Messgeräte als Kreis mit dem
+`schaltzeichen`, `schaltplaene` mit vier nummerierten Plänen für die Übungen von `schalter-schaltzeichen`, `gluehlampe` mit Fußkontakt
+und Gewinde), schwarze Linien auf weißem Grund. Jede Batterie trägt ein + an der langen dünnen Platte; der Schalter hat zwei Punkte
+und einen Hebel (offen schräg, geschlossen dick auf der Linie), wie im Baubrett, damit er nie wie ein Kabel aussieht. Seit Klasse 7 und 8 auch `amperemeter`, `voltmeter`, `kennlinie`, `reihe-messen`, `parallel-messen`: Messgeräte als Kreis mit dem
 Buchstaben A oder V (Symbol, kein Wort); die Batterie mit langer dünner Platte oben (Plus) und kurzer dicker darunter (Minus), Widerstände als Rechteck, die Kennlinie mit den Achsenzeichen I und U und Ziffern 1, 2
 für gleiche Schritte. Die Bilder enthalten **keine Wörter**, nur Ziffern (1, 2, 3 …), damit sie in
 beiden Sprachen gelten; die Legende („Beschriftung: 1 Batterie, 2 Lampe …“) steht in der Bildunterschrift, je Sprache. In der
@@ -235,6 +279,14 @@ das Lehrplanzitat prüfen (Bayern, Gymnasium, Jahrgangsstufe 9 oder 10, nicht ge
 
 ## Rules learned from mistakes
 
+- **Runde 2 (fremder Laientest):** Fast jede Quizfrage, die eine Regel der Seite nur wiederholte, lösten die Prüfer aus dem Alltag
+  oder per Ausschluss. Eine Übung fragt darum nach einem neuen Fall, einer Vorhersage, einem Fehler zum Finden oder deutet ein Bild;
+  den Gedanken dafür lehrt die Seite vorher in einem Kasten. Optionen sind gleich gebaut (jede mit „denn …“), die richtige wechselt den
+  Platz. Generierte Auswahl hat mindestens vier etwa gleich oft richtige Antworten. Ein Rest, den Prüfer per Ausschluss lösen, steht mit
+  Grund in `.vibe/laientest.md`.
+- **Fachliches aus Runde 2:** Der Verbraucher wandelt Energie, nicht den Strom; durch alle Lampen einer Reihe fließt derselbe Strom. Eine
+  Batterie gibt keinen Stromschlag, aber Kurzschluss macht Drähte heiß. Die Sicherung schützt Kabel, der FI-Schutzschalter Menschen.
+
 - **KI-Tutor:** `tutor.rules` in `src/app.yaml` gibt der App eigene Regeln an den Tutor (Wasserbild mit Grenzen, keine Elektronen, Gleichstrom, Rechenwege
   auf Papier, jeder gleichwertige Aufbau zählt). Die Anbieter bleiben bei der Voreinstellung (Claude); die App lädt vor einem Klick nichts.
 
@@ -243,7 +295,7 @@ das Lehrplanzitat prüfen (Bayern, Gymnasium, Jahrgangsstufe 9 oder 10, nicht ge
   stehen im allgemeinen Skill `lernapps-explainer` und gelten unverändert; hier steht nur, was diese App dazu entschieden hat:
   - Die sechs Komponenten sind `StromMessen`, `SpannungMessen`, `DrahtLabor`, `OhmLabor`, `SchaltungVorhersage` und `SchaltungBauen`; sie
     teilen sich Hilfen in `Fluss.ts` (Zufall, Zahlenformat mit Dezimalzeichen der Sprache, Texte füllen, Aussehen des Flusses) und
-    `Zeiger.ts`. Die Gründe für falsche Antworten stehen als Texte `why…` in den `texts` der Seite; `diagnose` im Logikmodul wählt
+    `Skalenzeiger.ts`. Die Gründe für falsche Antworten stehen als Texte `why…` in den `texts` der Seite; `diagnose` im Logikmodul wählt
     die Fehlerart, `reason` gibt den Text dazu. Ein eigenes „Prüfen“ und einen Text `check` gibt es nicht: der Explainer zeichnet
     „Prüfen“ unter der Komponente. „Neu anfangen“ (`reset`) bleibt in der Komponente und meldet wieder keine Antwort.
   - Eine Komponente meldet erst eine Antwort, wenn das Kind etwas tut (Regler, Platz, Punkt, Bauteil, Zahl); vorher und nach „Neu

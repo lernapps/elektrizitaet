@@ -4,8 +4,9 @@
 // "Prüfen", checks it with DrahtLabor.ts and gives the feedback.
 import { computed, ref, watch } from "vue";
 import Fluss from "./Fluss.vue";
-import Zeiger from "./Zeiger.vue";
+import Skalenzeiger from "./Skalenzeiger.vue";
 import { fill, fmt } from "./Fluss.ts";
+import { dial } from "./Skalenzeiger.ts";
 import { LENGTHS, TENTHS, VOLTS, current, generate, type Answer } from "./DrahtLabor.ts";
 
 interface Texts {
@@ -21,6 +22,8 @@ interface Texts {
   whyLess: string;
   reset: string;
   decimal: string;
+  /** For a screen reader: where the needle stands, with {v}. */
+  needle: string;
 }
 const props = defineProps<{ seed: number; texts: Texts }>();
 const emit = defineEmits<{ answer: [Answer | undefined] }>();
@@ -34,6 +37,14 @@ const sep = computed(() => props.texts.decimal);
 const start = computed(() => current(task.value.length, task.value.tenths));
 const now = computed(() => current(length.value, tenths.value));
 const scale = current(LENGTHS[0]!, TENTHS[TENTHS.length - 1]!);
+const range = dial(scale);
+const needleText = computed(() =>
+  fill(props.texts.needle, {
+    v: `${fmt(now.value, 2, sep.value)} A`,
+    max: `${fmt(range.max, 2, sep.value)} A`,
+    step: `${fmt(range.step, 2, sep.value)} A`,
+  }),
+);
 
 // The wire is as long and as thick as the learner sets it: 30 units per metre, 6 units per tenth of a square millimetre.
 const wire = computed(() => ({ width: 30 * length.value, height: 6 * tenths.value + 6 }));
@@ -77,25 +88,32 @@ watch(() => props.seed, reset);
     <p>{{ texts.hint }}</p>
 
     <div class="dl-board" role="group" :aria-label="texts.board">
-      <svg viewBox="0 0 400 270" aria-hidden="true" focusable="false">
-        <rect width="400" height="270" fill="#fff" />
+      <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <rect width="400" height="400" class="dl-grund" />
         <Fluss :d="`M50 128V40H${left}`" :current="now" :scale="scale" />
-        <Fluss :d="`M${left + wire.width} 40H350V230H50V146`" :current="now" :scale="scale" />
-        <path d="M30 128H70" stroke="#111" stroke-width="3" />
-        <path d="M40 146H60" stroke="#111" stroke-width="7" />
-        <text x="82" y="150" font-size="14" fill="#111">{{ fmt(VOLTS, 0, sep) }} V</text>
-        <rect
-          :x="left"
-          :y="40 - wire.height / 2"
-          :width="wire.width"
-          :height="wire.height"
-          rx="4"
-          fill="#c9c9c9"
-          stroke="#111"
-          stroke-width="3"
+        <Fluss :d="`M${left + wire.width} 40H350V230H50V146`" :current="now" :scale="scale" :pfeil="0.25" />
+        <path d="M30 128H70" class="dl-linie" stroke-width="3" />
+        <path d="M40 146H60" class="dl-linie" stroke-width="7" />
+        <text x="24" y="122" text-anchor="end" class="dl-text">+</text>
+        <text x="82" y="150" class="dl-text">{{ fmt(VOLTS, 0, sep) }} V</text>
+        <rect :x="left" :y="40 - wire.height / 2" :width="wire.width" :height="wire.height" rx="4" class="dl-draht" />
+        <Fluss :d="`M${left} 40H${left + wire.width}`" :current="now" :scale="scale" colour="transparent" :pfeil="0" />
+        <circle cx="200" cy="230" r="18" class="dl-bauteil" />
+        <text x="200" y="236" text-anchor="middle" class="dl-text dl-fett">A</text>
+        <Skalenzeiger
+          :x="200"
+          :y="315"
+          :min="0"
+          :max="range.max"
+          :step="range.step"
+          :label="range.label"
+          :separator="sep"
+          :value="now"
+          :marke="start"
+          unit="A"
+          :weich="true"
+          :size="1.4"
         />
-        <Fluss :d="`M${left} 40H${left + wire.width}`" :current="now" :scale="scale" colour="#c9c9c9" />
-        <Zeiger :x="200" :y="150" kind="A" :value="now" :blank="false" :max="scale" :decimals="2" :separator="sep" />
       </svg>
     </div>
 
@@ -109,7 +127,9 @@ watch(() => props.seed, reset);
         <input v-model.number="tenths" type="range" :min="TENTHS[0]" :max="TENTHS[TENTHS.length - 1]" step="1" />
       </label>
     </div>
-    <p role="status">{{ summary }}</p>
+    <p role="status">
+      {{ summary }} <span class="dl-sr">{{ needleText }}</span>
+    </p>
     <div class="dl-bar">
       <button type="button" @click="reset()">{{ texts.reset }}</button>
     </div>
@@ -147,6 +167,37 @@ watch(() => props.seed, reset);
 .dl-controls label {
   display: grid;
   gap: 0.25rem;
+}
+.dl-grund {
+  fill: var(--page-surface);
+}
+.dl-linie {
+  stroke: var(--page-text);
+}
+.dl-bauteil {
+  fill: var(--page-surface);
+  stroke: var(--page-text);
+  stroke-width: 3;
+}
+.dl-draht {
+  fill: var(--page-border);
+  stroke: var(--page-text);
+  stroke-width: 3;
+}
+.dl-text {
+  fill: var(--page-text);
+  font-size: 14px;
+}
+.dl-fett {
+  font-weight: bold;
+}
+.dl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .dl-controls input {
   width: 100%;

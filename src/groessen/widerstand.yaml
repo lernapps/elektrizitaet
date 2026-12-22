@@ -125,6 +125,26 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, du hast eine Rolle Draht und eine Zange. Du kannst ein langes oder kurzes Stück abschneiden und einen
+            dünnen oder dicken Draht nehmen. Welcher Draht lässt am meisten Strom durch?
+
+            **Das siehst du:** einen Stromkreis mit einer 3-V-Batterie und dem Draht oben, so lang und so dick gezeichnet, wie du
+            ihn einstellst. Das Amperemeter (Kreis mit A) zeigt mit seinem Zeiger, wie viel Strom fließt; die Punkte mit
+            Pfeilspitzen laufen dichter und schneller, wenn mehr Strom fließt.
+
+            **Das bedienst du:** die zwei Regler für Länge und Dicke.
+          en: >-
+            Imagine you have a coil of wire and pliers. You can cut a long or a short piece and take a thin or a thick wire.
+            Which wire lets most current through?
+
+            **What you see:** a circuit with a 3 V battery and the wire at the top, drawn as long and as thick as you set it. The
+            ammeter (circle with A) shows with its needle how much current flows; the dots with arrowheads run closer together
+            and faster when more current flows.
+
+            **What you do:** the two sliders for length and thickness.
       - type: vue-component
         component: DrahtLabor
         props:
@@ -157,16 +177,20 @@ blocks:
               de: Dicke des Drahts
               en: Thickness of the wire
             summary:
-              de: Der Draht ist {L} m lang und {A} mm² dick. Das Amperemeter zeigt {I} A bei {V} V.
-              en: The wire is {L} m long and {A} mm² thick. The ammeter shows {I} A at {V} V.
+              de: Der Draht ist {L} m lang und {A} mm² dick, die Batterie hat {V} V.
+              en: The wire is {L} m long and {A} mm² thick, the battery has {V} V.
+            needle:
+              de: Der Zeiger des Amperemeters steht bei {v}. Die Skala geht von 0 bis {max}, ein Strich sind {step}.
+              en: The needle of the ammeter stands at {v}. The scale runs from 0 to {max}, one mark is {step}.
             hint:
               de: Verändere Länge und Dicke mit den Reglern. Beobachte die Punkte im Draht und das Amperemeter.
               en: Change the length and thickness with the sliders. Watch the dots in the wire and the ammeter.
             task:
-              de: Am Anfang zeigt das Amperemeter {I} A. Stelle Länge und Dicke des Drahts so ein, dass es mindestens
-                {K}-mal so viel zeigt.
-              en: At the start the ammeter shows {I} A. Set the length and thickness of the wire so that it shows at
-                least {K} times as much.
+              de: Der gestrichelte Strich auf der Skala zeigt, wo der Zeiger am Anfang stand. Stelle Länge und Dicke des
+                Drahts so ein, dass das Amperemeter mindestens {K}-mal so viel zeigt.
+              en:
+                The dashed line on the scale shows where the needle stood at the start. Set the length and thickness of
+                the wire so that the ammeter shows at least {K} times as much.
         examples:
           accepted:
             - seed: 1

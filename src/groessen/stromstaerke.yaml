@@ -121,6 +121,29 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, du willst wissen, wie viel Wasser durch ein Rohr fließt. Du baust eine Wasseruhr in das Rohr ein:
+            Alles Wasser muss durch sie hindurch, und ihr Zeiger zeigt, wie viel in jeder Sekunde fließt. Genauso baust du
+            ein Amperemeter in den Stromkreis ein.
+
+            **Das siehst du:** einen Schaltplan mit Batterie (+ und Spannung), einem Widerstand und drei gestrichelten Stellen
+            für das Amperemeter. Eingebaut ist es ein Kreis mit A. Darunter erscheint sein Zeiger mit Skala in Ampere: Du liest
+            den Wert am Zeiger ab, eine Zahl gibt es nicht. Fließt Strom, laufen Punkte mit Pfeilspitzen durch die Leitungen.
+
+            **Das bedienst du:** Tippe auf eine Stelle, um das Amperemeter einzubauen, wähle den Widerstand und schalte den
+            Strom ein.
+          en: >-
+            Imagine you want to know how much water flows through a pipe. You fit a water meter into the pipe: all the water
+            has to pass through it, and its needle shows how much flows every second. In the same way you build an ammeter into
+            the circuit.
+
+            **What you see:** a circuit diagram with a battery (+ and its voltage), a resistor and three dashed places for the
+            ammeter. Built in, it is a circle with A. Below it its needle with a scale in amperes appears: you read the value
+            off the needle; there is no number. When current flows, dots with arrowheads run through the wires.
+
+            **What you do:** tap a place to build the ammeter in, choose the resistor and switch the power on.
       - type: vue-component
         component: StromMessen
         props:
@@ -147,13 +170,15 @@ blocks:
               de: Es ist noch kein Amperemeter eingebaut.
               en: No ammeter is built in yet.
             whyShort:
-              de: "Das Amperemeter liegt quer über der Batterie: Das ist ein Kurzschluss, und es fließt kein Strom durch
-                das Gerät."
-              en: "The ammeter is straight across the battery: that is a short circuit, and no current flows through
-                the device."
+              de:
+                "Das Amperemeter liegt quer über der Batterie: Das ist ein Kurzschluss. Fast der ganze Strom fließt durch das
+                Messgerät statt durch den Widerstand, viel zu viel. Bau es in eine Leitung ein."
+              en:
+                "The ammeter is straight across the battery: that is a short circuit. Almost all the current flows through the
+                meter instead of through the resistor, far too much. Build it into a wire."
             whyValue:
-              de: Das Amperemeter zeigt {v}, verlangt sind {T} A. Der Strom ist die Spannung geteilt durch den Widerstand.
-              en: The ammeter shows {v}, but {T} A are asked. The current is the voltage divided by the resistance.
+              de: Der Zeiger steht nicht bei {T} A. Ein kleinerer Widerstand lässt mehr Strom durch, ein größerer weniger.
+              en: The needle does not stand at {T} A. A smaller resistor lets more current through, a larger one less.
             resistor:
               de: "{n} Ω"
               en: "{n} Ω"
@@ -191,8 +216,11 @@ blocks:
               de: Kurzschluss! Das Amperemeter überbrückt die Batterie, und es fließt viel zu viel Strom.
               en: Short circuit! The ammeter bridges the battery, and far too much current flows.
             ammeter:
-              de: Das Amperemeter zeigt {v}.
-              en: The ammeter shows {v}.
+              de: Der Strom fließt. Lies am Zeiger ab, wie viel das Amperemeter zeigt.
+              en: The current flows. Read off the needle how much the ammeter shows.
+            needle:
+              de: Der Zeiger steht bei {v}. Die Skala geht von 0 bis {max}, ein Strich sind {step}.
+              en: The needle stands at {v}. The scale runs from 0 to {max}, one mark is {step}.
             noAmmeter:
               de: Noch kein Amperemeter eingebaut.
               en: No ammeter built in yet.

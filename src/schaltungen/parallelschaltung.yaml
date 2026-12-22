@@ -65,7 +65,9 @@ blocks:
 
             - Ein Schalter in der gemeinsamen Leitung schaltet **alle** zusammen.
 
-            - Jede Lampe leuchtet gleich hell, auch wenn du eine dazuschaltest.
+            - In der gemeinsamen Leitung fließt der Strom aller Zweige zusammen. Je mehr Zweige, desto mehr Strom fließt dort.
+
+            - Jede Lampe leuchtet fast gleich hell, auch wenn du eine dazuschaltest.
 
             "
           en: "It follows that:
@@ -76,7 +78,9 @@ blocks:
 
             - A switch in the shared wire switches **all** of them together.
 
-            - Every lamp shines equally brightly, even if you add another.
+            - In the shared wire the current of all branches flows together. The more branches, the more current flows there.
+
+            - Every lamp shines almost equally brightly, even if you add another.
 
             "
       - type: note
@@ -95,8 +99,14 @@ blocks:
                 a short circuit is dangerous.
           - type: text
             text:
-              de: Verbindest du die beiden Pole der Batterie direkt mit einem Kabel, gibt es einen Kurzschluss.
-              en: If you connect the two poles of the battery directly with a wire, you get a short circuit.
+              de:
+                Verbindest du die beiden Pole der Batterie direkt mit einem Kabel, gibt es einen Kurzschluss. Das passiert
+                auch, wenn in einer Parallelschaltung ein Zweig nur aus Kabel besteht, ohne Lampe. Dieser Zweig verbindet
+                die Pole direkt. Fast der ganze Strom nimmt ihn, und die Lampen in den anderen Zweigen bleiben dunkel.
+              en:
+                If you connect the two terminals of the battery directly with a wire, you get a short circuit. That also
+                happens if in a parallel circuit one branch is only wire, without a lamp. That branch connects the terminals
+                directly. Almost all the current takes it, and the lamps in the other branches stay dark.
   - type: section
     id: beispiel
     title:
@@ -112,12 +122,16 @@ blocks:
             text:
               de: "Alle Lampen und Steckdosen im Haus sind parallel geschaltet. Fällt eine Lampe aus, leuchten die
 
-                anderen weiter, und jede Lampe hat ihren eigenen Schalter.
+                anderen weiter, und jede Lampe hat ihren eigenen Schalter. In der gemeinsamen Leitung jedes Raums sitzt im
+                Sicherungskasten eine Sicherung. Fließt dort zu viel Strom, unterbricht sie die gemeinsame Leitung, und alles im
+                Raum geht aus. Mehr dazu auf der Seite [Sicherheit](/alltag/sicherheit/).
 
                 "
               en: "All the lamps and sockets in a house are connected in parallel. If one lamp fails, the others keep
 
-                shining, and every lamp has its own switch.
+                shining, and every lamp has its own switch. In the shared wire of each room there is a fuse in the fuse box.
+                If too much current flows there, it breaks the shared wire, and everything in the room goes out. More on the
+                page [Staying safe](/alltag/sicherheit/).
 
                 "
   - type: section
@@ -190,18 +204,43 @@ blocks:
               de: Parallelschaltung (Wikipedia)
               en: Parallelschaltung (German Wikipedia)
             url: https://de.wikipedia.org/wiki/Parallelschaltung
-      - type: true-false
+      - type: single-choice
         id: ps-haus
         text:
-          de: Die Lampen in einem Haus sind parallel geschaltet.
-          en: The lamps in a house are connected in parallel.
-        answer: true
+          de: Bei Familie Kaya gehen im Bad alle Lampen aus, wenn jemand den Föhn einschaltet. Was ist am wahrscheinlichsten passiert?
+          en: At the Kaya family's home all the lamps in the bathroom go out when someone switches on the hairdryer. What has most probably happened?
+        options:
+          - text:
+              de: Die Lampen und der Föhn hängen in Reihe, der Föhn nimmt den Lampen den Strom weg.
+              en: The lamps and the hairdryer are in series, and the hairdryer takes the current away from the lamps.
+            correct: false
+            info:
+              de: Im Haus ist alles parallel geschaltet. In Reihe würden die Lampen ohne Föhn auch nicht leuchten.
+              en: Everything in a house is connected in parallel. In series the lamps would not shine without the hairdryer either.
+          - text:
+              de: Die Lampen und der Föhn hängen parallel, aber zusammen fließt zu viel Strom, und die Sicherung schaltet ab.
+              en: The lamps and the hairdryer are in parallel, but together too much current flows, and the fuse switches off.
+            correct: true
+            info:
+              de: Parallel addieren sich die Ströme in der gemeinsamen Leitung. Wird es zu viel, unterbricht die Sicherung die gemeinsame Leitung, und alles geht aus.
+              en: In parallel the currents add up in the shared wire. If it gets too much, the fuse breaks the shared wire, and everything goes out.
+          - text:
+              de: Die Lampen und der Föhn hängen parallel, darum leuchten die Lampen mit Föhn nur noch halb so hell.
+              en: The lamps and the hairdryer are in parallel, so with the hairdryer the lamps shine only half as brightly.
+            correct: false
+            info:
+              de: Parallel leuchtet jede Lampe fast gleich hell, auch wenn ein Gerät dazukommt. Hier gehen sie ganz aus.
+              en: In parallel every lamp shines almost equally brightly, even if a device is added. Here they go out completely.
+          - text:
+              de: Die Lampen und der Föhn hängen in Reihe, und der Föhn ist eine kaputte Lampe für den Kreis.
+              en: The lamps and the hairdryer are in series, and the hairdryer is a broken lamp for the circuit.
+            correct: false
+            info:
+              de: Im Haus hängen Geräte nicht in Reihe, sonst ginge beim Ausschalten eines Geräts alles aus.
+              en: Devices in a house are not in series, otherwise everything would go out when one device is switched off.
         explanation:
-          de:
-            Weil die Lampen und Geräte parallel liegen, funktionieren sie unabhängig voneinander. Du kannst jede einzeln
-            ausschalten.
-          en: Because the lamps and devices are in parallel, they work independently of each other. You can switch each
-            one off on its own.
+          de: Im Haus ist alles parallel geschaltet. In der gemeinsamen Leitung fließt die Summe der Ströme; zu viel davon schaltet die Sicherung ab.
+          en: Everything in a house is connected in parallel. The sum of the currents flows in the shared wire; too much of it makes the fuse switch off.
         links:
           - title:
               de: Parallelschaltung (Wikipedia)
@@ -216,8 +255,8 @@ blocks:
             - haupt
           texts:
             battery:
-              de: Batterie
-              en: Battery
+              de: 4,5 V
+              en: 4.5 V
             board:
               de: "Schaltbrett mit sechs Plätzen: oben und unten die Hauptleitung, daneben zwei Zweige"
               en: "Circuit board with six places: the main wire at the top and bottom, and two branches beside it"
@@ -254,6 +293,9 @@ blocks:
             status:
               de: "Leuchtende Lampen: {n}"
               en: "Lamps shining: {n}"
+            shortSimple:
+              de: "Kurzschluss! Ohne Lampe verbinden die Kabel die beiden Pole der Batterie direkt: Es fließt sehr viel Strom, und die Kabel werden heiß."
+              en: "Short circuit! Without a lamp the wires connect the two terminals of the battery directly: a lot of current flows, and the wires get hot."
             short:
               de: Kurzschluss! Ein Kabel ohne Lampe überbrückt die Lampen im anderen Zweig, und der Strom fließt an
                 ihnen vorbei.
@@ -443,7 +485,7 @@ blocks:
             What happens?
         options:
           - text:
-              de: Es gibt einen Kurzschluss, und die Lampen leuchten nicht.
+              de: Es gibt einen Kurzschluss, und die Lampe leuchtet nicht.
               en: There is a short circuit, and the lamp does not shine.
             correct: true
             info:
@@ -452,11 +494,11 @@ blocks:
               en: The empty branch is a path for the current with no lamp at all. The current takes this path and leaves
                 the lamp off.
           - text:
-              de: Die Lampen leuchten heller.
+              de: Die Lampe leuchtet heller.
               en: The lamp shines more brightly.
             correct: false
             info:
-              de: Die Lampen bekommen dann sogar keinen Strom mehr, weil der Strom den leeren Zweig nimmt.
+              de: Die Lampe bekommt dann fast keinen Strom mehr, weil der Strom den leeren Zweig nimmt.
               en: The lamp then gets no current at all, because the current takes the empty branch.
           - text:
               de: Es passiert nichts.

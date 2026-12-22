@@ -2,7 +2,7 @@
 // then switch on and read it. SchaltungVorhersage.vue is the input of the task; the explainer checks an answer with
 // check and gives the message of reason. describe states a task and its solution, about what the exercise is; template,
 // params, mistakes and show give a tutor the task once and each number's inputs and outputs.
-import { fill, fmt, nice, pick, random, same } from "./Fluss.ts";
+import { fill, fmt, nice, pick, random, readNumber, same } from "./Fluss.ts";
 
 export type Kind = "reihe-strom" | "reihe-spannung" | "parallel-gesamt" | "parallel-zweig";
 export const KINDS: readonly Kind[] = ["reihe-strom", "reihe-spannung", "parallel-gesamt", "parallel-zweig"];
@@ -72,12 +72,10 @@ export const wrong = (_task: Task): Answer => ({ value: 0 });
 
 /** The number typed, with a comma or a point; undefined while there is none. */
 export function parse(typed: string): number | undefined {
-  const text = typed.trim().replace(",", ".");
-  const number = Number(text);
-  return text === "" || Number.isNaN(number) ? undefined : number;
+  return readNumber(typed);
 }
 
-export type Why = "series" | "parallel" | "one" | "whole" | "half" | "other";
+export type Why = "series" | "parallel" | "one" | "whole" | "half" | "otherPart" | "otherBranch" | "other";
 
 /** Why an answer is wrong, for the app's message: the typical mistake it matches; null when it is right. */
 export function diagnose(task: Task, answer: Answer): Why | null {
@@ -89,11 +87,11 @@ export function diagnose(task: Task, answer: Answer): Why | null {
     case "reihe-strom":
       return is(u / r1) || is(u / r2) ? "one" : is(u / r1 + u / r2) ? "parallel" : "other";
     case "reihe-spannung":
-      return is(u) ? "whole" : is(u / 2) ? "half" : "other";
+      return is(u) ? "whole" : is(u / 2) ? "half" : is(u - task.value) ? "otherPart" : "other";
     case "parallel-gesamt":
       return is(u / (r1 + r2)) ? "series" : is(u / r1) || is(u / r2) ? "one" : "other";
     case "parallel-zweig":
-      return is(u / (r1 + r2)) ? "series" : is(u / r1) ? "one" : "other";
+      return is(u / (r1 + r2)) ? "series" : is(u / r1) ? "otherBranch" : "other";
   }
 }
 
@@ -161,6 +159,8 @@ export function reason(task: Task, answer: Answer, props: DescribeProps, _lang?:
     one: "whyOne",
     whole: "whyWhole",
     half: "whyHalf",
+    otherPart: "whyOtherPart",
+    otherBranch: "whyOtherBranch",
     other: "whyOther",
   }[why];
   return props.texts[key];

@@ -36,13 +36,28 @@ blocks:
     blocks:
       - type: text
         text:
-          de:
-            "In einer Reihenschaltung gilt: - Die **Stromstärke** ist überall gleich: $I = I_1 = I_2$. - Die **Spannungen**
-            addieren sich: $U = U_1 + U_2$. - Die **Widerstände** addieren sich: $R = R_1 + R_2$.
+          de: "In einer Reihenschaltung gilt:
+
+
+            - Die **Stromstärke** ist überall gleich: $I = I_1 = I_2$.
+
+
+            - Die **Spannungen** addieren sich: $U = U_1 + U_2$.
+
+
+            - Die **Widerstände** addieren sich: $R = R_1 + R_2$.
 
             "
-          en: "In a series circuit: - The **current** is the same everywhere: $I = I_1 = I_2$. - The **voltages** add
-            up: $U = U_1 + U_2$. - The **resistances** add up: $R = R_1 + R_2$.
+          en: "In a series circuit:
+
+
+            - The **current** is the same everywhere: $I = I_1 = I_2$.
+
+
+            - The **voltages** add up: $U = U_1 + U_2$.
+
+
+            - The **resistances** add up: $R = R_1 + R_2$.
 
             "
       - type: definition
@@ -116,6 +131,28 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, im Physikraum ist eine Schaltung schon aufgebaut, aber der Strom ist noch aus. Deine Lehrerin fragt:
+            „Was wird das Messgerät gleich zeigen?“ Erst wenn deine Vorhersage stimmt, wird eingeschaltet.
+
+            **Das siehst du:** den Schaltplan mit Batterie (+ und Spannung), zwei Widerständen mit ihren Werten und einem
+            Messgerät (Kreis mit A oder V), darunter dessen Zeiger mit Skala.
+
+            **Das bedienst du:** Schreib deine Vorhersage in das Feld und prüfe. Stimmt sie, fließt der Strom, die Punkte mit
+            Pfeilspitzen laufen, und der Zeiger bestätigt deine Zahl. Stimmt sie nicht, bleibt alles aus, damit das Messgerät die
+            Lösung nicht verrät.
+          en: >-
+            Imagine a circuit is already set up in the physics room, but the power is still off. Your teacher asks: “What will
+            the meter show in a moment?” Only when your prediction is right is the power switched on.
+
+            **What you see:** the circuit diagram with the battery (+ and its voltage), two resistors with their values and a
+            meter (circle with A or V), below it its needle with a scale.
+
+            **What you do:** write your prediction in the field and check. If it is right, the current flows, the dots with
+            arrowheads run and the needle confirms your number. If not, everything stays off, so that the meter does not give the
+            solution away.
       - type: vue-component
         component: SchaltungVorhersage
         props:
@@ -141,6 +178,12 @@ blocks:
                 einen Strom durch beide Widerstände.
               en: You added branch currents as for a parallel circuit. In a series circuit there is only one current
                 through both resistors.
+            whyOtherPart:
+              de: Das ist die Spannung am anderen Widerstand. Am größeren Widerstand liegt die größere Teilspannung.
+              en: That is the voltage across the other resistor. The larger resistor gets the larger part of the voltage.
+            whyOtherBranch:
+              de: Das ist der Strom im anderen Zweig. Jeder Zweig hat die ganze Spannung; nimm den Widerstand des Zweigs, nach dem gefragt ist.
+              en: That is the current in the other branch. Each branch has the whole voltage; take the resistor of the branch asked about.
             whyOne:
               de: Du hast nur einen Widerstand benutzt. Frag dich, welche Widerstände der Strom in dieser Schaltung
                 durchläuft.
@@ -161,6 +204,9 @@ blocks:
             board:
               de: Stromkreis mit zwei Widerständen und einem Messgerät
               en: Circuit with two resistors and a meter
+            needle:
+              de: Der Zeiger steht bei {v}. Die Skala geht von 0 bis {max}, ein Strich sind {step}.
+              en: The needle stands at {v}. The scale runs from 0 to {max}, one mark is {step}.
             prediction:
               de: Deine Vorhersage
               en: Your prediction

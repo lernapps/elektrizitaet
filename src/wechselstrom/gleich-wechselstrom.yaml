@@ -18,11 +18,11 @@ blocks:
           de: >-
             In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt
             seine Richtung ständig, 100-mal in jeder Sekunde: 50-mal hin und 50-mal zurück. Im Wasserbild: Eine Pumpe schiebt
-            das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
+            das Wasser immer in eine Richtung, ein Kolben ohne Ventile schiebt es hin und her. Das Bild hat Grenzen.
           en: >-
             In a torch the current always flows in the same direction. At the socket it is different: the current changes its
-            direction all the time, 100 times every second: 50 times there and 50 times back. In the water picture: a pump always pushes
-            the water one way, a piston pump pushes it forward and back. The picture has limits.
+            direction all the time, 100 times every second: 50 times there and 50 times back. In the water model: a pump always pushes
+            the water one way, a piston without valves pushes it back and forth. The picture has limits.
   - type: section
     id: ausprobieren
     title:
@@ -32,12 +32,43 @@ blocks:
       - type: text
         text:
           de: >-
-            Die zwei LEDs zeigen die Stromrichtung: Jede lässt den Strom nur in Richtung ihres Dreiecks durch. Der Strom verlässt die Quelle am Pluspol (bei der Batterie die lange dünne Platte) und läuft durch die Teile zum Minuspol, siehe [Spannungsquellen](/stromkreis/spannungsquellen/). Wähle die Batterie
+            Stell dir vor, an deinem Fahrraddynamo sind zwei LEDs angeschlossen, die verkehrt herum zueinander eingebaut sind.
+            Beide leuchten, aber jede flackert, viel zu schnell fürs Auge. An einer Batterie leuchtet dagegen immer nur eine.
+            Woran liegt das? Hier ersetzt eine sehr langsame Wechselspannungsquelle den Dynamo, damit du jeden Wechsel siehst.
+          en: >-
+            Imagine two LEDs are connected to your bicycle dynamo, fitted the opposite way round to each other. Both light, but
+            each one flickers, far too fast for the eye. On a battery, only one of them lights. Why? Here a very slow
+            alternating-voltage source stands in for the dynamo, so that you see every change.
+      - type: text
+        text:
+          de: >-
+
+
+            **Das siehst du:** oben den Stromkreis mit der Quelle links (die Batterie mit + oder die Wechselspannungsquelle: ein
+            Kreis mit einer Welle darin) und LED 1 und LED 2, Punkte mit Pfeilspitzen für den
+            Strom, darunter ein Messgerät mit Zeiger und Skala für die Spannung, ganz unten die Kurve der Spannung über der Zeit.
+
+            **Das bedienst du:** die Knöpfe für die Quelle, „Batterie umdrehen“, bei der Wechselspannungsquelle den Regler für die
+            Frequenz, und „Anhalten“.
+          en: >-
+
+
+            **What you see:** at the top the circuit with the source on the left (the battery with + or the alternating-voltage
+            source: a circle with a wave in it) and LED 1 and LED 2, dots with arrowheads for
+            the current, below it a meter with a needle and a scale for the voltage, at the bottom the curve of the voltage over
+            time.
+
+            **What you do:** the buttons for the source, “Turn the battery around”, the frequency slider of the
+            alternating-voltage source, and “Pause”.
+      - type: text
+        text:
+          de: >-
+            Die zwei LEDs zeigen die Stromrichtung: Jede lässt den Strom nur in Richtung ihres Dreiecks durch. Der Strom verlässt die Quelle am Pluspol (bei der Batterie die lange dünne Platte) und läuft durch die Teile zum Minuspol (technische Stromrichtung), siehe [Spannungsquellen](/stromkreis/spannungsquellen/). Wähle die Batterie
             und dreh sie um. Wähle dann die Wechselspannungsquelle und stelle ihre Frequenz ein: wie viele Schwingungen sie in jeder Sekunde macht, in Hertz (Hz). Der Zeiger zeigt die Spannung in Volt, seine Null steht in der Mitte. Darunter steht die Kurve der
             Spannung über der Zeit. Die Linie bei 0 ist die Nulllinie: Über ihr ist die Spannung positiv, unter ihr negativ. Der
             Regler geht nur bis 1,5 Hz, damit du jede Schwingung siehst. Die Steckdose (50 Schwingungen in jeder Sekunde) wäre zu schnell.
           en: >-
-            The two LEDs show the current direction: each passes current only in the direction of its triangle. The current leaves the source at its plus pole (the long thin plate of the battery) and runs through the parts to the minus pole; see [Voltage sources](/stromkreis/spannungsquellen/). Choose the
+            The two LEDs show the current direction: each passes current only in the direction of its triangle. The current leaves the source at its positive terminal (the longer thin line of the battery) and runs through the parts to the negative terminal; see [Voltage sources](/stromkreis/spannungsquellen/). Choose the
             battery and turn it around. Then choose the alternating-voltage source and set its frequency: how many cycles it makes
             in every second, in hertz (Hz). The pointer shows the voltage in volts, its zero is in the middle. Below it is the curve of the
             voltage over time. The line at 0 is the zero line: above it the voltage is positive, below it negative. The
@@ -134,15 +165,15 @@ blocks:
           de: Gleichspannung und Gleichstrom
           en: Direct voltage and direct current
         explanation:
-          de: Bei Gleichspannung behält der Strom seine Richtung. Die Spannung darf dabei schwanken oder langsam sinken, wie bei einer Batterie, die leer wird, solange sie nicht die Seite der Nulllinie wechselt. Schwankt sie immer auf einer Seite, heißt sie pulsierende Gleichspannung.
-          en: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies always on one side, it is called pulsating direct voltage.
+          de: Bei Gleichspannung behält der Strom seine Richtung. Die Spannung darf dabei schwanken oder langsam sinken, wie bei einer Batterie, die leer wird, solange sie nicht die Seite der Nulllinie wechselt. Schwankt sie, bleibt aber auf einer Seite, heißt sie pulsierende Gleichspannung.
+          en: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies but stays on one side, it is called pulsating direct voltage.
       - type: definition
         term:
           de: Wechselspannung und Wechselstrom
           en: Alternating voltage and alternating current
         explanation:
-          de: Bei Wechselspannung wechselt die Spannung immer wieder ihre Seite der Nulllinie, und der Strom wechselt mit ihr die Richtung.
-          en: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it.
+          de: Bei Wechselspannung wechselt die Spannung immer wieder ihre Seite der Nulllinie, und der Strom wechselt mit ihr die Richtung. Die Kurve kann eine Welle sein oder ein Rechteck, das zwischen oben und unten springt. Eine Spannung, die immer unter der Nulllinie bleibt, etwa bei einer umgedrehten Batterie, ist dagegen Gleichspannung mit der anderen Richtung.
+          en: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it. The curve can be a wave or a rectangle that jumps between top and bottom. A voltage that always stays below the zero line, as with a battery turned around, is direct voltage in the other direction.
       - type: definition
         term:
           de: Frequenz
@@ -150,6 +181,24 @@ blocks:
         explanation:
           de: "Die Frequenz $f$ sagt, wie viele Schwingungen die Wechselspannung in einer Sekunde macht. Sie wird in Hertz (Hz) gemessen. Bei jeder Schwingung wechselt der Strom zweimal die Richtung: hin und zurück."
           en: "The frequency $f$ tells how many cycles the alternating voltage makes in one second. It is measured in hertz (Hz). In every cycle the current changes direction twice: there and back."
+      - type: note
+        title:
+          de: Die Frequenz an einer Kurve ablesen
+          en: Reading the frequency off a curve
+        blocks:
+          - type: text
+            text:
+              de: >-
+                Eine Schwingung ist ein ganzer Berg und ein ganzes Tal der Kurve, bei einem Rechteck ein Stück oben und ein Stück
+                unten. Zähle, wie viele ganze Schwingungen in die
+                gezeichnete Zeit passen, und teile durch die Zeit in Sekunden. Beispiel: 6 Schwingungen in 4 s sind 6 : 4 = 1,5
+                Schwingungen in jeder Sekunde, also 1,5 Hz. Dabei wechselt der Strom 2 · 6 = 12-mal die Richtung, in jeder
+                Sekunde 3-mal.
+              en: >-
+                One cycle is a whole crest and a whole trough of the curve; for a rectangle, one piece at the top and one at the
+                bottom. Count how many whole cycles fit into the time drawn,
+                and divide by the time in seconds. Example: 6 cycles in 4 s are 6 : 4 = 1.5 cycles every second, that is
+                1.5 Hz. The current changes direction 2 · 6 = 12 times, 3 times every second.
       - type: table
         caption:
           de: Gleichspannung und Wechselspannung im Vergleich
@@ -194,7 +243,7 @@ blocks:
                 Die Steckdose liefert Wechselspannung mit 230 V und 50 Hz. Das ist lebensgefährlich. Experimentiere nie mit ihr.
                 Versuche mit Wechselspannung machst du nur mit deiner Lehrkraft und mit einem Netzgerät aus dem Physikraum, das auf eine kleine Wechselspannung gestellt ist.
               en: >-
-                The socket gives alternating voltage of 230 V and 50 Hz. That can kill. You never experiment with it. You do
+                The socket gives alternating voltage of 230 V and 50 Hz. That can kill. Never experiment with it. You do
                 experiments with alternating voltage only with your teacher and with a power supply from the physics room set to a small alternating voltage.
   - type: section
     id: beispiel
@@ -221,6 +270,24 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, im Physikraum stehen Schaltungen mit zwei LEDs unter einem Tuch, nur die Quelle schaut heraus.
+            Bevor das Tuch fällt, sagst du voraus, was jede LED tun wird.
+
+            **Das siehst du:** den Schaltplan mit der Quelle
+            (Batterie mit + an der langen dünnen Platte, oder das Wellenzeichen mit der Frequenz) und LED 1 und LED 2. **Das
+            bedienst du:** Du wählst für jede LED, was sie tut, dann „Prüfen“. Stimmt es, läuft das Bild in echter Zeit.
+          en: >-
+            Imagine circuits with two LEDs standing under a cloth in the physics room, only the source sticks out. Before the
+            cloth comes off, you predict what each LED will do.
+
+            **What you see:** the circuit diagram with the source (a battery
+            with + at the longer thin line, or the wave sign with the frequency) and LED 1 and LED 2.
+
+            **What you do:** you choose
+            for each LED what it does, then “Check”. If you are right, the picture runs in real time.
       - type: vue-component
         component: WechselAufgabe
         props:
@@ -264,7 +331,7 @@ blocks:
               en: "Four curves of a voltage over time, each with a zero line:"
             sourceDirect:
               de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
-              en: "The source is a battery. The long thin plate is"
+              en: "The source is a battery. The longer thin line is"
             sourceAlternating:
               de: "Quelle mit Wellenzeichen, {f} Hz"
               en: "Source with a wave sign, {f} Hz"
@@ -327,7 +394,7 @@ blocks:
               en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
             whySwapped:
               de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
-              en: That is swapped. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole. Check which triangle points that way.
+              en: That is swapped. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal. Check which triangle points that way.
             whyMixed:
               de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
               en: At least one LED is wrong. Go through each on its own and watch the direction of the current.
@@ -349,6 +416,24 @@ blocks:
             solutionAlternating:
               de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
               en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+            solutionAlternatingSame:
+              de: Die Stromrichtung wechselt im Takt der Quelle. Beide Dreiecke zeigen gleich, darum leuchten beide LEDs zur selben Zeit, und nur zeitweise.
+              en: The current direction changes with the source. Both triangles point the same way, so both LEDs light at the same time, and only part of the time.
+            answerFrequenz:
+              de: Welche Frequenz hat die Quelle?
+              en: What is the frequency of the source?
+            boardFrequenz:
+              de: "Kurve einer Wechselspannung über der Zeit, die Zeitachse von 0 bis {T} s mit einem Strich je halbe Sekunde. In dieser Zeit macht die Spannung {n} ganze Schwingungen."
+              en: "Curve of an alternating voltage over time, the time axis from 0 to {T} s with a mark every half second. In that time the voltage makes {n} whole cycles."
+            whyCycles:
+              de: Du hast die Schwingungen der ganzen Zeit gezählt. Die Frequenz sagt, wie viele es in einer Sekunde sind. Teile durch die Zeit.
+              en: You counted the cycles of the whole time. The frequency says how many there are in one second. Divide by the time.
+            whyPeriod:
+              de: Das ist die Dauer einer Schwingung in Sekunden. Die Frequenz zählt, wie viele Schwingungen in eine Sekunde passen.
+              en: That is how long one cycle lasts in seconds. The frequency counts how many cycles fit into one second.
+            whyFrequency:
+              de: Zähle noch einmal die ganzen Schwingungen, je einen Berg und ein Tal, und teile durch die Zeit in Sekunden.
+              en: Count the whole cycles again, a crest and a trough each, and divide by the time in seconds.
         examples:
           accepted:
             - seed: 1
@@ -356,8 +441,8 @@ blocks:
             - seed: 7
               answer: [wechselnd, wechselnd]
           rejected:
-            - answer: [immer, immer]
-            - answer: [dunkel, dunkel]
+            - answer: [wechselnd, immer]
+            - answer: [dunkel, wechselnd]
       - type: vue-component
         component: WechselAufgabe
         props:
@@ -401,7 +486,7 @@ blocks:
               en: "Four curves of a voltage over time, each with a zero line:"
             sourceDirect:
               de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
-              en: "The source is a battery. The long thin plate is"
+              en: "The source is a battery. The longer thin line is"
             sourceAlternating:
               de: "Quelle mit Wellenzeichen, {f} Hz"
               en: "Source with a wave sign, {f} Hz"
@@ -464,7 +549,7 @@ blocks:
               en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
             whySwapped:
               de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
-              en: That is swapped. The current leaves the plus pole, the long thin plate, and runs through the parts to the minus pole. Check which triangle points that way.
+              en: That is swapped. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal. Check which triangle points that way.
             whyMixed:
               de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
               en: At least one LED is wrong. Go through each on its own and watch the direction of the current.
@@ -486,6 +571,24 @@ blocks:
             solutionAlternating:
               de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
               en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+            solutionAlternatingSame:
+              de: Die Stromrichtung wechselt im Takt der Quelle. Beide Dreiecke zeigen gleich, darum leuchten beide LEDs zur selben Zeit, und nur zeitweise.
+              en: The current direction changes with the source. Both triangles point the same way, so both LEDs light at the same time, and only part of the time.
+            answerFrequenz:
+              de: Welche Frequenz hat die Quelle?
+              en: What is the frequency of the source?
+            boardFrequenz:
+              de: "Kurve einer Wechselspannung über der Zeit, die Zeitachse von 0 bis {T} s mit einem Strich je halbe Sekunde. In dieser Zeit macht die Spannung {n} ganze Schwingungen."
+              en: "Curve of an alternating voltage over time, the time axis from 0 to {T} s with a mark every half second. In that time the voltage makes {n} whole cycles."
+            whyCycles:
+              de: Du hast die Schwingungen der ganzen Zeit gezählt. Die Frequenz sagt, wie viele es in einer Sekunde sind. Teile durch die Zeit.
+              en: You counted the cycles of the whole time. The frequency says how many there are in one second. Divide by the time.
+            whyPeriod:
+              de: Das ist die Dauer einer Schwingung in Sekunden. Die Frequenz zählt, wie viele Schwingungen in eine Sekunde passen.
+              en: That is how long one cycle lasts in seconds. The frequency counts how many cycles fit into one second.
+            whyFrequency:
+              de: Zähle noch einmal die ganzen Schwingungen, je einen Berg und ein Tal, und teile durch die Zeit in Sekunden.
+              en: Count the whole cycles again, a crest and a trough each, and divide by the time in seconds.
         examples:
           accepted:
             - seed: 1
@@ -495,6 +598,166 @@ blocks:
           rejected:
             - answer: [false, false, false, false]
             - answer: [true, true, true, true]
+      - type: text
+        text:
+          de: >-
+            In der nächsten Aufgabe siehst du nur die Kurve einer Wechselspannungsquelle, aufgezeichnet über einige Sekunden.
+            Unter der Zeitachse stehen die Sekunden, ein kurzer Strich markiert jede halbe Sekunde. Du wählst die Frequenz.
+          en: >-
+            In the next exercise you see only the curve of an alternating-voltage source, recorded over a few seconds. The
+            seconds are below the time axis, a short mark shows every half second. You choose the frequency.
+      - type: vue-component
+        component: WechselAufgabe
+        props:
+          art: frequenz
+          texts:
+            task:
+              de: Die Kurve zeigt die Spannung einer Wechselspannungsquelle über der Zeit. Welche Frequenz hat sie?
+              en: The curve shows the voltage of an alternating-voltage source over time. What is its frequency?
+            decimal:
+              de: ","
+              en: .
+            ledName:
+              de: LED
+              en: LED
+            immer:
+              de: leuchtet ständig
+              en: lights all the time
+            wechselnd:
+              de: leuchtet nur zeitweise
+              en: lights only part of the time
+            dunkel:
+              de: bleibt dunkel
+              en: stays dark
+            mark:
+              de: Welche Kurven zeigen Wechselspannung?
+              en: Which curves show alternating voltage?
+            isAlt:
+              de: Wechselspannung
+              en: alternating voltage
+            notAlt:
+              de: nicht markiert
+              en: not marked
+            curve:
+              de: Kurve
+              en: Curve
+            boardLeds:
+              de: "Eine Quelle links und zwei LEDs zwischen der oberen und der unteren Leitung."
+              en: "A source on the left and two LEDs between the top and the bottom wire."
+            boardCurves:
+              de: "Vier Kurven der Spannung über der Zeit, mit einer Nulllinie:"
+              en: "Four curves of a voltage over time, each with a zero line:"
+            sourceDirect:
+              de: "Die Quelle ist eine Batterie. Die lange dünne Platte liegt"
+              en: "The source is a battery. The longer thin line is"
+            sourceAlternating:
+              de: "Quelle mit Wellenzeichen, {f} Hz"
+              en: "Source with a wave sign, {f} Hz"
+            sourceShort:
+              de: "{f} Hz"
+              en: "{f} Hz"
+            down:
+              de: Dreieck nach unten
+              en: triangle down
+            up:
+              de: Dreieck nach oben
+              en: triangle up
+            plateTop:
+              de: oben.
+              en: at the top.
+            plateBottom:
+              de: unten.
+              en: at the bottom.
+            above:
+              de: über
+              en: above
+            below:
+              de: unter
+              en: below
+            kindKonstant:
+              de: eine waagerechte Linie {where} der Nulllinie
+              en: a horizontal line {where} the zero line
+            kindFallend:
+              de: eine langsam sinkende Linie {where} der Nulllinie
+              en: a slowly sinking line {where} the zero line
+            kindPulsierend:
+              de: eine Welle, die immer über der Nulllinie bleibt
+              en: a wave that always stays above the zero line
+            kindSinus:
+              de: eine Welle, die über und unter die Nulllinie geht
+              en: a wave that goes above and below the zero line
+            kindRechteck:
+              de: ein Rechteck, das über und unter die Nulllinie springt
+              en: a rectangle that jumps above and below the zero line
+            pause:
+              de: Anhalten
+              en: Pause
+            resume:
+              de: Fortsetzen
+              en: Resume
+            axisVolt:
+              de: U in V
+              en: U in V
+            axisTime:
+              de: t in s
+              en: t in s
+            whyBothOn:
+              de: Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch. Überlege für jede LED, in welche Richtung der Strom bei dieser Quelle fließt.
+              en: An LED passes current only in the direction of its triangle. For each LED think about which way the current flows with this source.
+            whyDirectBlinks:
+              de: Bei dieser Quelle bleibt die Stromrichtung immer gleich. Was heißt das für jede LED mit ihrem Dreieck?
+              en: With this source the current direction stays the same all the time. What does that mean for each LED with its triangle?
+            whyAlternatingSteady:
+              de: Bei dieser Quelle wechselt die Stromrichtung immer wieder. Wann lässt jede LED den Strom durch, und wann nicht?
+              en: With this source the current direction changes again and again. When does each LED let the current through, and when not?
+            whySwapped:
+              de: Das ist vertauscht. Der Strom fließt aus dem Pluspol, der langen dünnen Platte, durch die Teile zum Minuspol. Prüfe, welches Dreieck so zeigt.
+              en: That is swapped. The current leaves the positive terminal, the longer thin line, and runs through the parts to the negative terminal. Check which triangle points that way.
+            whyMixed:
+              de: Mindestens eine LED stimmt nicht. Geh jede einzeln durch und achte auf die Richtung des Stroms.
+              en: At least one LED is wrong. Go through each on its own and watch the direction of the current.
+            whyWavy:
+              de: Nicht jede Welle wechselt die Richtung. Schau, ob die Kurve die Nulllinie kreuzt. Nur dann wechselt auch der Strom die Richtung.
+              en: Not every wave changes direction. Look at whether the curve crosses the zero line. Only then does the current change direction, too.
+            whyChanging:
+              de: Eine Spannung, die sich ändert, muss nicht die Richtung wechseln. Entscheidend ist, ob die Kurve über und unter die Nulllinie geht.
+              en: A voltage that changes does not have to change direction. What counts is whether the curve goes above and below the zero line.
+            whyNegative:
+              de: Eine Kurve unter der Nulllinie hat nur die andere Richtung. Wechselspannung wechselt zwischen beiden Seiten.
+              en: A curve below the zero line only has the other direction. Alternating voltage changes between both sides.
+            whyCurves:
+              de: Mindestens eine Kurve stimmt nicht. Prüfe bei jeder, ob sie auf beiden Seiten der Nulllinie liegt.
+              en: At least one curve is wrong. For each, check whether it lies on both sides of the zero line.
+            solutionDirect:
+              de: Die Stromrichtung bleibt immer gleich.
+              en: The current direction always stays the same.
+            solutionAlternating:
+              de: Die Stromrichtung wechselt im Takt der Quelle, die LEDs leuchten abwechselnd und nur zeitweise.
+              en: The current direction changes with the source, so the LEDs light in turn and only part of the time.
+            solutionAlternatingSame:
+              de: Die Stromrichtung wechselt im Takt der Quelle. Beide Dreiecke zeigen gleich, darum leuchten beide LEDs zur selben Zeit, und nur zeitweise.
+              en: The current direction changes with the source. Both triangles point the same way, so both LEDs light at the same time, and only part of the time.
+            answerFrequenz:
+              de: Welche Frequenz hat die Quelle?
+              en: What is the frequency of the source?
+            boardFrequenz:
+              de: "Kurve einer Wechselspannung über der Zeit, die Zeitachse von 0 bis {T} s mit einem Strich je halbe Sekunde. In dieser Zeit macht die Spannung {n} ganze Schwingungen."
+              en: "Curve of an alternating voltage over time, the time axis from 0 to {T} s with a mark every half second. In that time the voltage makes {n} whole cycles."
+            whyCycles:
+              de: Du hast die Schwingungen der ganzen Zeit gezählt. Die Frequenz sagt, wie viele es in einer Sekunde sind. Teile durch die Zeit.
+              en: You counted the cycles of the whole time. The frequency says how many there are in one second. Divide by the time.
+            whyPeriod:
+              de: Das ist die Dauer einer Schwingung in Sekunden. Die Frequenz zählt, wie viele Schwingungen in eine Sekunde passen.
+              en: That is how long one cycle lasts in seconds. The frequency counts how many cycles fit into one second.
+            whyFrequency:
+              de: Zähle noch einmal die ganzen Schwingungen, je einen Berg und ein Tal, und teile durch die Zeit in Sekunden.
+              en: Count the whole cycles again, a crest and a trough each, and divide by the time in seconds.
+        examples:
+          accepted:
+            - seed: 1
+              answer: 0.75
+          rejected:
+            - answer: 100
       - type: multiple-choice
         id: gw-quellen
         text:
@@ -565,6 +828,10 @@ blocks:
             message:
               de: Das sind die Schwingungen. Bei jeder Schwingung wechselt der Strom zweimal die Richtung, hin und zurück.
               en: That is the number of cycles. In every cycle the current changes direction twice, there and back.
+          - value: f
+            message:
+              de: Das ist die Frequenz selbst. Gefragt sind die Richtungswechsel in der ganzen Zeit, zwei je Schwingung.
+              en: That is the frequency itself. The question asks for the changes of direction in the whole time, two per cycle.
           - value: 2 * f
             message:
               de: Die Frage nennt eine andere Zeit als eine Sekunde.
@@ -575,6 +842,41 @@ blocks:
         steps:
           - de: 'Schwingungen: ${{f}} \cdot {{t}}$. Je Schwingung zwei Wechsel: $2 \cdot {{f}} \cdot {{t}} = {{answer}}$.'
             en: 'Cycles: ${{f}} \cdot {{t}}$. Two changes per cycle: $2 \cdot {{f}} \cdot {{t}} = {{answer}}$.'
+      - type: generated
+        id: gw-frequenz
+        given:
+          n:
+            oneOf: [4, 6, 8, 10, 12, 20, 24, 30, 40, 60, 100, 200]
+          t:
+            oneOf: [2, 4, 5, 10]
+        where: ["decimals(n / (2 * t)) <= 2", "n / (2 * t) >= 0.25", "n / (2 * t) != t", "n / (2 * t) <= 10"]
+        task:
+          text:
+            de: Zwei LEDs mit entgegengesetzten Dreiecken sind an eine Wechselspannungsquelle angeschlossen. In {{t}} Sekunden wechselt der Strom genau {{n}}-mal seine Richtung. Welche Frequenz hat die Quelle?
+            en: Two LEDs with opposite triangles are connected to an alternating-voltage source. In {{t}} seconds the current changes direction exactly {{n}} times. What is the frequency of the source?
+        answer:
+          value: n / (2 * t)
+          compare:
+            number:
+              decimals: 2
+              unit:
+                de: Hz
+                en: Hz
+        mistakes:
+          - value: n / t
+            message:
+              de: Das sind die Richtungswechsel in einer Sekunde. Bei jeder Schwingung wechselt der Strom zweimal die Richtung.
+              en: Those are the changes of direction in one second. In every cycle the current changes direction twice.
+          - value: n / 2
+            message:
+              de: Das sind die Schwingungen der ganzen Zeit. Die Frequenz zählt die Schwingungen in einer Sekunde.
+              en: That is the cycles of the whole time. The frequency counts the cycles in one second.
+        hint:
+          de: Wie viele Schwingungen sind {{n}} Richtungswechsel, und wie viele davon fallen auf eine Sekunde?
+          en: How many cycles are {{n}} changes of direction, and how many of them fall into one second?
+        steps:
+          - de: 'Schwingungen: ${{n}} : 2$. Je Sekunde: $\frac{{{n}}}{2 \cdot {{t}}} = {{answer}}$, also {{answer}} Hz.'
+            en: 'Cycles: ${{n}} : 2$. Per second: $\frac{{{n}}}{2 \cdot {{t}}} = {{answer}}$, that is {{answer}} Hz.'
       - type: single-choice
         id: gw-ladegeraet
         text:

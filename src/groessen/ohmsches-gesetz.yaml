@@ -123,6 +123,27 @@ blocks:
       de: Übung
       en: Practice
     blocks:
+      - type: text
+        text:
+          de: >-
+            Stell dir vor, auf deinem Tisch liegt ein Widerstand, dessen Aufdruck abgerieben ist. Du willst herausfinden, wie
+            groß er ist. Dafür misst du bei mehreren Spannungen den Strom und trägst die Paare in ein Diagramm ein.
+
+            **Das siehst du:** den Stromkreis mit dem unbekannten Widerstand „?“, das Voltmeter (Kreis mit V) und das
+            Amperemeter (Kreis mit A), darunter ihre zwei Zeiger mit Skala, und ein leeres Diagramm mit U nach rechts und I nach
+            oben.
+
+            **Das bedienst du:** den Regler für die Spannung, „Messpunkt setzen“ für jeden Punkt im Diagramm, und das Feld für den
+            Widerstand.
+          en: >-
+            Imagine a resistor lies on your table whose printed value has rubbed off. You want to find out how large it is. For
+            that you measure the current at several voltages and plot the pairs in a diagram.
+
+            **What you see:** the circuit with the unknown resistor “?”, the voltmeter (circle with V) and the ammeter (circle
+            with A), below them their two needles with scales, and an empty diagram with U to the right and I upwards.
+
+            **What you do:** the slider for the voltage, “Record a measuring point” for each point in the diagram, and the field for the
+            resistance.
       - type: vue-component
         component: OhmLabor
         props:
@@ -161,11 +182,14 @@ blocks:
               de: Messpunkt setzen
               en: Record a measuring point
             points:
-              de: "{n} Messpunkte gesetzt"
-              en: "{n} measuring points recorded"
+              de: "Messpunkte gesetzt: {n}"
+              en: "Measuring points recorded: {n}"
             resistance:
               de: "Der Widerstand ist (in Ω):"
               en: "The resistance is (in Ω):"
+            needles:
+              de: Das Voltmeter zeigt {u}, das Amperemeter {i}. Seine Skala geht von 0 bis {imax}, ein Strich sind {istep}.
+              en: The voltmeter shows {u}, the ammeter {i}. Its scale runs from 0 to {imax}, one mark is {istep}.
             hint:
               de: Stelle verschiedene Spannungen ein und setze jeweils einen Messpunkt. Die Punkte zeigen dir, wie der
                 Strom von der Spannung abhängt.
