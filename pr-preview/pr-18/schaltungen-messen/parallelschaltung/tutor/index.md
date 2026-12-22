@@ -70,6 +70,8 @@ Ein Widerstand mit 20 Ω und einer mit 30 Ω liegen parallel an 12 V. Zweig 1: $
 
 ### Übung
 
+Wie auf der Seite Reihenschaltung mit Messgeräten sagst du zuerst voraus, was das Messgerät zeigt. Nur eine richtige Vorhersage schaltet den Strom ein, dann bestätigt der Zeiger deine Zahl.
+
 - Aufgabe `schaltung-vorhersage` (unten)
 
 - Aufgabe `pr-gesamtstrom` (unten)
