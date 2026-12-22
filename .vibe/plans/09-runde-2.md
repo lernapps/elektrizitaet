@@ -184,8 +184,9 @@ jede Übung, die ein fremder Laie ohne die Seite löst, werden schwerer.
       as it says. Commit.
 - [x] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
       says.
-- [ ] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
+- [x] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
       and wait for the yes.
+      Creator: Folge-Issue #109 angelegt; PR #108 geht dem Owner zur Entscheidung vor; nicht mergen, Arbeit beenden. (Orchestrator)
 - [ ] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
       `main`, the run of `Pages` watched to its end.
 - [ ] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
