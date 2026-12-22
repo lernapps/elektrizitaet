@@ -50,22 +50,22 @@ Eine Batterie hält die Richtung des Stroms, die Steckdose wechselt sie ständig
 
 ### Die Idee
 
-In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt seine Richtung ständig, 100-mal in jeder Sekunde: 50-mal hin und 50-mal zurück. Im Wasserbild: Eine Pumpe schiebt das Wasser immer in eine Richtung, eine Kolbenpumpe schiebt es vor und zurück. Das Bild hat Grenzen.
+In der Taschenlampe fließt der Strom immer in dieselbe Richtung. An der Steckdose ist es anders: Der Strom wechselt seine Richtung ständig, 100-mal in jeder Sekunde: 50-mal hin und 50-mal zurück. Im Wasserbild: Eine Pumpe schiebt das Wasser immer in eine Richtung, ein Kolben ohne Ventile schiebt es hin und her. Das Bild hat Grenzen.
 
 ### Ausprobieren
 
-Stell dir vor, du fährst Fahrrad, und an deinem Dynamo hängen zwei LEDs, die verkehrt herum zueinander eingebaut sind. Fährst du ganz langsam, blinken sie abwechselnd. Mit einer Batterie leuchtet dagegen immer nur eine. Woran liegt das? Hier ersetzt eine langsame Wechselspannungsquelle den Dynamo.
+Stell dir vor, an deinem Fahrraddynamo sind zwei LEDs angeschlossen, die verkehrt herum zueinander eingebaut sind. Beide leuchten, aber jede flackert, viel zu schnell fürs Auge. An einer Batterie leuchtet dagegen immer nur eine. Woran liegt das? Hier ersetzt eine sehr langsame Wechselspannungsquelle den Dynamo, damit du jeden Wechsel siehst.
 
 **Das siehst du:** oben den Stromkreis mit der Quelle links (die Batterie mit + oder die Wechselspannungsquelle: ein Kreis mit einer Welle darin) und LED 1 und LED 2, Punkte mit Pfeilspitzen für den Strom, darunter ein Messgerät mit Zeiger und Skala für die Spannung, ganz unten die Kurve der Spannung über der Zeit.
 **Das bedienst du:** die Knöpfe für die Quelle, „Batterie umdrehen“, bei der Wechselspannungsquelle den Regler für die Frequenz, und „Anhalten“.
 
-Die zwei LEDs zeigen die Stromrichtung: Jede lässt den Strom nur in Richtung ihres Dreiecks durch. Der Strom verlässt die Quelle am Pluspol (bei der Batterie die lange dünne Platte) und läuft durch die Teile zum Minuspol, siehe Spannungsquellen. Wähle die Batterie und dreh sie um. Wähle dann die Wechselspannungsquelle und stelle ihre Frequenz ein: wie viele Schwingungen sie in jeder Sekunde macht, in Hertz (Hz). Der Zeiger zeigt die Spannung in Volt, seine Null steht in der Mitte. Darunter steht die Kurve der Spannung über der Zeit. Die Linie bei 0 ist die Nulllinie: Über ihr ist die Spannung positiv, unter ihr negativ. Der Regler geht nur bis 1,5 Hz, damit du jede Schwingung siehst. Die Steckdose (50 Schwingungen in jeder Sekunde) wäre zu schnell.
+Die zwei LEDs zeigen die Stromrichtung: Jede lässt den Strom nur in Richtung ihres Dreiecks durch. Der Strom verlässt die Quelle am Pluspol (bei der Batterie die lange dünne Platte) und läuft durch die Teile zum Minuspol (technische Stromrichtung), siehe Spannungsquellen. Wähle die Batterie und dreh sie um. Wähle dann die Wechselspannungsquelle und stelle ihre Frequenz ein: wie viele Schwingungen sie in jeder Sekunde macht, in Hertz (Hz). Der Zeiger zeigt die Spannung in Volt, seine Null steht in der Mitte. Darunter steht die Kurve der Spannung über der Zeit. Die Linie bei 0 ist die Nulllinie: Über ihr ist die Spannung positiv, unter ihr negativ. Der Regler geht nur bis 1,5 Hz, damit du jede Schwingung siehst. Die Steckdose (50 Schwingungen in jeder Sekunde) wäre zu schnell.
 
 Interaktiv: Ein Stromkreis mit einer Quelle und zwei LEDs mit entgegengesetzten Dreiecken, ein Zeigerinstrument für die Spannung mit der Null in der Mitte und eine Kurve der Spannung über der Zeit. Mit der Batterie bleibt die Spannung auf einer Seite der Nulllinie: Eine LED leuchtet immer, die andere bleibt dunkel, der Zeiger steht still, die Kurve ist eine waagerechte Linie. Dreht man die Batterie um, tauschen die LEDs ihre Rollen. Mit der Wechselspannungsquelle schwingt die Spannung über und unter die Nulllinie: Die LEDs leuchten abwechselnd, der Zeiger pendelt, die Kurve ist eine Welle. Die Frequenz stellt man zwischen 0,25 und 1,5 Hz ein.
 
 ### Das merkst du dir
 
-- **Gleichspannung und Gleichstrom**: Bei Gleichspannung behält der Strom seine Richtung. Die Spannung darf dabei schwanken oder langsam sinken, wie bei einer Batterie, die leer wird, solange sie nicht die Seite der Nulllinie wechselt. Schwankt sie immer auf einer Seite, heißt sie pulsierende Gleichspannung.
+- **Gleichspannung und Gleichstrom**: Bei Gleichspannung behält der Strom seine Richtung. Die Spannung darf dabei schwanken oder langsam sinken, wie bei einer Batterie, die leer wird, solange sie nicht die Seite der Nulllinie wechselt. Schwankt sie, bleibt aber auf einer Seite, heißt sie pulsierende Gleichspannung.
 
 - **Wechselspannung und Wechselstrom**: Bei Wechselspannung wechselt die Spannung immer wieder ihre Seite der Nulllinie, und der Strom wechselt mit ihr die Richtung. Die Kurve kann eine Welle sein oder ein Rechteck, das zwischen oben und unten springt. Eine Spannung, die immer unter der Nulllinie bleibt, etwa bei einer umgedrehten Batterie, ist dagegen Gleichspannung mit der anderen Richtung.
 
@@ -393,7 +393,7 @@ Nr. | f | t | Lösung | F1 | F2 | F3
 
 ### Aufgabe gw-frequenz
 
-- Aufgabe: „Zwei LEDs mit entgegengesetzten Dreiecken hängen an einer Wechselspannungsquelle. In {t} Sekunden wechselt der Strom genau {n}-mal seine Richtung. Welche Frequenz hat die Quelle?“
+- Aufgabe: „Zwei LEDs mit entgegengesetzten Dreiecken sind an eine Wechselspannungsquelle angeschlossen. In {t} Sekunden wechselt der Strom genau {n}-mal seine Richtung. Welche Frequenz hat die Quelle?“
 - Antwortformat: eine Zahl eintippen (Hz)
 - Tipp der App: „Wie viele Schwingungen sind {n} Richtungswechsel, und wie viele davon fallen auf eine Sekunde?“
 - Lösungsweg:

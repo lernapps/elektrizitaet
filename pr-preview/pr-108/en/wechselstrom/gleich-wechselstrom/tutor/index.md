@@ -50,11 +50,11 @@ A battery keeps the direction of the current, the socket changes it all the time
 
 ### The idea
 
-In a torch the current always flows in the same direction. At the socket it is different: the current changes its direction all the time, 100 times every second: 50 times there and 50 times back. In the water model: a pump always pushes the water one way, a piston pump pushes it forward and back. The picture has limits.
+In a torch the current always flows in the same direction. At the socket it is different: the current changes its direction all the time, 100 times every second: 50 times there and 50 times back. In the water model: a pump always pushes the water one way, a piston without valves pushes it back and forth. The picture has limits.
 
 ### Try it
 
-Imagine you are riding a bike, and two LEDs hang on your dynamo, fitted the opposite way round to each other. If you ride very slowly, they blink in turn. With a battery, only one of them lights all the time. Why? Here a slow alternating-voltage source stands in for the dynamo.
+Imagine two LEDs are connected to your bicycle dynamo, fitted the opposite way round to each other. Both light, but each one flickers, far too fast for the eye. On a battery, only one of them lights. Why? Here a very slow alternating-voltage source stands in for the dynamo, so that you see every change.
 
 **What you see:** at the top the circuit with the source on the left (the battery with + or the alternating-voltage source: a circle with a wave in it) and LED 1 and LED 2, dots with arrowheads for the current, below it a meter with a needle and a scale for the voltage, at the bottom the curve of the voltage over time.
 **What you do:** the buttons for the source, “Turn the battery around”, the frequency slider of the alternating-voltage source, and “Pause”.
@@ -65,7 +65,7 @@ Interactive: A circuit with a source and two LEDs with opposite triangles, a poi
 
 ### What to remember
 
-- **Direct voltage and direct current**: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies always on one side, it is called pulsating direct voltage.
+- **Direct voltage and direct current**: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies but stays on one side, it is called pulsating direct voltage.
 
 - **Alternating voltage and alternating current**: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it. The curve can be a wave or a rectangle that jumps between top and bottom. A voltage that always stays below the zero line, as with a battery turned around, is direct voltage in the other direction.
 
@@ -87,7 +87,7 @@ A phone charger turns the alternating voltage of the socket into a small direct 
 
 **Remember: Safety**
 
-The socket gives alternating voltage of 230 V and 50 Hz. That can kill. You never experiment with it. You do experiments with alternating voltage only with your teacher and with a power supply from the physics room set to a small alternating voltage.
+The socket gives alternating voltage of 230 V and 50 Hz. That can kill. Never experiment with it. You do experiments with alternating voltage only with your teacher and with a power supply from the physics room set to a small alternating voltage.
 
 ### Example
 
@@ -137,19 +137,19 @@ In the next exercise you see only the curve of an alternating-voltage source, re
 
 ```
 No. | Quelle (hidden) | LED1 (hidden) | LED2 (hidden) | Solution | F1
-1 | The source is a battery, its long thin plate is at the top. | up | down | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
-2 | The source is a battery, its long thin plate is at the top. | down | up | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
-3 | The source is a battery, its long thin plate is at the top. | down | down | LED 1 lights all the time, LED 2 lights all the time | –
-4 | The source is a battery, its long thin plate is at the bottom. | down | up | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
-5 | The source is a battery, its long thin plate is at the top. | up | up | LED 1 stays dark, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+1 | The source is a battery, its longer thin line is at the top. | up | down | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
+2 | The source is a battery, its longer thin line is at the top. | down | up | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+3 | The source is a battery, its longer thin line is at the top. | down | down | LED 1 lights all the time, LED 2 lights all the time | –
+4 | The source is a battery, its longer thin line is at the bottom. | down | up | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
+5 | The source is a battery, its longer thin line is at the top. | up | up | LED 1 stays dark, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
 6 | The source is an alternating voltage source of 1 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 7 | The source is an alternating voltage source of 1 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 8 | The source is an alternating voltage source of 1.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-9 | The source is a battery, its long thin plate is at the bottom. | up | down | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
-10 | The source is a battery, its long thin plate is at the bottom. | up | up | LED 1 lights all the time, LED 2 lights all the time | –
+9 | The source is a battery, its longer thin line is at the bottom. | up | down | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+10 | The source is a battery, its longer thin line is at the bottom. | up | up | LED 1 lights all the time, LED 2 lights all the time | –
 11 | The source is an alternating voltage source of 1.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 12 | The source is an alternating voltage source of 0.5 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-13 | The source is a battery, its long thin plate is at the bottom. | down | down | LED 1 stays dark, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+13 | The source is a battery, its longer thin line is at the bottom. | down | down | LED 1 stays dark, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
 14 | The source is an alternating voltage source of 1 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 15 | The source is an alternating voltage source of 1.5 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 16 | The source is an alternating voltage source of 1 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
@@ -394,13 +394,13 @@ No. | f | t | Solution | F1 | F2 | F3
 
 ### Exercise gw-frequenz
 
-- Task: „Two LEDs with opposite triangles hang on an alternating-voltage source. In {t} seconds the current changes direction exactly {n} times. What is the frequency of the source?“
+- Task: „Two LEDs with opposite triangles are connected to an alternating-voltage source. In {t} seconds the current changes direction exactly {n} times. What is the frequency of the source?“
 - Answer format: type a number (Hz)
 - The app's hint: „How many cycles are {n} changes of direction, and how many of them fall into one second?“
 - Steps of the solution:
   - Cycles: ${n} : 2$. Per second: $\frac{{n}}{2 \cdot {t}} = {answer}$, that is {answer} Hz.
 - Typical mistakes and what the app says:
-  - F1: „That is the changes of direction in one second. In every cycle the current changes direction twice.“
+  - F1: „Those are the changes of direction in one second. In every cycle the current changes direction twice.“
   - F2: „That is the cycles of the whole time. The frequency counts the cycles in one second.“
 - Link to number n: `../?gw-frequenz=n&via=tutor#gw-frequenz`
 - Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there. `{answer}` is the solution.
