@@ -70,6 +70,8 @@ A resistor of 20 Ω and one of 30 Ω are connected in parallel on 12 V. Branch 1
 
 ### Practice
 
+As on the page Series circuit with meters you first predict what the meter shows. Only a right prediction switches the current on; then the needle confirms your number.
+
 - Exercise `schaltung-vorhersage` (below)
 
 - Exercise `pr-gesamtstrom` (below)

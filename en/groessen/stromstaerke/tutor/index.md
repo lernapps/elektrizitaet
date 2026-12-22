@@ -76,6 +76,10 @@ The ammeter shows 0.25 A. That is 0.25 · 1000 = 250 mA. So a bulb with 250 mA n
 
 ### Practice
 
+Imagine you want to know how much water flows through a pipe. You fit a water meter into the pipe: all the water has to pass through it, and its needle shows how much flows every second. In the same way you build an ammeter into the circuit.
+**What you see:** a circuit diagram with a battery (+ and its voltage), a resistor and three dashed places for the ammeter. Built in, it is a circle with A. Below it its needle with a scale in amperes appears: you read the value off the needle; there is no number. When current flows, dots with arrowheads run through the wires.
+**What you do:** tap a place to build the ammeter in, choose the resistor and switch the power on.
+
 - Exercise `strom-messen` (below)
 
 - Exercise `sa-einbau` (below)

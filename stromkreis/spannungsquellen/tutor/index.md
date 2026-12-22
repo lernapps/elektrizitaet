@@ -50,11 +50,14 @@ Batterie, Netzgerät und Solarmodul treiben den Strom an. Der Strom fließt vom 
 
 ### Die Idee
 
-Die Lampe in der Taschenlampe leuchtet. Aber was treibt den Strom an? Das tut eine **Spannungsquelle**. Sie ist wie die Pumpe im Wasserkreislauf: Die Pumpe schiebt das Wasser durch die Rohre, die Quelle schiebt den Strom durch die Kabel. Das Bild hilft, hat aber Grenzen. Jede Quelle hat zwei Anschlüsse, die **Pole**.
+Die Lampe in der Taschenlampe leuchtet. Aber was treibt den Strom an? Das tut eine **Spannungsquelle**. Sie ist wie die Pumpe in einem Zimmerbrunnen: Die Pumpe schiebt das Wasser im Kreis durch die Rohre, die Quelle schiebt den Strom durch die Kabel. Das Bild hilft, hat aber Grenzen: Strom ist kein Wasser, und Kabel sind nicht hohl. Jede Quelle hat zwei Anschlüsse, die **Pole**.
 
 ### Ausprobieren
 
-Wähle eine Quelle und dreh sie um. Was machen die Lampe und die LED (eine kleine Leuchtdiode)? Hier ist die Quelle ein Kasten. Ihr Schaltzeichen siehst du bei „Das merkst du dir“.
+Stell dir vor, im Physikraum liegen drei Quellen auf dem Tisch: eine Batterie, ein Netzgerät und ein Solarmodul. Du schließt jede nacheinander an eine kleine Lampe und eine LED (eine kleine Leuchtdiode) an. Dann drehst du die Quelle um, sodass ihre Pole die Plätze tauschen. Was machen die Lampe und die LED?
+
+**Das siehst du:** links die Quelle als Kasten mit + und −, rechts die Lampe (Kreis mit Kreuz) und die LED. Die LED ist als Dreieck mit Strich gezeichnet: Sie lässt den Strom nur in Richtung der Dreiecksspitze durch. Punkte mit Pfeilspitzen laufen durch die Leitungen und zeigen, wie der Strom fließt. Unter dem Bild steht, wie hell Lampe und LED leuchten. Das Schaltzeichen der Quelle siehst du bei „Das merkst du dir“.
+**Das bedienst du:** Oben wählst du die Quelle, mit „Quelle umdrehen“ tauschst du die Pole. Beim Netzgerät stellst du die Spannung ein, beim Solarmodul schaltest du das Licht an und aus. „Anhalten“ hält die Punkte an.
 
 Interaktiv: Ein Stromkreis mit einer Quelle links, einer Lampe und einer LED. Du wählst die Batterie (4,5 V), das Netzgerät (3, 4,5 oder 6 V) oder das Solarmodul (6 V mit Licht, sonst 0 V) und drehst die Quelle um. Der Strom fließt vom Pluspol durch Lampe und LED zum Minuspol. Die Lampe leuchtet in jeder Lage. Die LED leuchtet nur, wenn der Pluspol oben ist, weil ihr Dreieck nach unten zeigt. Mit mehr Spannung leuchtet die Lampe heller.
 
@@ -70,6 +73,10 @@ Interaktiv: Ein Stromkreis mit einer Quelle links, einer Lampe und einer LED. Du
 
 Bild: Links das Schaltzeichen einer Batterie mit einer langen dünnen Platte und einer kurzen dicken Platte, rechts das Schaltzeichen einer LED, ein Dreieck mit einem Strich an der Spitze und zwei kleinen Lichtpfeilen. Bildunterschrift: Beschriftung: 1 lange dünne Platte, der Pluspol. 2 kurze dicke Platte, der Minuspol. 3 Dreieck der LED: In diese Richtung lässt sie den Strom durch.
 
+**Merke: Zwei LEDs auf einem Weg**
+
+Führen mehrere Wege nebeneinander von der oberen zur unteren Leitung, sucht sich der Strom jeden Weg, der ihn durchlässt. Liegen auf einem Weg zwei LEDs übereinander, muss der Strom durch beide hindurch. Zeigt eine davon gegen den Strom, sperrt sie den ganzen Weg: Dann bleiben beide dunkel, auch die richtig herum eingebaute.
+
 Drei Spannungsquellen und wofür sie sich eignen:
 - Quelle | Was sie tut und wofür sie sich eignet
 - Batterie | Wandelt gespeicherte chemische Energie in elektrische um, bis sie leer ist. Für Geräte zum Mitnehmen. Ein Akku lässt sich wieder aufladen.
@@ -80,7 +87,7 @@ Jede Quelle hat eine **Spannung** in Volt (V), zum Beispiel 4,5 V. Je größer s
 
 **Merke: Batterien hintereinander**
 
-Hintereinander zählst du so: Addiere die Spannungen aller Batterien, deren lange dünne Platte rechts liegt. Addiere ebenso die mit der Platte links. Ziehe die kleinere Summe von der größeren ab.
+Hintereinander zählst du so: Addiere die Spannungen aller Batterien, deren lange dünne Platte rechts liegt. Addiere ebenso die mit der Platte links. Ziehe die kleinere Summe von der größeren ab. Drehst du eine Batterie um, wechselt ihre Platte die Seite: Ihre Spannung fällt aus der einen Summe heraus und kommt zur anderen dazu. Rechne danach neu.
 
 **Merke: Sicherheit**
 
@@ -90,11 +97,17 @@ Auch die Steckdose ist eine Spannungsquelle, aber mit 230 V lebensgefährlich. E
 
 **Beispiel: Die Taschenlampe**
 
-In einer Taschenlampe liegen zwei Mignonzellen (AA-Batterien) zu je 1,5 V hintereinander, beide mit der langen Platte rechts: 1,5 V + 1,5 V = 3 V. Legst du eine Zelle falsch herum ein, liegt ihre Platte links: 1,5 V − 1,5 V = 0 V, und die Glühlampe bleibt dunkel. Mit 4,5 V und 3 V rechts und 1,5 V links: 7,5 V − 1,5 V = 6 V.
+In einer Taschenlampe liegen zwei Mignonzellen (AA-Batterien) zu je 1,5 V hintereinander, beide mit der langen Platte rechts: 1,5 V + 1,5 V = 3 V. Legst du eine Zelle falsch herum ein, liegt ihre Platte links: 1,5 V − 1,5 V = 0 V, und die Glühlampe bleibt dunkel. Mit 4,5 V und 3 V rechts und 1,5 V links: 7,5 V − 1,5 V = 6 V. Drehst du dort die 3-V-Batterie um, liegt ihre Platte links: rechts 4,5 V, links 3 V + 1,5 V = 4,5 V, also 4,5 V − 4,5 V = 0 V.
 
 ### Übung
 
+Stell dir vor, deine Lehrerin zeichnet einen Schaltplan an die Tafel. Bevor jemand den Strom einschaltet, sollst du vorhersagen, welche LEDs leuchten werden.
+**Das siehst du:** den Schaltplan mit dem Schaltzeichen der Quelle links (das + steht an der langen dünnen Platte) und drei Wegen mit vier LEDs.
+**Das bedienst du:** Unter dem Bild tippst du bei jeder LED, ob sie leuchtet oder dunkel bleibt, dann „Prüfen“. Stimmt alles, laufen die Punkte mit Pfeilspitzen, und die LEDs leuchten.
+
 - Aufgabe `quellen-aufgabe` (unten)
+
+In der nächsten Aufgabe liegen vier Batterien hintereinander. Über jeder steht ihre Spannung, das + steht an der langen dünnen Platte, darunter ihre Nummer. Du wählst die Batterie, die du umdrehen würdest.
 
 - Aufgabe `quellen-aufgabe-2` (unten)
 
@@ -110,157 +123,200 @@ In einer Taschenlampe liegen zwei Mignonzellen (AA-Batterien) zu je 1,5 V hinter
 
 ### Aufgabe quellen-aufgabe
 
-- Was zu tun ist: Zwei Arten von Aufgaben zu Spannungsquellen. Bei „led“ sieht das Kind eine Quelle und vier LEDs und sagt, welche leuchten. Bei „kette“ sieht es zwei oder drei Zellen hintereinander und wählt die Spannung zwischen den freien Enden.
+- Was zu tun ist: Aufgaben zu Spannungsquellen. „zweig“: Das Kind sieht eine Quelle und drei Wege mit vier LEDs, auf einem Weg zwei LEDs übereinander, und sagt, welche leuchten. „ziel“: Es sieht vier Batterien hintereinander und wählt die Batterie, nach deren Umdrehen die verlangte Spannung zwischen den freien Enden liegt. (Ältere Arten: „led“ mit vier einzelnen LEDs, „kette“ mit der Spannung einer Reihe.)
 - Aufgabe: „Die Quelle treibt den Strom an. Welche LEDs leuchten?“
-- Antwortformat: led: je LED ein Knopf („leuchtet“ oder „bleibt dunkel“). kette: eine Spannung aus vier Werten wählen. Dann „Prüfen“ unter der Zeichnung.
-- Was als richtig zählt: led: Es leuchten die LEDs, deren Dreieck in die technische Stromrichtung zeigt, vom Pluspol (lange dünne Platte) durch das Teil zum Minuspol. kette: Zellen in gleicher Lage addieren sich, eine umgedrehte Zelle zieht ihre Spannung ab.
+- Antwortformat: zweig und led: je LED ein Knopf („leuchtet“ oder „bleibt dunkel“). ziel: eine der vier Batterien wählen. kette: eine Spannung aus vier Werten wählen. Dann „Prüfen“ unter der Zeichnung.
+- Was als richtig zählt: Der Strom fließt außerhalb der Quelle vom Pluspol (lange dünne Platte) durch die Teile zum Minuspol. Eine LED lässt ihn nur in Richtung ihres Dreiecks durch; zwei LEDs auf einem Weg leuchten nur, wenn beide so zeigen. Batterien hintereinander: Summe der Platten rechts, Summe der Platten links, die kleinere von der größeren abziehen; eine umgedrehte Batterie wechselt die Seite.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: led: Alle LEDs leuchten lassen. Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch.
-  - F2: led: Die Stromrichtung vertauscht (vom Minuspol zum Pluspol gedacht): genau die falschen LEDs leuchten.
-  - F3: kette: Alle Spannungen addiert und die Lage der Zellen nicht beachtet.
-  - F4: kette: Eine Zelle in der falschen Lage gezählt (addiert statt abgezogen oder umgekehrt).
+  - F1: Alle LEDs leuchten lassen. Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch.
+  - F2: Die Stromrichtung vertauscht (vom Minuspol zum Pluspol gedacht): genau die falschen LEDs leuchten.
+  - F3: zweig: Jede LED für sich beurteilt. Liegen zwei LEDs auf einem Weg und zeigt eine gegen den Strom, bleiben beide dunkel.
+  - F4: kette: Alle Spannungen addiert und die Lage der Batterien nicht beachtet.
+  - F5: kette: Eine Batterie in der falschen Lage gezählt (addiert statt abgezogen oder umgekehrt).
+  - F6: ziel: Die Batterie gewählt, deren Spannung der verlangte Unterschied ist. Beim Umdrehen wechselt sie die Seite: Sie fällt auf der einen Seite weg und kommt auf der anderen dazu.
 - Link zu Nummer n: `../?quellen-aufgabe=n&via=tutor#quellen-aufgabe`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
-Nr. | Pluspol (verdeckt) | LED1 (verdeckt) | LED2 (verdeckt) | LED3 (verdeckt) | LED4 (verdeckt) | Lösung | F1 | F2
-1 | unten | nach unten | nach oben | nach oben | nach oben | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1
-2 | unten | nach unten | nach unten | nach oben | nach oben | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2
-3 | unten | nach unten | nach unten | nach unten | nach oben | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3
-4 | unten | nach oben | nach unten | nach oben | nach unten | LED 1, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 4
-5 | unten | nach unten | nach oben | nach unten | nach oben | LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3
-6 | oben | nach unten | nach oben | nach oben | nach oben | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4
-7 | oben | nach oben | nach unten | nach oben | nach oben | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4
-8 | unten | nach oben | nach oben | nach oben | nach unten | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4
-9 | unten | nach unten | nach oben | nach oben | nach unten | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4
-10 | oben | nach unten | nach oben | nach oben | nach unten | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3
-11 | oben | nach unten | nach unten | nach oben | nach oben | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4
-12 | oben | nach unten | nach oben | nach unten | nach unten | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2
-13 | unten | nach oben | nach unten | nach unten | nach unten | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4
-14 | unten | nach unten | nach oben | nach unten | nach unten | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4
-15 | oben | nach oben | nach oben | nach unten | nach oben | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4
-16 | unten | nach oben | nach unten | nach unten | nach oben | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3
-17 | oben | nach oben | nach unten | nach unten | nach oben | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4
-18 | unten | nach oben | nach oben | nach unten | nach oben | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3
-19 | oben | nach unten | nach unten | nach unten | nach oben | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4
-20 | oben | nach oben | nach oben | nach oben | nach unten | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3
-21 | unten | nach oben | nach oben | nach unten | nach unten | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4
-22 | unten | nach oben | nach unten | nach oben | nach oben | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2
-23 | oben | nach oben | nach oben | nach unten | nach unten | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2
-24 | oben | nach oben | nach unten | nach oben | nach unten | LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3
-25 | unten | nach unten | nach unten | nach oben | nach unten | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4
-26 | oben | nach oben | nach unten | nach unten | nach unten | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1
-27 | oben | nach unten | nach unten | nach oben | nach unten | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3
-28 | oben | nach unten | nach oben | nach unten | nach oben | LED 1, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 4
+Nr. | Pluspol (verdeckt) | LED1 (verdeckt) | LED2 (verdeckt) | LED3 (verdeckt) | LED4 (verdeckt) | Weg (verdeckt) | Lösung | F1 | F2 | F3
+1 | oben | nach unten | nach oben | nach oben | nach unten | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 1, LED 4
+2 | unten | nach unten | nach oben | nach oben | nach oben | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 2, LED 3, LED 4
+3 | oben | nach oben | nach unten | nach unten | nach oben | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 2, LED 3
+4 | unten | nach unten | nach unten | nach oben | nach oben | 3 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | –
+5 | unten | nach unten | nach oben | nach unten | nach oben | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 4
+6 | unten | nach oben | nach unten | nach oben | nach unten | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 1, LED 3
+7 | oben | nach unten | nach oben | nach unten | nach oben | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+8 | unten | nach oben | nach oben | nach oben | nach unten | 1 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+9 | oben | nach unten | nach oben | nach oben | nach unten | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 4
+10 | oben | nach unten | nach unten | nach oben | nach oben | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 2
+11 | unten | nach oben | nach unten | nach oben | nach unten | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+12 | unten | nach oben | nach oben | nach unten | nach oben | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 2, LED 4
+13 | oben | nach oben | nach unten | nach unten | nach oben | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 3
+14 | oben | nach unten | nach unten | nach unten | nach oben | 2 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+15 | unten | nach unten | nach unten | nach oben | nach oben | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 3, LED 4
+16 | unten | nach oben | nach unten | nach unten | nach oben | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 1, LED 4
+17 | oben | nach oben | nach unten | nach oben | nach unten | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+18 | oben | nach oben | nach unten | nach unten | nach unten | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 2, LED 3, LED 4
+19 | oben | nach unten | nach unten | nach oben | nach unten | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 4
+20 | unten | nach unten | nach unten | nach unten | nach oben | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | –
+21 | unten | nach oben | nach unten | nach oben | nach oben | 3 | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2 | –
+22 | oben | nach oben | nach unten | nach oben | nach unten | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+23 | oben | nach unten | nach oben | nach unten | nach oben | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 1, LED 3
+24 | oben | nach unten | nach oben | nach unten | nach oben | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+25 | unten | nach oben | nach unten | nach unten | nach oben | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 4
+26 | oben | nach oben | nach oben | nach unten | nach unten | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 3, LED 4
+27 | unten | nach unten | nach oben | nach unten | nach unten | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | –
+28 | unten | nach unten | nach oben | nach oben | nach unten | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 3
+29 | unten | nach unten | nach oben | nach oben | nach oben | 2 | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1 | –
+30 | unten | nach oben | nach oben | nach oben | nach unten | 2 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+31 | unten | nach unten | nach oben | nach oben | nach unten | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 2, LED 3
+32 | unten | nach oben | nach oben | nach unten | nach oben | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 4
+33 | oben | nach unten | nach oben | nach unten | nach unten | 3 | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2 | –
+34 | oben | nach unten | nach oben | nach unten | nach unten | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 3, LED 4
+35 | oben | nach oben | nach unten | nach unten | nach oben | 2 | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4 | –
+36 | unten | nach unten | nach oben | nach unten | nach oben | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+37 | unten | nach oben | nach unten | nach oben | nach unten | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+38 | unten | nach oben | nach unten | nach unten | nach oben | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | –
+39 | unten | nach oben | nach unten | nach oben | nach oben | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 3, LED 4
+40 | oben | nach oben | nach oben | nach unten | nach unten | 3 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | –
+41 | oben | nach unten | nach oben | nach oben | nach oben | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+42 | unten | nach oben | nach oben | nach unten | nach unten | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 2
+43 | oben | nach oben | nach unten | nach oben | nach unten | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 4
+44 | unten | nach oben | nach oben | nach unten | nach unten | 1 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | –
+45 | oben | nach unten | nach oben | nach unten | nach unten | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 1, LED 3, LED 4
+46 | unten | nach unten | nach unten | nach oben | nach unten | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | –
+47 | unten | nach oben | nach unten | nach unten | nach unten | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+48 | unten | nach oben | nach unten | nach unten | nach unten | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+49 | unten | nach unten | nach oben | nach unten | nach oben | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+50 | oben | nach oben | nach unten | nach unten | nach unten | 3 | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1 | –
+51 | oben | nach oben | nach unten | nach oben | nach oben | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | –
+52 | oben | nach oben | nach oben | nach unten | nach oben | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | –
+53 | oben | nach unten | nach unten | nach unten | nach oben | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 3
+54 | unten | nach oben | nach unten | nach oben | nach oben | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 1, LED 3, LED 4
+55 | oben | nach unten | nach unten | nach oben | nach unten | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 2, LED 4
+56 | oben | nach unten | nach unten | nach oben | nach oben | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | –
+57 | unten | nach unten | nach oben | nach oben | nach unten | 2 | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4 | –
+58 | oben | nach oben | nach oben | nach oben | nach unten | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | –
+59 | unten | nach oben | nach oben | nach unten | nach oben | 1 | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3 | –
+60 | oben | nach oben | nach oben | nach unten | nach unten | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | –
+61 | oben | nach unten | nach unten | nach unten | nach oben | 1 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+62 | oben | nach unten | nach oben | nach oben | nach unten | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | –
+63 | unten | nach oben | nach oben | nach oben | nach unten | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 3
+64 | oben | nach unten | nach unten | nach oben | nach unten | 1 | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3 | –
+65 | oben | nach unten | nach oben | nach oben | nach oben | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+66 | unten | nach unten | nach oben | nach oben | nach oben | 3 | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1 | –
+67 | unten | nach oben | nach oben | nach unten | nach unten | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | –
 ```
 
 ### Aufgabe quellen-aufgabe-2
 
-- Was zu tun ist: Zwei Arten von Aufgaben zu Spannungsquellen. Bei „led“ sieht das Kind eine Quelle und vier LEDs und sagt, welche leuchten. Bei „kette“ sieht es zwei oder drei Zellen hintereinander und wählt die Spannung zwischen den freien Enden.
-- Aufgabe: „Mehrere Batterien liegen hintereinander. Welche Spannung liegt zwischen den beiden freien Enden außen?“
-- Antwortformat: led: je LED ein Knopf („leuchtet“ oder „bleibt dunkel“). kette: eine Spannung aus vier Werten wählen. Dann „Prüfen“ unter der Zeichnung.
-- Was als richtig zählt: led: Es leuchten die LEDs, deren Dreieck in die technische Stromrichtung zeigt, vom Pluspol (lange dünne Platte) durch das Teil zum Minuspol. kette: Zellen in gleicher Lage addieren sich, eine umgedrehte Zelle zieht ihre Spannung ab.
+- Was zu tun ist: Aufgaben zu Spannungsquellen. „zweig“: Das Kind sieht eine Quelle und drei Wege mit vier LEDs, auf einem Weg zwei LEDs übereinander, und sagt, welche leuchten. „ziel“: Es sieht vier Batterien hintereinander und wählt die Batterie, nach deren Umdrehen die verlangte Spannung zwischen den freien Enden liegt. (Ältere Arten: „led“ mit vier einzelnen LEDs, „kette“ mit der Spannung einer Reihe.)
+- Aufgabe: „Drehe genau eine Batterie um, sodass zwischen den beiden freien Enden außen {T} V liegen.“
+- Antwortformat: zweig und led: je LED ein Knopf („leuchtet“ oder „bleibt dunkel“). ziel: eine der vier Batterien wählen. kette: eine Spannung aus vier Werten wählen. Dann „Prüfen“ unter der Zeichnung.
+- Was als richtig zählt: Der Strom fließt außerhalb der Quelle vom Pluspol (lange dünne Platte) durch die Teile zum Minuspol. Eine LED lässt ihn nur in Richtung ihres Dreiecks durch; zwei LEDs auf einem Weg leuchten nur, wenn beide so zeigen. Batterien hintereinander: Summe der Platten rechts, Summe der Platten links, die kleinere von der größeren abziehen; eine umgedrehte Batterie wechselt die Seite.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: led: Alle LEDs leuchten lassen. Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch.
-  - F2: led: Die Stromrichtung vertauscht (vom Minuspol zum Pluspol gedacht): genau die falschen LEDs leuchten.
-  - F3: kette: Alle Spannungen addiert und die Lage der Zellen nicht beachtet.
-  - F4: kette: Eine Zelle in der falschen Lage gezählt (addiert statt abgezogen oder umgekehrt).
+  - F1: Alle LEDs leuchten lassen. Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch.
+  - F2: Die Stromrichtung vertauscht (vom Minuspol zum Pluspol gedacht): genau die falschen LEDs leuchten.
+  - F3: zweig: Jede LED für sich beurteilt. Liegen zwei LEDs auf einem Weg und zeigt eine gegen den Strom, bleiben beide dunkel.
+  - F4: kette: Alle Spannungen addiert und die Lage der Batterien nicht beachtet.
+  - F5: kette: Eine Batterie in der falschen Lage gezählt (addiert statt abgezogen oder umgekehrt).
+  - F6: ziel: Die Batterie gewählt, deren Spannung der verlangte Unterschied ist. Beim Umdrehen wechselt sie die Seite: Sie fällt auf der einen Seite weg und kommt auf der anderen dazu.
 - Link zu Nummer n: `../?quellen-aufgabe-2=n&via=tutor#quellen-aufgabe-2`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
-Nr. | Zelle1 (verdeckt) | Zelle2 (verdeckt) | Zelle3 (verdeckt) | Lösung | F3
-1 | 3 V, rechts | 3 V, links | - | 0 V | 6 V
-2 | 1.5 V, rechts | 3 V, links | 3 V, rechts | 1,5 V | 7,5 V
-3 | 1.5 V, rechts | 1.5 V, links | 3 V, rechts | 3 V | 6 V
-4 | 3 V, links | 4.5 V, rechts | 4.5 V, links | 3 V | 12 V
-5 | 4.5 V, rechts | 3 V, rechts | 3 V, links | 4,5 V | 10,5 V
-6 | 1.5 V, links | 4.5 V, rechts | - | 3 V | 6 V
-7 | 3 V, rechts | 3 V, links | - | 0 V | 6 V
-8 | 3 V, rechts | 4.5 V, links | - | 1,5 V | 7,5 V
-9 | 4.5 V, rechts | 4.5 V, links | - | 0 V | 9 V
-10 | 4.5 V, links | 4.5 V, rechts | - | 0 V | 9 V
-11 | 1.5 V, links | 3 V, rechts | - | 1,5 V | 4,5 V
-12 | 1.5 V, links | 4.5 V, rechts | - | 3 V | 6 V
-13 | 1.5 V, rechts | 3 V, links | - | 1,5 V | 4,5 V
-14 | 3 V, links | 3 V, rechts | - | 0 V | 6 V
-15 | 3 V, rechts | 4.5 V, links | - | 1,5 V | 7,5 V
-16 | 1.5 V, links | 3 V, rechts | - | 1,5 V | 4,5 V
-17 | 1.5 V, links | 1.5 V, rechts | 4.5 V, rechts | 4,5 V | 7,5 V
-18 | 4.5 V, rechts | 1.5 V, links | - | 3 V | 6 V
-19 | 1.5 V, rechts | 4.5 V, links | - | 3 V | 6 V
-20 | 3 V, links | 1.5 V, rechts | 1.5 V, links | 3 V | 6 V
-21 | 4.5 V, rechts | 3 V, links | 1.5 V, rechts | 3 V | 9 V
-22 | 3 V, links | 4.5 V, rechts | 1.5 V, rechts | 3 V | 9 V
-23 | 1.5 V, links | 1.5 V, rechts | - | 0 V | 3 V
-24 | 4.5 V, rechts | 1.5 V, links | - | 3 V | 6 V
-25 | 4.5 V, links | 4.5 V, rechts | - | 0 V | 9 V
-26 | 3 V, links | 4.5 V, rechts | - | 1,5 V | 7,5 V
-27 | 1.5 V, rechts | 1.5 V, links | - | 0 V | 3 V
-28 | 4.5 V, links | 4.5 V, rechts | - | 0 V | 9 V
-29 | 4.5 V, rechts | 4.5 V, links | - | 0 V | 9 V
-30 | 4.5 V, rechts | 1.5 V, rechts | 3 V, links | 3 V | 9 V
-31 | 4.5 V, links | 1.5 V, rechts | 3 V, rechts | 0 V | 9 V
-32 | 4.5 V, rechts | 4.5 V, links | - | 0 V | 9 V
-33 | 4.5 V, links | 1.5 V, rechts | - | 3 V | 6 V
-34 | 3 V, links | 1.5 V, rechts | 4.5 V, rechts | 3 V | 9 V
-35 | 3 V, links | 4.5 V, rechts | - | 1,5 V | 7,5 V
-36 | 4.5 V, rechts | 1.5 V, links | 4.5 V, links | 1,5 V | 10,5 V
-37 | 1.5 V, links | 3 V, rechts | - | 1,5 V | 4,5 V
-38 | 4.5 V, rechts | 4.5 V, links | 3 V, rechts | 3 V | 12 V
-39 | 1.5 V, rechts | 4.5 V, links | - | 3 V | 6 V
-40 | 3 V, rechts | 1.5 V, links | 1.5 V, rechts | 3 V | 6 V
-41 | 1.5 V, links | 4.5 V, rechts | - | 3 V | 6 V
-42 | 1.5 V, links | 1.5 V, rechts | 4.5 V, rechts | 4,5 V | 7,5 V
-43 | 1.5 V, rechts | 4.5 V, links | 3 V, links | 6 V | 9 V
-44 | 4.5 V, links | 3 V, rechts | - | 1,5 V | 7,5 V
-45 | 3 V, rechts | 4.5 V, links | - | 1,5 V | 7,5 V
-46 | 1.5 V, rechts | 3 V, links | - | 1,5 V | 4,5 V
-47 | 4.5 V, links | 1.5 V, rechts | - | 3 V | 6 V
-48 | 3 V, links | 1.5 V, rechts | - | 1,5 V | 4,5 V
-49 | 4.5 V, links | 3 V, links | 1.5 V, rechts | 6 V | 9 V
-50 | 3 V, rechts | 4.5 V, links | - | 1,5 V | 7,5 V
-51 | 1.5 V, rechts | 4.5 V, links | - | 3 V | 6 V
-52 | 4.5 V, links | 4.5 V, rechts | - | 0 V | 9 V
-53 | 3 V, links | 4.5 V, rechts | 1.5 V, links | 0 V | 9 V
-54 | 4.5 V, links | 4.5 V, rechts | - | 0 V | 9 V
-55 | 3 V, links | 1.5 V, rechts | - | 1,5 V | 4,5 V
-56 | 3 V, links | 4.5 V, rechts | - | 1,5 V | 7,5 V
-57 | 4.5 V, rechts | 3 V, links | - | 1,5 V | 7,5 V
-58 | 1.5 V, rechts | 3 V, links | - | 1,5 V | 4,5 V
-59 | 4.5 V, links | 4.5 V, rechts | - | 0 V | 9 V
-60 | 1.5 V, rechts | 3 V, rechts | 1.5 V, links | 3 V | 6 V
-61 | 1.5 V, links | 3 V, rechts | 1.5 V, rechts | 3 V | 6 V
-62 | 3 V, links | 4.5 V, rechts | - | 1,5 V | 7,5 V
-63 | 3 V, links | 3 V, rechts | 4.5 V, links | 4,5 V | 10,5 V
-64 | 1.5 V, links | 3 V, links | 1.5 V, rechts | 3 V | 6 V
-65 | 4.5 V, links | 4.5 V, rechts | - | 0 V | 9 V
-66 | 1.5 V, rechts | 3 V, links | 4.5 V, rechts | 3 V | 9 V
-67 | 1.5 V, links | 4.5 V, rechts | 1.5 V, rechts | 4,5 V | 7,5 V
+Nr. | Zelle1 (verdeckt) | Zelle2 (verdeckt) | Zelle3 (verdeckt) | Zelle4 (verdeckt) | T | Lösung | F6
+1 | 4.5 V, rechts | 3 V, rechts | 3 V, rechts | 1.5 V, rechts | 3 | Batterie 1 | –
+2 | 1.5 V, links | 3 V, links | 4.5 V, rechts | 3 V, rechts | 9 | Batterie 2 | Batterie 3
+3 | 4.5 V, rechts | 3 V, rechts | 3 V, links | 1.5 V, links | 9 | Batterie 3 | Batterie 1
+4 | 1.5 V, links | 3 V, rechts | 3 V, rechts | 3 V, links | 7,5 | Batterie 4 | Batterie 2
+5 | 4.5 V, links | 1.5 V, links | 3 V, rechts | 4.5 V, links | 4,5 | Batterie 2 | Batterie 3
+6 | 4.5 V, rechts | 4.5 V, rechts | 1.5 V, rechts | 3 V, links | 4,5 | Batterie 3 | Batterie 4
+7 | 4.5 V, links | 4.5 V, links | 1.5 V, rechts | 3 V, rechts | 10,5 | Batterie 4 | Batterie 1
+8 | 1.5 V, links | 3 V, rechts | 4.5 V, links | 4.5 V, links | 4,5 | Batterie 1 | Batterie 2
+9 | 1.5 V, links | 1.5 V, links | 4.5 V, links | 1.5 V, links | 0 | Batterie 3 | –
+10 | 3 V, rechts | 3 V, links | 4.5 V, rechts | 1.5 V, rechts | 0 | Batterie 1 | Batterie 3
+11 | 3 V, links | 3 V, links | 4.5 V, links | 1.5 V, links | 9 | Batterie 4 | Batterie 1
+12 | 1.5 V, links | 1.5 V, rechts | 1.5 V, links | 3 V, links | 7,5 | Batterie 2 | Batterie 4
+13 | 3 V, rechts | 3 V, rechts | 3 V, links | 1.5 V, links | 7,5 | Batterie 3 | Batterie 1
+14 | 1.5 V, rechts | 4.5 V, links | 1.5 V, rechts | 1.5 V, links | 0 | Batterie 4 | Batterie 2
+15 | 1.5 V, rechts | 3 V, rechts | 1.5 V, links | 4.5 V, rechts | 4,5 | Batterie 1 | Batterie 2
+16 | 4.5 V, rechts | 1.5 V, rechts | 3 V, links | 4.5 V, rechts | 4,5 | Batterie 2 | Batterie 3
+17 | 4.5 V, links | 3 V, links | 4.5 V, links | 3 V, rechts | 3 | Batterie 2 | Batterie 1
+18 | 4.5 V, rechts | 1.5 V, links | 3 V, rechts | 4.5 V, rechts | 4,5 | Batterie 3 | Batterie 1
+19 | 1.5 V, links | 4.5 V, links | 3 V, rechts | 1.5 V, rechts | 4,5 | Batterie 4 | Batterie 3
+20 | 3 V, links | 1.5 V, rechts | 3 V, rechts | 3 V, rechts | 10,5 | Batterie 1 | –
+21 | 3 V, rechts | 1.5 V, rechts | 3 V, links | 4.5 V, rechts | 0 | Batterie 1 | Batterie 4
+22 | 3 V, links | 3 V, links | 1.5 V, links | 3 V, rechts | 10,5 | Batterie 4 | Batterie 1
+23 | 1.5 V, rechts | 4.5 V, rechts | 3 V, rechts | 4.5 V, rechts | 7,5 | Batterie 3 | Batterie 2
+24 | 3 V, rechts | 4.5 V, links | 3 V, rechts | 1.5 V, links | 9 | Batterie 2 | –
+25 | 4.5 V, rechts | 4.5 V, rechts | 1.5 V, rechts | 4.5 V, rechts | 12 | Batterie 3 | Batterie 1
+26 | 4.5 V, links | 1.5 V, rechts | 4.5 V, links | 4.5 V, rechts | 12 | Batterie 4 | Batterie 1
+27 | 1.5 V, links | 3 V, rechts | 4.5 V, rechts | 3 V, rechts | 12 | Batterie 1 | Batterie 2
+28 | 4.5 V, rechts | 4.5 V, links | 4.5 V, rechts | 1.5 V, links | 12 | Batterie 2 | Batterie 1
+29 | 1.5 V, rechts | 3 V, rechts | 3 V, links | 4.5 V, rechts | 0 | Batterie 2 | Batterie 4
+30 | 4.5 V, links | 3 V, rechts | 3 V, links | 3 V, rechts | 4,5 | Batterie 3 | Batterie 2
+31 | 3 V, links | 3 V, rechts | 1.5 V, rechts | 4.5 V, rechts | 12 | Batterie 1 | Batterie 4
+32 | 1.5 V, rechts | 3 V, links | 3 V, links | 1.5 V, links | 3 | Batterie 4 | Batterie 2
+33 | 1.5 V, rechts | 3 V, rechts | 4.5 V, rechts | 4.5 V, rechts | 7,5 | Batterie 2 | Batterie 3
+34 | 1.5 V, links | 1.5 V, links | 1.5 V, rechts | 1.5 V, links | 6 | Batterie 3 | Batterie 1
+35 | 4.5 V, links | 1.5 V, rechts | 4.5 V, links | 3 V, links | 4,5 | Batterie 4 | Batterie 1
+36 | 4.5 V, rechts | 3 V, links | 1.5 V, rechts | 1.5 V, links | 4,5 | Batterie 4 | Batterie 2
+37 | 1.5 V, rechts | 3 V, links | 3 V, links | 4.5 V, links | 12 | Batterie 1 | Batterie 2
+38 | 4.5 V, links | 1.5 V, links | 3 V, links | 4.5 V, links | 10,5 | Batterie 2 | Batterie 3
+39 | 3 V, rechts | 4.5 V, links | 3 V, links | 3 V, rechts | 4,5 | Batterie 3 | Batterie 1
+40 | 4.5 V, links | 3 V, links | 4.5 V, rechts | 4.5 V, rechts | 10,5 | Batterie 1 | –
+41 | 4.5 V, rechts | 4.5 V, rechts | 1.5 V, rechts | 3 V, rechts | 7,5 | Batterie 4 | Batterie 1
+42 | 4.5 V, links | 4.5 V, links | 1.5 V, rechts | 1.5 V, links | 12 | Batterie 3 | Batterie 1
+43 | 3 V, rechts | 1.5 V, links | 3 V, rechts | 4.5 V, links | 3 | Batterie 2 | Batterie 1
+44 | 3 V, rechts | 1.5 V, links | 4.5 V, rechts | 4.5 V, rechts | 4,5 | Batterie 1 | Batterie 3
+45 | 4.5 V, rechts | 3 V, rechts | 4.5 V, rechts | 4.5 V, rechts | 10,5 | Batterie 2 | Batterie 1
+46 | 3 V, links | 1.5 V, rechts | 1.5 V, links | 3 V, links | 3 | Batterie 3 | Batterie 1
+47 | 4.5 V, links | 1.5 V, rechts | 3 V, links | 3 V, rechts | 9 | Batterie 4 | Batterie 1
+48 | 3 V, links | 4.5 V, rechts | 3 V, rechts | 3 V, links | 4,5 | Batterie 3 | Batterie 1
+49 | 4.5 V, links | 1.5 V, links | 4.5 V, rechts | 3 V, rechts | 10,5 | Batterie 1 | –
+50 | 4.5 V, links | 1.5 V, links | 3 V, rechts | 1.5 V, rechts | 4,5 | Batterie 4 | Batterie 3
+51 | 1.5 V, rechts | 4.5 V, rechts | 1.5 V, rechts | 4.5 V, links | 6 | Batterie 2 | –
+52 | 1.5 V, links | 1.5 V, links | 3 V, links | 4.5 V, links | 4,5 | Batterie 3 | Batterie 4
+53 | 1.5 V, rechts | 3 V, rechts | 4.5 V, rechts | 3 V, links | 0 | Batterie 2 | Batterie 3
+54 | 3 V, links | 4.5 V, links | 1.5 V, rechts | 3 V, rechts | 9 | Batterie 4 | Batterie 2
+55 | 1.5 V, rechts | 4.5 V, rechts | 3 V, links | 4.5 V, rechts | 4,5 | Batterie 1 | Batterie 3
+56 | 4.5 V, rechts | 4.5 V, rechts | 1.5 V, links | 1.5 V, rechts | 6 | Batterie 4 | Batterie 1
+57 | 4.5 V, rechts | 4.5 V, links | 1.5 V, rechts | 3 V, rechts | 13,5 | Batterie 2 | Batterie 1
+58 | 3 V, links | 4.5 V, rechts | 3 V, rechts | 1.5 V, rechts | 0 | Batterie 3 | Batterie 2
+59 | 4.5 V, rechts | 3 V, rechts | 1.5 V, links | 4.5 V, links | 7,5 | Batterie 1 | –
+60 | 3 V, links | 4.5 V, links | 1.5 V, links | 3 V, rechts | 0 | Batterie 1 | Batterie 2
+61 | 4.5 V, rechts | 1.5 V, links | 3 V, rechts | 1.5 V, links | 1,5 | Batterie 3 | –
+62 | 4.5 V, links | 3 V, links | 1.5 V, links | 1.5 V, links | 4,5 | Batterie 2 | Batterie 1
+63 | 3 V, links | 1.5 V, links | 4.5 V, rechts | 3 V, links | 0 | Batterie 2 | Batterie 1
+64 | 3 V, links | 1.5 V, rechts | 4.5 V, rechts | 3 V, rechts | 12 | Batterie 1 | Batterie 3
+65 | 1.5 V, links | 3 V, links | 1.5 V, rechts | 3 V, links | 9 | Batterie 3 | Batterie 2
+66 | 4.5 V, links | 3 V, rechts | 3 V, rechts | 3 V, links | 4,5 | Batterie 4 | Batterie 2
+67 | 4.5 V, rechts | 3 V, rechts | 1.5 V, rechts | 3 V, links | 0 | Batterie 2 | Batterie 1
 ```
 
 ### Aufgabe sq-pol
 
-- Aufgabe: Welche Platte im Schaltzeichen der Batterie ist der Pluspol?
+- Aufgabe: Im Schaltplan steht links die Batterie senkrecht: Die kurze dicke Platte ist oben, die lange dünne unten. Rechts daneben führt ein Weg von der oberen zur unteren Leitung, darauf eine LED, ihr Dreieck zeigt nach unten. Tim sagt: „Die LED leuchtet.“ Was stimmt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Die kurze dicke Platte. – Das ist der andere Pol. Schau im Text bei „Pluspol und Minuspol“ nach, woran du sie erkennst.
-  - ✓ Die lange dünne Platte. – Die lange dünne Platte ist der Pluspol, die kurze dicke der Minuspol.
-  - ✗ Die Platte, die links gezeichnet ist. – Die Lage im Bild sagt nichts. Man erkennt die Pole an der Länge und Dicke der Platten.
-- Lösung: Die lange dünne Platte.
-- Erklärung: Lang und dünn ist der Pluspol, kurz und dick der Minuspol, egal wie die Batterie im Bild liegt.
+  - ✗ Tim hat recht, denn der Strom kommt oben aus dem Pluspol. – Oben liegt die kurze dicke Platte, der Minuspol. Der Strom verlässt die Batterie am Pluspol.
+  - ✓ Tim irrt, denn der Pluspol ist unten und der Strom läuft gegen das Dreieck. – Die lange dünne Platte unten ist der Pluspol. Der Strom läuft außen von unten nach oben und damit gegen das Dreieck.
+  - ✗ Tim hat recht, denn die LED lässt den Strom in beide Richtungen durch. – Das gilt für die Glühlampe. Eine LED lässt den Strom nur in Richtung ihres Dreiecks durch.
+- Lösung: Tim irrt, denn der Pluspol ist unten und der Strom läuft gegen das Dreieck.
+- Erklärung: Lang und dünn ist der Pluspol. Der Strom verlässt die Batterie dort und fließt durch die Teile zum Minuspol.
 - Link: [../?via=tutor#sq-pol](../?via=tutor#sq-pol)
 
 ### Aufgabe sq-richtung
 
-- Aufgabe: Welche Richtung nennt man die technische Stromrichtung?
+- Aufgabe: Ein Stromkreis hat eine Batterie links und eine Lampe rechts. Die lange dünne Platte der Batterie liegt unten. In welche Richtung fließt der Strom durch die Lampe?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Vom Minuspol durch den Verbraucher zum Pluspol. – So ist es nicht vereinbart. Die Vereinbarung sagt, wo der Strom die Quelle verlässt. Schau bei „Technische Stromrichtung“ nach.
-  - ✗ Immer im Uhrzeigersinn um den Stromkreis herum. – Die Richtung hängt davon ab, wie die Quelle liegt, nicht vom Uhrzeigersinn. Dreht man die Quelle um, läuft der Strom andersherum.
-  - ✓ Vom Pluspol durch den Verbraucher zum Minuspol. – So ist es vereinbart. Im Wasserbild fließt das Wasser aus dem Ausgang der Pumpe durch die Rohre zurück zur Pumpe.
-- Lösung: Vom Pluspol durch den Verbraucher zum Minuspol.
-- Erklärung: Außerhalb der Quelle fließt der Strom vom Pluspol zum Minuspol. Dreht man die Quelle um, kehrt sich die Richtung um.
+  - ✗ Von oben nach unten, denn der Strom fließt immer im Uhrzeigersinn. – Die Richtung hängt von der Lage der Pole ab, nicht vom Uhrzeigersinn.
+  - ✗ In keine, denn eine Glühlampe hat keine Richtung. – Die Lampe leuchtet in beiden Richtungen, aber der Strom fließt trotzdem in eine bestimmte Richtung durch sie.
+  - ✓ Von unten nach oben, denn er verlässt die Batterie unten am Pluspol. – Der Strom kommt unten aus dem Pluspol, läuft unten nach rechts, in der Lampe nach oben und oben zurück zum Minuspol.
+- Lösung: Von unten nach oben, denn er verlässt die Batterie unten am Pluspol.
+- Erklärung: Außerhalb der Quelle fließt der Strom vom Pluspol durch die Teile zum Minuspol. Liegt der Pluspol unten, fließt er unten hinaus.
 - Link: [../?via=tutor#sq-richtung](../?via=tutor#sq-richtung)
 
 ### Aufgabe sq-umdrehen
@@ -278,20 +334,25 @@ Nr. | Zelle1 (verdeckt) | Zelle2 (verdeckt) | Zelle3 (verdeckt) | Lösung | F3
 
 ### Aufgabe sq-einstellbar
 
-- Aufgabe: Im Physikraum sollst du eine Lampe nacheinander mit 3 V, 4,5 V und 6 V testen. Welche Quelle brauchst du?
+- Aufgabe: Eine Gartenlampe soll jede Nacht leuchten. Es gibt kein Kabel zur Steckdose. Was eignet sich am besten?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Eine große, starke Batterie, denn die kann jede Spannung liefern. – Auch eine große Batterie hat eine feste Spannung. Sie ist nur länger leer, sie lässt sich nicht verstellen.
-  - ✓ Ein Netzgerät, an dem du die Spannung einstellst. – Ein Netzgerät macht aus der Steckdose eine kleine Spannung, die du verstellen kannst.
-  - ✗ Ein Solarmodul, das du mehr oder weniger ans Licht hältst. – Ein Solarmodul gibt nur Spannung ab, solange Licht darauf fällt. Eine bestimmte Spannung stellst du so nicht ein.
-- Lösung: Ein Netzgerät, an dem du die Spannung einstellst.
-- Erklärung: Nur ein Netzgerät lässt sich verstellen.
+  - ✗ ein Solarmodul allein, das die Lampe direkt antreibt – Ohne Licht gibt ein Solarmodul keine Spannung. Nachts bliebe die Lampe dunkel.
+  - ✗ ein Netzgerät, das die Spannung passend einstellt – Ein Netzgerät braucht die Steckdose. Die gibt es hier nicht.
+  - ✓ ein Solarmodul, das tagsüber einen Akku auflädt – Am Tag lädt das Solarmodul den Akku, nachts treibt der Akku die Lampe an.
+  - ✗ eine Batterie, die sich am Tag von selbst auflädt – Eine Batterie ist leer, wenn ihre Energie verbraucht ist. Aufladen lässt sich nur ein Akku, und nicht von selbst.
+- Lösung: ein Solarmodul, das tagsüber einen Akku auflädt
+- Erklärung: Das Solarmodul liefert nur bei Licht Spannung, der Akku speichert sie für die Nacht.
 - Link: [../?via=tutor#sq-einstellbar](../?via=tutor#sq-einstellbar)
 
 ### Aufgabe sq-steckdose
 
-- Aufgabe: Die Steckdose ist keine Spannungsquelle, weil sie keine Energie speichert.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Die Steckdose treibt den Strom an. Mit 230 V ist sie lebensgefährlich.
+- Aufgabe: Ben sagt: „Ein Solarmodul ist keine Spannungsquelle, denn es speichert keine Energie.“ Was stimmt?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Ben hat recht, denn nur eine Batterie ist eine Spannungsquelle. – Auch Netzgerät und Solarmodul treiben den Strom an. Schau in die Tabelle der Quellen.
+  - ✓ Ben irrt, denn eine Quelle muss den Strom nur antreiben. – Das Solarmodul treibt den Strom an, solange Licht darauf fällt. Speichern muss es dafür nichts.
+  - ✗ Ben irrt, denn ein Solarmodul speichert das Licht. – Ein Solarmodul speichert nichts. Ohne Licht gibt es sofort keine Spannung mehr.
+- Lösung: Ben irrt, denn eine Quelle muss den Strom nur antreiben.
+- Erklärung: Eine Spannungsquelle treibt den Strom an. Ob sie Energie speichert wie eine Batterie oder umwandelt wie ein Solarmodul, ist dafür egal.
 - Link: [../?via=tutor#sq-steckdose](../?via=tutor#sq-steckdose)

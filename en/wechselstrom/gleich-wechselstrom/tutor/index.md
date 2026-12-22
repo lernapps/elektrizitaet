@@ -50,21 +50,30 @@ A battery keeps the direction of the current, the socket changes it all the time
 
 ### The idea
 
-In a torch the current always flows in the same direction. At the socket it is different: the current changes its direction all the time, 100 times every second: 50 times there and 50 times back. In the water picture: a pump always pushes the water one way, a piston pump pushes it forward and back. The picture has limits.
+In a torch the current always flows in the same direction. At the socket it is different: the current changes its direction all the time, 100 times every second: 50 times there and 50 times back. In the water model: a pump always pushes the water one way, a piston without valves pushes it back and forth. The picture has limits.
 
 ### Try it
 
-The two LEDs show the current direction: each passes current only in the direction of its triangle. The current leaves the source at its plus pole (the long thin plate of the battery) and runs through the parts to the minus pole; see Voltage sources. Choose the battery and turn it around. Then choose the alternating-voltage source and set its frequency: how many cycles it makes in every second, in hertz (Hz). The pointer shows the voltage in volts, its zero is in the middle. Below it is the curve of the voltage over time. The line at 0 is the zero line: above it the voltage is positive, below it negative. The slider goes only up to 1.5 Hz, so that you see every cycle. The socket (50 cycles a second) would be too fast.
+Imagine two LEDs are connected to your bicycle dynamo, fitted the opposite way round to each other. Both light, but each one flickers, far too fast for the eye. On a battery, only one of them lights. Why? Here a very slow alternating-voltage source stands in for the dynamo, so that you see every change.
+
+**What you see:** at the top the circuit with the source on the left (the battery with + or the alternating-voltage source: a circle with a wave in it) and LED 1 and LED 2, dots with arrowheads for the current, below it a meter with a needle and a scale for the voltage, at the bottom the curve of the voltage over time.
+**What you do:** the buttons for the source, “Turn the battery around”, the frequency slider of the alternating-voltage source, and “Pause”.
+
+The two LEDs show the current direction: each passes current only in the direction of its triangle. The current leaves the source at its positive terminal (the longer thin line of the battery) and runs through the parts to the negative terminal; see Voltage sources. Choose the battery and turn it around. Then choose the alternating-voltage source and set its frequency: how many cycles it makes in every second, in hertz (Hz). The pointer shows the voltage in volts, its zero is in the middle. Below it is the curve of the voltage over time. The line at 0 is the zero line: above it the voltage is positive, below it negative. The slider goes only up to 1.5 Hz, so that you see every cycle. The socket (50 cycles a second) would be too fast.
 
 Interactive: A circuit with a source and two LEDs with opposite triangles, a pointer instrument for the voltage with the zero in the middle and a curve of the voltage over time. With the battery the voltage stays on one side of the zero line: one LED lights all the time, the other stays dark, the pointer stands still, the curve is a horizontal line. If you turn the battery around, the LEDs swap roles. With the alternating-voltage source the voltage swings above and below the zero line: the LEDs light in turn, the pointer swings, the curve is a wave. You set the frequency between 0.25 and 1.5 Hz.
 
 ### What to remember
 
-- **Direct voltage and direct current**: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies always on one side, it is called pulsating direct voltage.
+- **Direct voltage and direct current**: With direct voltage the current keeps its direction. The voltage may vary or fall slowly, like that of a battery running empty, as long as it does not change to the other side of the zero line. If it varies but stays on one side, it is called pulsating direct voltage.
 
-- **Alternating voltage and alternating current**: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it.
+- **Alternating voltage and alternating current**: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it. The curve can be a wave or a rectangle that jumps between top and bottom. A voltage that always stays below the zero line, as with a battery turned around, is direct voltage in the other direction.
 
 - **Frequency**: The frequency $f$ tells how many cycles the alternating voltage makes in one second. It is measured in hertz (Hz). In every cycle the current changes direction twice: there and back.
+
+**Remember: Reading the frequency off a curve**
+
+One cycle is a whole crest and a whole trough of the curve; for a rectangle, one piece at the top and one at the bottom. Count how many whole cycles fit into the time drawn, and divide by the time in seconds. Example: 6 cycles in 4 s are 6 : 4 = 1.5 cycles every second, that is 1.5 Hz. The current changes direction 2 · 6 = 12 times, 3 times every second.
 
 Direct and alternating voltage compared:
 - Direct voltage | Alternating voltage
@@ -78,7 +87,7 @@ A phone charger turns the alternating voltage of the socket into a small direct 
 
 **Remember: Safety**
 
-The socket gives alternating voltage of 230 V and 50 Hz. That can kill. You never experiment with it. You do experiments with alternating voltage only with your teacher and with a power supply from the physics room set to a small alternating voltage.
+The socket gives alternating voltage of 230 V and 50 Hz. That can kill. Never experiment with it. You do experiments with alternating voltage only with your teacher and with a power supply from the physics room set to a small alternating voltage.
 
 ### Example
 
@@ -88,13 +97,23 @@ The dynamo on a bicycle gives alternating voltage. The faster you ride, the more
 
 ### Practice
 
+Imagine circuits with two LEDs standing under a cloth in the physics room, only the source sticks out. Before the cloth comes off, you predict what each LED will do.
+**What you see:** the circuit diagram with the source (a battery with + at the longer thin line, or the wave sign with the frequency) and LED 1 and LED 2.
+**What you do:** you choose for each LED what it does, then “Check”. If you are right, the picture runs in real time.
+
 - Exercise `wechsel-aufgabe` (below)
 
 - Exercise `wechsel-aufgabe-2` (below)
 
+In the next exercise you see only the curve of an alternating-voltage source, recorded over a few seconds. The seconds are below the time axis, a short mark shows every half second. You choose the frequency.
+
+- Exercise `wechsel-aufgabe-3` (below)
+
 - Exercise `gw-quellen` (below)
 
 - Exercise `gw-richtungswechsel` (below)
+
+- Exercise `gw-frequenz` (below)
 
 - Exercise `gw-ladegeraet` (below)
 
@@ -102,49 +121,69 @@ The dynamo on a bicycle gives alternating voltage. The faster you ride, the more
 
 ### Exercise wechsel-aufgabe
 
-- What to do: Two kinds of exercises on direct and alternating current. In “leds” the child sees a source and two LEDs with opposite triangles and says for each LED whether it lights all the time, lights only part of the time or stays dark. In “kurven” it sees four curves of voltage over time and chooses those with alternating voltage.
+- What to do: Three kinds of exercises on direct and alternating current. In “leds” the child sees a source and two LEDs whose triangles point the same way or opposite ways, and says for each LED whether it lights all the time, lights only part of the time or stays dark. In “kurven” it sees four curves of voltage over time and chooses those with alternating voltage. In “frequenz” it sees one curve of an alternating voltage over 2 or 4 seconds and chooses its frequency.
 - Task: „A source drives the current through two LEDs. What does each LED do?“
-- Answer format: leds: one of three choices per LED (“lights all the time”, “lights only part of the time”, “stays dark”). kurven: one button per curve that marks it as alternating voltage. Then “Check” below the drawing.
-- What counts as right: leds: With direct voltage the current direction stays the same, only the LED whose triangle points that way lights all the time. With alternating voltage the direction changes, both LEDs light in turn and only part of the time. kurven: Alternating voltage is shown by the curves that go above and below the zero line.
+- Answer format: leds: one of three choices per LED (“lights all the time”, “lights only part of the time”, “stays dark”). kurven: one button per curve that marks it as alternating voltage. frequenz: one of four frequencies. Then “Check” below the drawing.
+- What counts as right: leds: With direct voltage the current direction stays the same, only the LED whose triangle points that way lights all the time. With alternating voltage the direction changes, both LEDs light in turn and only part of the time. kurven: Alternating voltage is shown by the curves that go above and below the zero line. frequenz: count the whole cycles (a crest and a trough) and divide by the time in seconds.
 - Typical mistakes (the app's message fits one of them):
   - F1: leds: Both LEDs light all the time, as if it were a lamp on the current. An LED passes current in one direction only.
   - F2: kurven: Counted every wave as alternating voltage. A wave that stays above the zero line never changes direction.
   - F3: kurven: Counted every curve that changes as alternating voltage. A voltage that sinks slowly keeps its direction.
   - F4: kurven: Counted a curve below the zero line as alternating voltage. It only has the other direction and does not change it.
+  - F5: frequenz: Counted the cycles of the whole time and did not divide by the time. The frequency says how many there are in one second.
+  - F6: frequenz: Took the time of one cycle in seconds as the frequency. The frequency counts cycles per second.
 - Link to number n: `../?wechsel-aufgabe=n&via=tutor#wechsel-aufgabe`
 - Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there.
 
 ```
 No. | Quelle (hidden) | LED1 (hidden) | LED2 (hidden) | Solution | F1
-1 | The source is a battery, its long thin plate is at the top. | up | down | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
-2 | The source is a battery, its long thin plate is at the top. | down | up | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
-3 | The source is a battery, its long thin plate is at the bottom. | down | up | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
-4 | The source is an alternating voltage source of 1.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-5 | The source is an alternating voltage source of 1.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-6 | The source is a battery, its long thin plate is at the bottom. | up | down | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+1 | The source is a battery, its longer thin line is at the top. | up | down | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
+2 | The source is a battery, its longer thin line is at the top. | down | up | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+3 | The source is a battery, its longer thin line is at the top. | down | down | LED 1 lights all the time, LED 2 lights all the time | –
+4 | The source is a battery, its longer thin line is at the bottom. | down | up | LED 1 stays dark, LED 2 lights all the time | LED 1 lights all the time, LED 2 lights all the time
+5 | The source is a battery, its longer thin line is at the top. | up | up | LED 1 stays dark, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+6 | The source is an alternating voltage source of 1 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 7 | The source is an alternating voltage source of 1 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 8 | The source is an alternating voltage source of 1.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-9 | The source is an alternating voltage source of 0.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-10 | The source is an alternating voltage source of 0.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-11 | The source is an alternating voltage source of 0.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-12 | The source is an alternating voltage source of 1.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-13 | The source is an alternating voltage source of 0.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+9 | The source is a battery, its longer thin line is at the bottom. | up | down | LED 1 lights all the time, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
+10 | The source is a battery, its longer thin line is at the bottom. | up | up | LED 1 lights all the time, LED 2 lights all the time | –
+11 | The source is an alternating voltage source of 1.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+12 | The source is an alternating voltage source of 0.5 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+13 | The source is a battery, its longer thin line is at the bottom. | down | down | LED 1 stays dark, LED 2 stays dark | LED 1 lights all the time, LED 2 lights all the time
 14 | The source is an alternating voltage source of 1 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-15 | The source is an alternating voltage source of 1 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
-16 | The source is an alternating voltage source of 1 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+15 | The source is an alternating voltage source of 1.5 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+16 | The source is an alternating voltage source of 1 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+17 | The source is an alternating voltage source of 0.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+18 | The source is an alternating voltage source of 0.5 Hz. | down | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+19 | The source is an alternating voltage source of 1 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+20 | The source is an alternating voltage source of 1 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+21 | The source is an alternating voltage source of 0.5 Hz. | down | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+22 | The source is an alternating voltage source of 1.5 Hz. | down | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+23 | The source is an alternating voltage source of 0.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+24 | The source is an alternating voltage source of 0.5 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+25 | The source is an alternating voltage source of 0.5 Hz. | down | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+26 | The source is an alternating voltage source of 1.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+27 | The source is an alternating voltage source of 1.5 Hz. | down | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+28 | The source is an alternating voltage source of 1 Hz. | down | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+29 | The source is an alternating voltage source of 1.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+30 | The source is an alternating voltage source of 1.5 Hz. | up | up | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+31 | The source is an alternating voltage source of 0.5 Hz. | up | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
+32 | The source is an alternating voltage source of 1 Hz. | down | down | LED 1 lights only part of the time, LED 2 lights only part of the time | LED 1 lights all the time, LED 2 lights all the time
 ```
 
 ### Exercise wechsel-aufgabe-2
 
-- What to do: Two kinds of exercises on direct and alternating current. In “leds” the child sees a source and two LEDs with opposite triangles and says for each LED whether it lights all the time, lights only part of the time or stays dark. In “kurven” it sees four curves of voltage over time and chooses those with alternating voltage.
+- What to do: Three kinds of exercises on direct and alternating current. In “leds” the child sees a source and two LEDs whose triangles point the same way or opposite ways, and says for each LED whether it lights all the time, lights only part of the time or stays dark. In “kurven” it sees four curves of voltage over time and chooses those with alternating voltage. In “frequenz” it sees one curve of an alternating voltage over 2 or 4 seconds and chooses its frequency.
 - Task: „Which of the four curves show alternating voltage?“
-- Answer format: leds: one of three choices per LED (“lights all the time”, “lights only part of the time”, “stays dark”). kurven: one button per curve that marks it as alternating voltage. Then “Check” below the drawing.
-- What counts as right: leds: With direct voltage the current direction stays the same, only the LED whose triangle points that way lights all the time. With alternating voltage the direction changes, both LEDs light in turn and only part of the time. kurven: Alternating voltage is shown by the curves that go above and below the zero line.
+- Answer format: leds: one of three choices per LED (“lights all the time”, “lights only part of the time”, “stays dark”). kurven: one button per curve that marks it as alternating voltage. frequenz: one of four frequencies. Then “Check” below the drawing.
+- What counts as right: leds: With direct voltage the current direction stays the same, only the LED whose triangle points that way lights all the time. With alternating voltage the direction changes, both LEDs light in turn and only part of the time. kurven: Alternating voltage is shown by the curves that go above and below the zero line. frequenz: count the whole cycles (a crest and a trough) and divide by the time in seconds.
 - Typical mistakes (the app's message fits one of them):
   - F1: leds: Both LEDs light all the time, as if it were a lamp on the current. An LED passes current in one direction only.
   - F2: kurven: Counted every wave as alternating voltage. A wave that stays above the zero line never changes direction.
   - F3: kurven: Counted every curve that changes as alternating voltage. A voltage that sinks slowly keeps its direction.
   - F4: kurven: Counted a curve below the zero line as alternating voltage. It only has the other direction and does not change it.
+  - F5: frequenz: Counted the cycles of the whole time and did not divide by the time. The frequency says how many there are in one second.
+  - F6: frequenz: Took the time of one cycle in seconds as the frequency. The frequency counts cycles per second.
 - Link to number n: `../?wechsel-aufgabe-2=n&via=tutor#wechsel-aufgabe-2`
 - Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there.
 
@@ -219,6 +258,93 @@ No. | Kurve1 (hidden) | Kurve2 (hidden) | Kurve3 (hidden) | Kurve4 (hidden) | So
 67 | a wave that always stays above the zero line | a horizontal line - the zero line | a wave that goes above and below the zero line | a rectangle that jumps above and below the zero line | Curve 3, Curve 4 | Curve 1, Curve 3, Curve 4 | Curve 1, Curve 3, Curve 4
 ```
 
+### Exercise wechsel-aufgabe-3
+
+- What to do: Three kinds of exercises on direct and alternating current. In “leds” the child sees a source and two LEDs whose triangles point the same way or opposite ways, and says for each LED whether it lights all the time, lights only part of the time or stays dark. In “kurven” it sees four curves of voltage over time and chooses those with alternating voltage. In “frequenz” it sees one curve of an alternating voltage over 2 or 4 seconds and chooses its frequency.
+- Task: „The curve shows the voltage of an alternating-voltage source over time. What is its frequency?“
+- Answer format: leds: one of three choices per LED (“lights all the time”, “lights only part of the time”, “stays dark”). kurven: one button per curve that marks it as alternating voltage. frequenz: one of four frequencies. Then “Check” below the drawing.
+- What counts as right: leds: With direct voltage the current direction stays the same, only the LED whose triangle points that way lights all the time. With alternating voltage the direction changes, both LEDs light in turn and only part of the time. kurven: Alternating voltage is shown by the curves that go above and below the zero line. frequenz: count the whole cycles (a crest and a trough) and divide by the time in seconds.
+- Typical mistakes (the app's message fits one of them):
+  - F1: leds: Both LEDs light all the time, as if it were a lamp on the current. An LED passes current in one direction only.
+  - F2: kurven: Counted every wave as alternating voltage. A wave that stays above the zero line never changes direction.
+  - F3: kurven: Counted every curve that changes as alternating voltage. A voltage that sinks slowly keeps its direction.
+  - F4: kurven: Counted a curve below the zero line as alternating voltage. It only has the other direction and does not change it.
+  - F5: frequenz: Counted the cycles of the whole time and did not divide by the time. The frequency says how many there are in one second.
+  - F6: frequenz: Took the time of one cycle in seconds as the frequency. The frequency counts cycles per second.
+- Link to number n: `../?wechsel-aufgabe-3=n&via=tutor#wechsel-aufgabe-3`
+- Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there.
+
+```
+No. | Kurve (hidden) | Zeit (hidden) | Schwingungen (hidden) | Solution | F5 | F6
+1 | a wave | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+2 | a wave | 4 | 5 | 1.25 Hz | 5 Hz | 0.8 Hz
+3 | a wave | 4 | 4 | 1 Hz | 4 Hz | –
+4 | a wave | 4 | 8 | 2 Hz | 8 Hz | 0.5 Hz
+5 | a rectangle that jumps up and down | 4 | 4 | 1 Hz | 4 Hz | –
+6 | a wave | 4 | 2 | 0.5 Hz | 2 Hz | 2 Hz
+7 | a wave | 2 | 1 | 0.5 Hz | 1 Hz | 2 Hz
+8 | a rectangle that jumps up and down | 2 | 2 | 1 Hz | 2 Hz | –
+9 | a rectangle that jumps up and down | 2 | 3 | 1.5 Hz | 3 Hz | 0.667 Hz
+10 | a rectangle that jumps up and down | 4 | 2 | 0.5 Hz | 2 Hz | 2 Hz
+11 | a rectangle that jumps up and down | 4 | 2 | 0.5 Hz | 2 Hz | 2 Hz
+12 | a wave | 2 | 4 | 2 Hz | 4 Hz | 0.5 Hz
+13 | a wave | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+14 | a wave | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+15 | a wave | 2 | 3 | 1.5 Hz | 3 Hz | 0.667 Hz
+16 | a wave | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+17 | a rectangle that jumps up and down | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+18 | a wave | 2 | 1 | 0.5 Hz | 1 Hz | 2 Hz
+19 | a wave | 4 | 5 | 1.25 Hz | 5 Hz | 0.8 Hz
+20 | a wave | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+21 | a wave | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+22 | a wave | 2 | 2 | 1 Hz | 2 Hz | –
+23 | a rectangle that jumps up and down | 2 | 4 | 2 Hz | 4 Hz | 0.5 Hz
+24 | a rectangle that jumps up and down | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+25 | a rectangle that jumps up and down | 4 | 2 | 0.5 Hz | 2 Hz | 2 Hz
+26 | a wave | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+27 | a rectangle that jumps up and down | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+28 | a wave | 2 | 3 | 1.5 Hz | 3 Hz | 0.667 Hz
+29 | a rectangle that jumps up and down | 4 | 6 | 1.5 Hz | 6 Hz | 0.667 Hz
+30 | a rectangle that jumps up and down | 4 | 4 | 1 Hz | 4 Hz | –
+31 | a rectangle that jumps up and down | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+32 | a rectangle that jumps up and down | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+33 | a rectangle that jumps up and down | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+34 | a rectangle that jumps up and down | 2 | 1 | 0.5 Hz | 1 Hz | 2 Hz
+35 | a rectangle that jumps up and down | 4 | 8 | 2 Hz | 8 Hz | 0.5 Hz
+36 | a rectangle that jumps up and down | 4 | 2 | 0.5 Hz | 2 Hz | 2 Hz
+37 | a rectangle that jumps up and down | 4 | 4 | 1 Hz | 4 Hz | –
+38 | a rectangle that jumps up and down | 2 | 1 | 0.5 Hz | 1 Hz | 2 Hz
+39 | a rectangle that jumps up and down | 4 | 4 | 1 Hz | 4 Hz | –
+40 | a rectangle that jumps up and down | 4 | 6 | 1.5 Hz | 6 Hz | 0.667 Hz
+41 | a wave | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+42 | a wave | 4 | 8 | 2 Hz | 8 Hz | 0.5 Hz
+43 | a wave | 4 | 6 | 1.5 Hz | 6 Hz | 0.667 Hz
+44 | a rectangle that jumps up and down | 2 | 1 | 0.5 Hz | 1 Hz | 2 Hz
+45 | a rectangle that jumps up and down | 2 | 1 | 0.5 Hz | 1 Hz | 2 Hz
+46 | a wave | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+47 | a rectangle that jumps up and down | 4 | 6 | 1.5 Hz | 6 Hz | 0.667 Hz
+48 | a rectangle that jumps up and down | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+49 | a wave | 4 | 2 | 0.5 Hz | 2 Hz | 2 Hz
+50 | a wave | 2 | 2 | 1 Hz | 2 Hz | –
+51 | a wave | 2 | 3 | 1.5 Hz | 3 Hz | 0.667 Hz
+52 | a rectangle that jumps up and down | 2 | 1 | 0.5 Hz | 1 Hz | 2 Hz
+53 | a rectangle that jumps up and down | 2 | 3 | 1.5 Hz | 3 Hz | 0.667 Hz
+54 | a wave | 2 | 2 | 1 Hz | 2 Hz | –
+55 | a wave | 4 | 5 | 1.25 Hz | 5 Hz | 0.8 Hz
+56 | a rectangle that jumps up and down | 4 | 2 | 0.5 Hz | 2 Hz | 2 Hz
+57 | a rectangle that jumps up and down | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+58 | a wave | 2 | 4 | 2 Hz | 4 Hz | 0.5 Hz
+59 | a rectangle that jumps up and down | 4 | 3 | 0.75 Hz | 3 Hz | 1.333 Hz
+60 | a wave | 4 | 5 | 1.25 Hz | 5 Hz | 0.8 Hz
+61 | a wave | 2 | 3 | 1.5 Hz | 3 Hz | 0.667 Hz
+62 | a wave | 4 | 6 | 1.5 Hz | 6 Hz | 0.667 Hz
+63 | a wave | 2 | 2 | 1 Hz | 2 Hz | –
+64 | a wave | 2 | 2 | 1 Hz | 2 Hz | –
+65 | a wave | 4 | 1 | 0.25 Hz | 1 Hz | 4 Hz
+66 | a wave | 4 | 5 | 1.25 Hz | 5 Hz | 0.8 Hz
+67 | a wave | 4 | 5 | 1.25 Hz | 5 Hz | 0.8 Hz
+```
+
 ### Exercise gw-quellen
 
 - Task: Which sources give alternating voltage?
@@ -242,27 +368,84 @@ No. | Kurve1 (hidden) | Kurve2 (hidden) | Kurve3 (hidden) | Kurve4 (hidden) | So
   - Cycles: ${f} \cdot {t}$. Two changes per cycle: $2 \cdot {f} \cdot {t} = {answer}$.
 - Typical mistakes and what the app says:
   - F1: „That is the number of cycles. In every cycle the current changes direction twice, there and back.“
-  - F2: „The question names another time than one second.“
+  - F2: „That is the frequency itself. The question asks for the changes of direction in the whole time, two per cycle.“
+  - F3: „The question names another time than one second.“
 - Link to number n: `../?gw-richtungswechsel=n&via=tutor#gw-richtungswechsel`
 - Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there. `{answer}` is the solution.
 
 ```
-No. | f | t | Solution | F1 | F2
-1 | 5 | 3 | 30 | 15 | 10
-2 | 10 | 2 | 40 | 20 | 20
-3 | 2 | 3 | 12 | 6 | 4
-4 | 50 | 2 | 200 | 100 | 100
-5 | 2 | 4 | 16 | 8 | 4
-6 | 25 | 2 | 100 | 50 | 50
-7 | 25 | 3 | 150 | 75 | 50
-8 | 25 | 4 | 200 | 100 | 50
-9 | 50 | 3 | 300 | 150 | 100
-10 | 5 | 4 | 40 | 20 | 10
-11 | 10 | 4 | 80 | 40 | 20
-12 | 5 | 2 | 20 | 10 | 10
-13 | 2 | 2 | 8 | 4 | 4
-14 | 10 | 3 | 60 | 30 | 20
-15 | 50 | 4 | 400 | 200 | 100
+No. | f | t | Solution | F1 | F2 | F3
+1 | 5 | 3 | 30 | 15 | 5 | 10
+2 | 10 | 2 | 40 | 20 | 10 | 20
+3 | 2 | 3 | 12 | 6 | 2 | 4
+4 | 50 | 2 | 200 | 100 | 50 | 100
+5 | 2 | 4 | 16 | 8 | 2 | 4
+6 | 25 | 2 | 100 | 50 | 25 | 50
+7 | 25 | 3 | 150 | 75 | 25 | 50
+8 | 25 | 4 | 200 | 100 | 25 | 50
+9 | 50 | 3 | 300 | 150 | 50 | 100
+10 | 5 | 4 | 40 | 20 | 5 | 10
+11 | 10 | 4 | 80 | 40 | 10 | 20
+12 | 5 | 2 | 20 | 10 | 5 | 10
+13 | 2 | 2 | 8 | 4 | 2 | 4
+14 | 10 | 3 | 60 | 30 | 10 | 20
+15 | 50 | 4 | 400 | 200 | 50 | 100
+```
+
+### Exercise gw-frequenz
+
+- Task: „Two LEDs with opposite triangles are connected to an alternating-voltage source. In {t} seconds the current changes direction exactly {n} times. What is the frequency of the source?“
+- Answer format: type a number (Hz)
+- The app's hint: „How many cycles are {n} changes of direction, and how many of them fall into one second?“
+- Steps of the solution:
+  - Cycles: ${n} : 2$. Per second: $\frac{{n}}{2 \cdot {t}} = {answer}$, that is {answer} Hz.
+- Typical mistakes and what the app says:
+  - F1: „Those are the changes of direction in one second. In every cycle the current changes direction twice.“
+  - F2: „That is the cycles of the whole time. The frequency counts the cycles in one second.“
+- Link to number n: `../?gw-frequenz=n&via=tutor#gw-frequenz`
+- Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there. `{answer}` is the solution.
+
+```
+No. | t | n | Solution | F1 | F2
+1 | 4 | 20 | 2.5 Hz | 5 | 10
+2 | 2 | 4 | 1 Hz | 2 | 2
+3 | 10 | 60 | 3 Hz | 6 | 30
+4 | 5 | 4 | 0.4 Hz | 0.8 | 2
+5 | 2 | 20 | 5 Hz | 10 | 10
+6 | 10 | 10 | 0.5 Hz | 1 | 5
+7 | 2 | 24 | 6 Hz | 12 | 12
+8 | 4 | 60 | 7.5 Hz | 15 | 30
+9 | 5 | 12 | 1.2 Hz | 2.4 | 6
+10 | 10 | 40 | 2 Hz | 4 | 20
+11 | 4 | 6 | 0.75 Hz | 1.5 | 3
+12 | 5 | 40 | 4 Hz | 8 | 20
+13 | 4 | 12 | 1.5 Hz | 3 | 6
+14 | 10 | 30 | 1.5 Hz | 3 | 15
+15 | 4 | 30 | 3.75 Hz | 7.5 | 15
+16 | 5 | 60 | 6 Hz | 12 | 30
+17 | 10 | 100 | 5 Hz | 10 | 50
+18 | 10 | 20 | 1 Hz | 2 | 10
+19 | 4 | 10 | 1.25 Hz | 2.5 | 5
+20 | 2 | 30 | 7.5 Hz | 15 | 15
+21 | 5 | 20 | 2 Hz | 4 | 10
+22 | 10 | 8 | 0.4 Hz | 0.8 | 4
+23 | 5 | 6 | 0.6 Hz | 1.2 | 3
+24 | 4 | 24 | 3 Hz | 6 | 12
+25 | 5 | 8 | 0.8 Hz | 1.6 | 4
+26 | 2 | 6 | 1.5 Hz | 3 | 3
+27 | 5 | 30 | 3 Hz | 6 | 15
+28 | 4 | 40 | 5 Hz | 10 | 20
+29 | 2 | 12 | 3 Hz | 6 | 6
+30 | 10 | 12 | 0.6 Hz | 1.2 | 6
+31 | 4 | 8 | 1 Hz | 2 | 4
+32 | 4 | 4 | 0.5 Hz | 1 | 2
+33 | 2 | 10 | 2.5 Hz | 5 | 5
+34 | 10 | 24 | 1.2 Hz | 2.4 | 12
+35 | 5 | 10 | 1 Hz | 2 | 5
+36 | 5 | 100 | 10 Hz | 20 | 50
+37 | 10 | 6 | 0.3 Hz | 0.6 | 3
+38 | 5 | 24 | 2.4 Hz | 4.8 | 12
+39 | 2 | 40 | 10 Hz | 20 | 20
 ```
 
 ### Exercise gw-ladegeraet

@@ -46,41 +46,48 @@ If the address of this page names `bedarf=`, each section it names holds, severa
 
 ## Context: the page “Voltage sources”
 
-A battery, a power supply and a solar module drive the current. The current flows from the plus pole through the parts to the minus pole.
+A battery, a power supply and a solar module drive the current. The current flows from the positive terminal through the parts to the negative terminal.
 
 ### The idea
 
-The lamp in the torch lights up. But what drives the current? A **voltage source** does. It is like the pump in a water cycle: the pump pushes the water through the pipes, the source pushes the current through the wires. The picture helps, but it has limits. Each source has two terminals, the **poles**.
+The lamp in the torch lights up. But what drives the current? A **voltage source** does. It is like the pump in an indoor fountain: the pump pushes the water round through the pipes, the source pushes the current through the wires. The comparison helps, but it has limits: electricity is not water, and wires are not hollow. Each source has two terminals, the **poles**.
 
 ### Try it
 
-Choose a source and turn it around. What do the lamp and the LED (a small light-emitting diode) do? Here the source is a box. You see its circuit symbol under “What to remember”.
+Imagine three sources lying on the table in the physics room: a battery, a power supply and a solar module. You connect each of them in turn to a small lamp and an LED (a small light-emitting diode). Then you turn the source around, so that its poles swap places. What do the lamp and the LED do?
 
-Interactive: A circuit with a source on the left, a lamp and an LED. You choose the battery (4.5 V), the power supply (3, 4.5 or 6 V) or the solar module (6 V with light, otherwise 0 V) and turn the source around. The current flows from the plus pole through the lamp and the LED to the minus pole. The lamp lights in either position. The LED lights only when the plus pole is at the top, because its triangle points down. With more voltage the lamp shines more brightly.
+**What you see:** on the left the source as a box with + and −, on the right the lamp (circle with a cross) and the LED. The LED is drawn as a triangle with a bar: it lets the current through only in the direction its tip points. Dots with arrowheads run through the wires and show how the current flows. Below the picture you read how brightly the lamp and the LED light. You see the circuit symbol of the source under “What to remember”.
+**What you do:** at the top you choose the source, “Turn the source around” swaps the poles. On the power supply you set the voltage, on the solar module you switch the light on and off. “Pause” stops the dots.
+
+Interactive: A circuit with a source on the left, a lamp and an LED. You choose the battery (4.5 V), the power supply (3, 4.5 or 6 V) or the solar module (6 V with light, otherwise 0 V) and turn the source around. The current flows from the plus pole through the lamp and the LED to the negative terminal. The lamp lights in either position. The LED lights only when the positive terminal is at the top, because its triangle points down. With more voltage the lamp shines more brightly.
 
 ### What to remember
 
 - **Voltage source**: A voltage source drives the electric current in a circuit. It has two poles. It is also called a power source.
 
-- **Plus pole and minus pole**: The two terminals of a source. In the circuit symbol of the battery the long thin plate is the plus pole (+), the short thick plate the minus pole (−).
+- **Plus pole and negative terminal**: The two terminals of a source. In the circuit symbol of the battery the longer thin line is the positive terminal (+), the shorter thick line the negative terminal (−).
 
-- **Technical current direction**: It is agreed that outside the source the current flows from the plus pole through the loads to the minus pole. In the water picture the plus pole is the outlet of the pump.
+- **Conventional current direction**: It is agreed that outside the source the current flows from the positive terminal through the loads to the negative terminal. In the water model the positive terminal is the outlet of the pump.
 
 - **LED**: An LED (light-emitting diode) lights when current flows through it, but only in the direction of its triangle in the circuit symbol. Against the triangle it lets no current through. Real LEDs need one more part that limits the current. We do not draw it.
 
-Picture: On the left the circuit symbol of a battery with a long thin plate and a short thick plate, on the right the circuit symbol of an LED, a triangle with a bar at its tip and two small arrows of light. Caption: Labels: 1 long thin plate, the plus pole. 2 short thick plate, the minus pole. 3 triangle of the LED: it lets current through in this direction.
+Picture: On the left the circuit symbol of a battery with a longer thin line and a shorter thick line, on the right the circuit symbol of an LED, a triangle with a bar at its tip and two small arrows of light. Caption: Labels: 1 longer thin line, the positive terminal. 2 shorter thick line, the negative terminal. 3 triangle of the LED: it lets current through in this direction.
+
+**Remember: Two LEDs on one branch**
+
+If several ways lead side by side from the top wire to the bottom wire, the current takes every branch that lets it through. If two LEDs sit one above the other on one branch, the current has to pass through both. If one of them points against the current, it blocks the whole branch: then both stay dark, even the one that is the right way round.
 
 Three voltage sources and what they are good for:
 - Source | What it does and what it is good for
 - Battery | Turns stored chemical energy into electrical energy until it is empty. For devices you carry. A rechargeable battery can be charged again.
 - Power supply | Turns the socket into a small, harmless voltage, often adjustable in the physics room. For experiments and as a charger.
-- Solar module | Turns light energy into electrical energy. Without light there is no voltage. For garden lamps and calculators.
+- Solar module | Turns light energy into electrical energy. Without light there is no voltage. For garden lights and calculators.
 
 Every source has a **voltage** in volts (V), for example 4.5 V. The larger it is, the more strongly the source drives and the brighter the lamp shines. What voltage is exactly, you learn on the page Voltage.
 
 **Remember: Batteries in series**
 
-In series you count like this: add the voltages of all batteries whose long thin plate is on the right. Add those with the plate on the left in the same way. Subtract the smaller sum from the larger one.
+In series you count like this: add the voltages of all batteries whose longer thin line is on the right. Add those with the line on the left in the same way. Subtract the smaller sum from the larger one. If you turn a battery around, its line changes sides: its voltage leaves one sum and joins the other. Then count again.
 
 **Remember: Safety**
 
@@ -90,11 +97,17 @@ The socket is a voltage source, too, but with 230 V it can kill. Never experimen
 
 **Example: The torch**
 
-A torch holds two AA cells of 1.5 V each in series, both with the long plate on the right: 1.5 V + 1.5 V = 3 V. If you put one cell in the wrong way round, its plate is on the left: 1.5 V − 1.5 V = 0 V, and the bulb stays dark. With 4.5 V and 3 V on the right and 1.5 V on the left: 7.5 V − 1.5 V = 6 V.
+A torch holds two AA cells of 1.5 V each in series, both with the long plate on the right: 1.5 V + 1.5 V = 3 V. If you put one cell in the wrong way round, its line is on the left: 1.5 V − 1.5 V = 0 V, and the bulb stays dark. With 4.5 V and 3 V on the right and 1.5 V on the left: 7.5 V − 1.5 V = 6 V. If you turn the 3 V battery around there, its line is on the left: on the right 4.5 V, on the left 3 V + 1.5 V = 4.5 V, so 4.5 V − 4.5 V = 0 V.
 
 ### Practice
 
+Imagine your teacher draws a circuit diagram on the board. Before anyone switches the current on, you are to predict which LEDs will light.
+**What you see:** the circuit diagram with the circuit symbol of the source on the left (the + is at the longer thin line) and three branches with four LEDs.
+**What you do:** below the picture you tap for each LED whether it lights or stays dark, then “Check”. If everything is right, the dots with arrowheads run and the LEDs light.
+
 - Exercise `quellen-aufgabe` (below)
+
+In the next exercise four batteries are in series. Above each one is its voltage, the + is at the longer thin line, below it is its number. You choose the battery you would turn around.
 
 - Exercise `quellen-aufgabe-2` (below)
 
@@ -110,188 +123,236 @@ A torch holds two AA cells of 1.5 V each in series, both with the long plate on 
 
 ### Exercise quellen-aufgabe
 
-- What to do: Two kinds of exercises on voltage sources. In “led” the child sees a source and four LEDs and says which ones light. In “kette” it sees two or three cells in a row and chooses the voltage between the free ends.
+- What to do: Exercises on voltage sources. “zweig”: the child sees a source and three ways with four LEDs, two of them one above the other on one way, and says which light. “ziel”: it sees four batteries in series and picks the battery that, turned around, gives the voltage asked for between the free ends. (Older kinds: “led” with four single LEDs, “kette” with the voltage of a row.)
 - Task: „The source drives the current. Which LEDs light?“
-- Answer format: led: one button per LED (“lights” or “stays dark”). kette: choose one voltage of four. Then “Check” below the drawing.
-- What counts as right: led: The LEDs light whose triangle points the technical current direction, from the plus pole (long thin plate) through the part to the minus pole. kette: Cells in the same position add up, a cell turned around subtracts its voltage.
+- Answer format: zweig and led: one button per LED (“lights” or “stays dark”). ziel: choose one of the four batteries. kette: choose one voltage of four. Then “Check” below the drawing.
+- What counts as right: Outside the source the current flows from the plus pole (long thin plate) through the parts to the minus pole. An LED lets it through only in the direction of its triangle; two LEDs on one way light only if both point that way. Batteries in series: sum of the plates on the right, sum of the plates on the left, take the smaller from the larger; a battery turned around changes sides.
 - Typical mistakes (the app's message fits one of them):
-  - F1: led: Letting all LEDs light. An LED passes current only in the direction of its triangle.
-  - F2: led: The current direction swapped (thought from the minus pole to the plus pole): exactly the wrong LEDs light.
-  - F3: kette: Added all voltages and ignored how the cells lie.
-  - F4: kette: Counted a cell in the wrong position (added instead of subtracted or the other way round).
+  - F1: Letting all LEDs light. An LED passes current only in the direction of its triangle.
+  - F2: The current direction swapped (thought from the minus pole to the plus pole): exactly the wrong LEDs light.
+  - F3: zweig: Judged each LED on its own. If two LEDs are on one way and one points against the current, both stay dark.
+  - F4: kette: Added all voltages and ignored how the batteries lie.
+  - F5: kette: Counted a battery in the wrong position (added instead of subtracted or the other way round).
+  - F6: ziel: Chose the battery whose voltage is the change asked for. Turned around it changes sides: it leaves one side and joins the other.
 - Link to number n: `../?quellen-aufgabe=n&via=tutor#quellen-aufgabe`
 - Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there.
 
 ```
-No. | Pluspol (hidden) | LED1 (hidden) | LED2 (hidden) | LED3 (hidden) | LED4 (hidden) | Solution | F1 | F2
-1 | at the bottom | down | up | up | up | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1
-2 | at the bottom | down | down | up | up | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2
-3 | at the bottom | down | down | down | up | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3
-4 | at the bottom | up | down | up | down | LED 1, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 4
-5 | at the bottom | down | up | down | up | LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3
-6 | at the top | down | up | up | up | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4
-7 | at the top | up | down | up | up | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4
-8 | at the bottom | up | up | up | down | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4
-9 | at the bottom | down | up | up | down | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4
-10 | at the top | down | up | up | down | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3
-11 | at the top | down | down | up | up | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4
-12 | at the top | down | up | down | down | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2
-13 | at the bottom | up | down | down | down | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4
-14 | at the bottom | down | up | down | down | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4
-15 | at the top | up | up | down | up | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4
-16 | at the bottom | up | down | down | up | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3
-17 | at the top | up | down | down | up | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4
-18 | at the bottom | up | up | down | up | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3
-19 | at the top | down | down | down | up | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4
-20 | at the top | up | up | up | down | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3
-21 | at the bottom | up | up | down | down | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4
-22 | at the bottom | up | down | up | up | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2
-23 | at the top | up | up | down | down | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2
-24 | at the top | up | down | up | down | LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3
-25 | at the bottom | down | down | up | down | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4
-26 | at the top | up | down | down | down | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1
-27 | at the top | down | down | up | down | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3
-28 | at the top | down | up | down | up | LED 1, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 4
+No. | Pluspol (hidden) | LED1 (hidden) | LED2 (hidden) | LED3 (hidden) | LED4 (hidden) | Weg (hidden) | Solution | F1 | F2 | F3
+1 | at the top | down | up | up | down | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 1, LED 4
+2 | at the bottom | down | up | up | up | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 2, LED 3, LED 4
+3 | at the top | up | down | down | up | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 2, LED 3
+4 | at the bottom | down | down | up | up | 3 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | –
+5 | at the bottom | down | up | down | up | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 4
+6 | at the bottom | up | down | up | down | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 1, LED 3
+7 | at the top | down | up | down | up | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+8 | at the bottom | up | up | up | down | 1 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+9 | at the top | down | up | up | down | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 4
+10 | at the top | down | down | up | up | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 2
+11 | at the bottom | up | down | up | down | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+12 | at the bottom | up | up | down | up | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 2, LED 4
+13 | at the top | up | down | down | up | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 3
+14 | at the top | down | down | down | up | 2 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+15 | at the bottom | down | down | up | up | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 3, LED 4
+16 | at the bottom | up | down | down | up | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 1, LED 4
+17 | at the top | up | down | up | down | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+18 | at the top | up | down | down | down | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 2, LED 3, LED 4
+19 | at the top | down | down | up | down | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 4
+20 | at the bottom | down | down | down | up | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | –
+21 | at the bottom | up | down | up | up | 3 | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2 | –
+22 | at the top | up | down | up | down | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+23 | at the top | down | up | down | up | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 1, LED 3
+24 | at the top | down | up | down | up | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+25 | at the bottom | up | down | down | up | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 4
+26 | at the top | up | up | down | down | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 3, LED 4
+27 | at the bottom | down | up | down | down | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | –
+28 | at the bottom | down | up | up | down | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 3
+29 | at the bottom | down | up | up | up | 2 | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1 | –
+30 | at the bottom | up | up | up | down | 2 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+31 | at the bottom | down | up | up | down | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | LED 2, LED 3
+32 | at the bottom | up | up | down | up | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 4
+33 | at the top | down | up | down | down | 3 | LED 1, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2 | –
+34 | at the top | down | up | down | down | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 3, LED 4
+35 | at the top | up | down | down | up | 2 | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4 | –
+36 | at the bottom | down | up | down | up | 1 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+37 | at the bottom | up | down | up | down | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 3
+38 | at the bottom | up | down | down | up | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | –
+39 | at the bottom | up | down | up | up | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 3, LED 4
+40 | at the top | up | up | down | down | 3 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | –
+41 | at the top | down | up | up | up | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+42 | at the bottom | up | up | down | down | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | LED 1, LED 2
+43 | at the top | up | down | up | down | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | LED 2, LED 4
+44 | at the bottom | up | up | down | down | 1 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | –
+45 | at the top | down | up | down | down | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 1, LED 3, LED 4
+46 | at the bottom | down | down | up | down | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | –
+47 | at the bottom | up | down | down | down | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+48 | at the bottom | up | down | down | down | 3 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+49 | at the bottom | down | up | down | up | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | LED 2, LED 4
+50 | at the top | up | down | down | down | 3 | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1 | –
+51 | at the top | up | down | up | up | 3 | LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 3, LED 4 | –
+52 | at the top | up | up | down | up | 1 | LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 4 | –
+53 | at the top | down | down | down | up | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 3
+54 | at the bottom | up | down | up | up | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | LED 1, LED 3, LED 4
+55 | at the top | down | down | up | down | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | LED 1, LED 2, LED 4
+56 | at the top | down | down | up | up | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | –
+57 | at the bottom | down | up | up | down | 2 | LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 4 | –
+58 | at the top | up | up | up | down | 2 | LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3 | –
+59 | at the bottom | up | up | down | up | 1 | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3 | –
+60 | at the top | up | up | down | down | 1 | LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1, LED 2 | –
+61 | at the top | down | down | down | up | 1 | LED 1, LED 2, LED 3 | LED 1, LED 2, LED 3, LED 4 | LED 4 | –
+62 | at the top | down | up | up | down | 2 | LED 1, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3 | –
+63 | at the bottom | up | up | up | down | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | LED 1, LED 2, LED 3
+64 | at the top | down | down | up | down | 1 | LED 1, LED 2, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 3 | –
+65 | at the top | down | up | up | up | 2 | LED 1 | LED 1, LED 2, LED 3, LED 4 | LED 2, LED 3, LED 4 | –
+66 | at the bottom | down | up | up | up | 3 | LED 2, LED 3, LED 4 | LED 1, LED 2, LED 3, LED 4 | LED 1 | –
+67 | at the bottom | up | up | down | down | 3 | LED 1, LED 2 | LED 1, LED 2, LED 3, LED 4 | LED 3, LED 4 | –
 ```
 
 ### Exercise quellen-aufgabe-2
 
-- What to do: Two kinds of exercises on voltage sources. In “led” the child sees a source and four LEDs and says which ones light. In “kette” it sees two or three cells in a row and chooses the voltage between the free ends.
-- Task: „Several batteries are connected in series. What voltage is there between the two free ends on the outside?“
-- Answer format: led: one button per LED (“lights” or “stays dark”). kette: choose one voltage of four. Then “Check” below the drawing.
-- What counts as right: led: The LEDs light whose triangle points the technical current direction, from the plus pole (long thin plate) through the part to the minus pole. kette: Cells in the same position add up, a cell turned around subtracts its voltage.
+- What to do: Exercises on voltage sources. “zweig”: the child sees a source and three ways with four LEDs, two of them one above the other on one way, and says which light. “ziel”: it sees four batteries in series and picks the battery that, turned around, gives the voltage asked for between the free ends. (Older kinds: “led” with four single LEDs, “kette” with the voltage of a row.)
+- Task: „Turn exactly one battery around, so that there are {T} V between the two free ends on the outside.“
+- Answer format: zweig and led: one button per LED (“lights” or “stays dark”). ziel: choose one of the four batteries. kette: choose one voltage of four. Then “Check” below the drawing.
+- What counts as right: Outside the source the current flows from the plus pole (long thin plate) through the parts to the minus pole. An LED lets it through only in the direction of its triangle; two LEDs on one way light only if both point that way. Batteries in series: sum of the plates on the right, sum of the plates on the left, take the smaller from the larger; a battery turned around changes sides.
 - Typical mistakes (the app's message fits one of them):
-  - F1: led: Letting all LEDs light. An LED passes current only in the direction of its triangle.
-  - F2: led: The current direction swapped (thought from the minus pole to the plus pole): exactly the wrong LEDs light.
-  - F3: kette: Added all voltages and ignored how the cells lie.
-  - F4: kette: Counted a cell in the wrong position (added instead of subtracted or the other way round).
+  - F1: Letting all LEDs light. An LED passes current only in the direction of its triangle.
+  - F2: The current direction swapped (thought from the minus pole to the plus pole): exactly the wrong LEDs light.
+  - F3: zweig: Judged each LED on its own. If two LEDs are on one way and one points against the current, both stay dark.
+  - F4: kette: Added all voltages and ignored how the batteries lie.
+  - F5: kette: Counted a battery in the wrong position (added instead of subtracted or the other way round).
+  - F6: ziel: Chose the battery whose voltage is the change asked for. Turned around it changes sides: it leaves one side and joins the other.
 - Link to number n: `../?quellen-aufgabe-2=n&via=tutor#quellen-aufgabe-2`
 - Tasks by number: the values for `{…}`, the solution and what the mistakes give. A mistake without a column has no fixed value; the app's message says whether it is there.
 
 ```
-No. | Zelle1 (hidden) | Zelle2 (hidden) | Zelle3 (hidden) | Solution | F3
-1 | 3 V, on the right | 3 V, on the left | - | 0 V | 6 V
-2 | 1.5 V, on the right | 3 V, on the left | 3 V, on the right | 1.5 V | 7.5 V
-3 | 1.5 V, on the right | 1.5 V, on the left | 3 V, on the right | 3 V | 6 V
-4 | 3 V, on the left | 4.5 V, on the right | 4.5 V, on the left | 3 V | 12 V
-5 | 4.5 V, on the right | 3 V, on the right | 3 V, on the left | 4.5 V | 10.5 V
-6 | 1.5 V, on the left | 4.5 V, on the right | - | 3 V | 6 V
-7 | 3 V, on the right | 3 V, on the left | - | 0 V | 6 V
-8 | 3 V, on the right | 4.5 V, on the left | - | 1.5 V | 7.5 V
-9 | 4.5 V, on the right | 4.5 V, on the left | - | 0 V | 9 V
-10 | 4.5 V, on the left | 4.5 V, on the right | - | 0 V | 9 V
-11 | 1.5 V, on the left | 3 V, on the right | - | 1.5 V | 4.5 V
-12 | 1.5 V, on the left | 4.5 V, on the right | - | 3 V | 6 V
-13 | 1.5 V, on the right | 3 V, on the left | - | 1.5 V | 4.5 V
-14 | 3 V, on the left | 3 V, on the right | - | 0 V | 6 V
-15 | 3 V, on the right | 4.5 V, on the left | - | 1.5 V | 7.5 V
-16 | 1.5 V, on the left | 3 V, on the right | - | 1.5 V | 4.5 V
-17 | 1.5 V, on the left | 1.5 V, on the right | 4.5 V, on the right | 4.5 V | 7.5 V
-18 | 4.5 V, on the right | 1.5 V, on the left | - | 3 V | 6 V
-19 | 1.5 V, on the right | 4.5 V, on the left | - | 3 V | 6 V
-20 | 3 V, on the left | 1.5 V, on the right | 1.5 V, on the left | 3 V | 6 V
-21 | 4.5 V, on the right | 3 V, on the left | 1.5 V, on the right | 3 V | 9 V
-22 | 3 V, on the left | 4.5 V, on the right | 1.5 V, on the right | 3 V | 9 V
-23 | 1.5 V, on the left | 1.5 V, on the right | - | 0 V | 3 V
-24 | 4.5 V, on the right | 1.5 V, on the left | - | 3 V | 6 V
-25 | 4.5 V, on the left | 4.5 V, on the right | - | 0 V | 9 V
-26 | 3 V, on the left | 4.5 V, on the right | - | 1.5 V | 7.5 V
-27 | 1.5 V, on the right | 1.5 V, on the left | - | 0 V | 3 V
-28 | 4.5 V, on the left | 4.5 V, on the right | - | 0 V | 9 V
-29 | 4.5 V, on the right | 4.5 V, on the left | - | 0 V | 9 V
-30 | 4.5 V, on the right | 1.5 V, on the right | 3 V, on the left | 3 V | 9 V
-31 | 4.5 V, on the left | 1.5 V, on the right | 3 V, on the right | 0 V | 9 V
-32 | 4.5 V, on the right | 4.5 V, on the left | - | 0 V | 9 V
-33 | 4.5 V, on the left | 1.5 V, on the right | - | 3 V | 6 V
-34 | 3 V, on the left | 1.5 V, on the right | 4.5 V, on the right | 3 V | 9 V
-35 | 3 V, on the left | 4.5 V, on the right | - | 1.5 V | 7.5 V
-36 | 4.5 V, on the right | 1.5 V, on the left | 4.5 V, on the left | 1.5 V | 10.5 V
-37 | 1.5 V, on the left | 3 V, on the right | - | 1.5 V | 4.5 V
-38 | 4.5 V, on the right | 4.5 V, on the left | 3 V, on the right | 3 V | 12 V
-39 | 1.5 V, on the right | 4.5 V, on the left | - | 3 V | 6 V
-40 | 3 V, on the right | 1.5 V, on the left | 1.5 V, on the right | 3 V | 6 V
-41 | 1.5 V, on the left | 4.5 V, on the right | - | 3 V | 6 V
-42 | 1.5 V, on the left | 1.5 V, on the right | 4.5 V, on the right | 4.5 V | 7.5 V
-43 | 1.5 V, on the right | 4.5 V, on the left | 3 V, on the left | 6 V | 9 V
-44 | 4.5 V, on the left | 3 V, on the right | - | 1.5 V | 7.5 V
-45 | 3 V, on the right | 4.5 V, on the left | - | 1.5 V | 7.5 V
-46 | 1.5 V, on the right | 3 V, on the left | - | 1.5 V | 4.5 V
-47 | 4.5 V, on the left | 1.5 V, on the right | - | 3 V | 6 V
-48 | 3 V, on the left | 1.5 V, on the right | - | 1.5 V | 4.5 V
-49 | 4.5 V, on the left | 3 V, on the left | 1.5 V, on the right | 6 V | 9 V
-50 | 3 V, on the right | 4.5 V, on the left | - | 1.5 V | 7.5 V
-51 | 1.5 V, on the right | 4.5 V, on the left | - | 3 V | 6 V
-52 | 4.5 V, on the left | 4.5 V, on the right | - | 0 V | 9 V
-53 | 3 V, on the left | 4.5 V, on the right | 1.5 V, on the left | 0 V | 9 V
-54 | 4.5 V, on the left | 4.5 V, on the right | - | 0 V | 9 V
-55 | 3 V, on the left | 1.5 V, on the right | - | 1.5 V | 4.5 V
-56 | 3 V, on the left | 4.5 V, on the right | - | 1.5 V | 7.5 V
-57 | 4.5 V, on the right | 3 V, on the left | - | 1.5 V | 7.5 V
-58 | 1.5 V, on the right | 3 V, on the left | - | 1.5 V | 4.5 V
-59 | 4.5 V, on the left | 4.5 V, on the right | - | 0 V | 9 V
-60 | 1.5 V, on the right | 3 V, on the right | 1.5 V, on the left | 3 V | 6 V
-61 | 1.5 V, on the left | 3 V, on the right | 1.5 V, on the right | 3 V | 6 V
-62 | 3 V, on the left | 4.5 V, on the right | - | 1.5 V | 7.5 V
-63 | 3 V, on the left | 3 V, on the right | 4.5 V, on the left | 4.5 V | 10.5 V
-64 | 1.5 V, on the left | 3 V, on the left | 1.5 V, on the right | 3 V | 6 V
-65 | 4.5 V, on the left | 4.5 V, on the right | - | 0 V | 9 V
-66 | 1.5 V, on the right | 3 V, on the left | 4.5 V, on the right | 3 V | 9 V
-67 | 1.5 V, on the left | 4.5 V, on the right | 1.5 V, on the right | 4.5 V | 7.5 V
+No. | Zelle1 (hidden) | Zelle2 (hidden) | Zelle3 (hidden) | Zelle4 (hidden) | T | Solution | F6
+1 | 4.5 V, on the right | 3 V, on the right | 3 V, on the right | 1.5 V, on the right | 3 | Battery 1 | –
+2 | 1.5 V, on the left | 3 V, on the left | 4.5 V, on the right | 3 V, on the right | 9 | Battery 2 | Battery 3
+3 | 4.5 V, on the right | 3 V, on the right | 3 V, on the left | 1.5 V, on the left | 9 | Battery 3 | Battery 1
+4 | 1.5 V, on the left | 3 V, on the right | 3 V, on the right | 3 V, on the left | 7.5 | Battery 4 | Battery 2
+5 | 4.5 V, on the left | 1.5 V, on the left | 3 V, on the right | 4.5 V, on the left | 4.5 | Battery 2 | Battery 3
+6 | 4.5 V, on the right | 4.5 V, on the right | 1.5 V, on the right | 3 V, on the left | 4.5 | Battery 3 | Battery 4
+7 | 4.5 V, on the left | 4.5 V, on the left | 1.5 V, on the right | 3 V, on the right | 10.5 | Battery 4 | Battery 1
+8 | 1.5 V, on the left | 3 V, on the right | 4.5 V, on the left | 4.5 V, on the left | 4.5 | Battery 1 | Battery 2
+9 | 1.5 V, on the left | 1.5 V, on the left | 4.5 V, on the left | 1.5 V, on the left | 0 | Battery 3 | –
+10 | 3 V, on the right | 3 V, on the left | 4.5 V, on the right | 1.5 V, on the right | 0 | Battery 1 | Battery 3
+11 | 3 V, on the left | 3 V, on the left | 4.5 V, on the left | 1.5 V, on the left | 9 | Battery 4 | Battery 1
+12 | 1.5 V, on the left | 1.5 V, on the right | 1.5 V, on the left | 3 V, on the left | 7.5 | Battery 2 | Battery 4
+13 | 3 V, on the right | 3 V, on the right | 3 V, on the left | 1.5 V, on the left | 7.5 | Battery 3 | Battery 1
+14 | 1.5 V, on the right | 4.5 V, on the left | 1.5 V, on the right | 1.5 V, on the left | 0 | Battery 4 | Battery 2
+15 | 1.5 V, on the right | 3 V, on the right | 1.5 V, on the left | 4.5 V, on the right | 4.5 | Battery 1 | Battery 2
+16 | 4.5 V, on the right | 1.5 V, on the right | 3 V, on the left | 4.5 V, on the right | 4.5 | Battery 2 | Battery 3
+17 | 4.5 V, on the left | 3 V, on the left | 4.5 V, on the left | 3 V, on the right | 3 | Battery 2 | Battery 1
+18 | 4.5 V, on the right | 1.5 V, on the left | 3 V, on the right | 4.5 V, on the right | 4.5 | Battery 3 | Battery 1
+19 | 1.5 V, on the left | 4.5 V, on the left | 3 V, on the right | 1.5 V, on the right | 4.5 | Battery 4 | Battery 3
+20 | 3 V, on the left | 1.5 V, on the right | 3 V, on the right | 3 V, on the right | 10.5 | Battery 1 | –
+21 | 3 V, on the right | 1.5 V, on the right | 3 V, on the left | 4.5 V, on the right | 0 | Battery 1 | Battery 4
+22 | 3 V, on the left | 3 V, on the left | 1.5 V, on the left | 3 V, on the right | 10.5 | Battery 4 | Battery 1
+23 | 1.5 V, on the right | 4.5 V, on the right | 3 V, on the right | 4.5 V, on the right | 7.5 | Battery 3 | Battery 2
+24 | 3 V, on the right | 4.5 V, on the left | 3 V, on the right | 1.5 V, on the left | 9 | Battery 2 | –
+25 | 4.5 V, on the right | 4.5 V, on the right | 1.5 V, on the right | 4.5 V, on the right | 12 | Battery 3 | Battery 1
+26 | 4.5 V, on the left | 1.5 V, on the right | 4.5 V, on the left | 4.5 V, on the right | 12 | Battery 4 | Battery 1
+27 | 1.5 V, on the left | 3 V, on the right | 4.5 V, on the right | 3 V, on the right | 12 | Battery 1 | Battery 2
+28 | 4.5 V, on the right | 4.5 V, on the left | 4.5 V, on the right | 1.5 V, on the left | 12 | Battery 2 | Battery 1
+29 | 1.5 V, on the right | 3 V, on the right | 3 V, on the left | 4.5 V, on the right | 0 | Battery 2 | Battery 4
+30 | 4.5 V, on the left | 3 V, on the right | 3 V, on the left | 3 V, on the right | 4.5 | Battery 3 | Battery 2
+31 | 3 V, on the left | 3 V, on the right | 1.5 V, on the right | 4.5 V, on the right | 12 | Battery 1 | Battery 4
+32 | 1.5 V, on the right | 3 V, on the left | 3 V, on the left | 1.5 V, on the left | 3 | Battery 4 | Battery 2
+33 | 1.5 V, on the right | 3 V, on the right | 4.5 V, on the right | 4.5 V, on the right | 7.5 | Battery 2 | Battery 3
+34 | 1.5 V, on the left | 1.5 V, on the left | 1.5 V, on the right | 1.5 V, on the left | 6 | Battery 3 | Battery 1
+35 | 4.5 V, on the left | 1.5 V, on the right | 4.5 V, on the left | 3 V, on the left | 4.5 | Battery 4 | Battery 1
+36 | 4.5 V, on the right | 3 V, on the left | 1.5 V, on the right | 1.5 V, on the left | 4.5 | Battery 4 | Battery 2
+37 | 1.5 V, on the right | 3 V, on the left | 3 V, on the left | 4.5 V, on the left | 12 | Battery 1 | Battery 2
+38 | 4.5 V, on the left | 1.5 V, on the left | 3 V, on the left | 4.5 V, on the left | 10.5 | Battery 2 | Battery 3
+39 | 3 V, on the right | 4.5 V, on the left | 3 V, on the left | 3 V, on the right | 4.5 | Battery 3 | Battery 1
+40 | 4.5 V, on the left | 3 V, on the left | 4.5 V, on the right | 4.5 V, on the right | 10.5 | Battery 1 | –
+41 | 4.5 V, on the right | 4.5 V, on the right | 1.5 V, on the right | 3 V, on the right | 7.5 | Battery 4 | Battery 1
+42 | 4.5 V, on the left | 4.5 V, on the left | 1.5 V, on the right | 1.5 V, on the left | 12 | Battery 3 | Battery 1
+43 | 3 V, on the right | 1.5 V, on the left | 3 V, on the right | 4.5 V, on the left | 3 | Battery 2 | Battery 1
+44 | 3 V, on the right | 1.5 V, on the left | 4.5 V, on the right | 4.5 V, on the right | 4.5 | Battery 1 | Battery 3
+45 | 4.5 V, on the right | 3 V, on the right | 4.5 V, on the right | 4.5 V, on the right | 10.5 | Battery 2 | Battery 1
+46 | 3 V, on the left | 1.5 V, on the right | 1.5 V, on the left | 3 V, on the left | 3 | Battery 3 | Battery 1
+47 | 4.5 V, on the left | 1.5 V, on the right | 3 V, on the left | 3 V, on the right | 9 | Battery 4 | Battery 1
+48 | 3 V, on the left | 4.5 V, on the right | 3 V, on the right | 3 V, on the left | 4.5 | Battery 3 | Battery 1
+49 | 4.5 V, on the left | 1.5 V, on the left | 4.5 V, on the right | 3 V, on the right | 10.5 | Battery 1 | –
+50 | 4.5 V, on the left | 1.5 V, on the left | 3 V, on the right | 1.5 V, on the right | 4.5 | Battery 4 | Battery 3
+51 | 1.5 V, on the right | 4.5 V, on the right | 1.5 V, on the right | 4.5 V, on the left | 6 | Battery 2 | –
+52 | 1.5 V, on the left | 1.5 V, on the left | 3 V, on the left | 4.5 V, on the left | 4.5 | Battery 3 | Battery 4
+53 | 1.5 V, on the right | 3 V, on the right | 4.5 V, on the right | 3 V, on the left | 0 | Battery 2 | Battery 3
+54 | 3 V, on the left | 4.5 V, on the left | 1.5 V, on the right | 3 V, on the right | 9 | Battery 4 | Battery 2
+55 | 1.5 V, on the right | 4.5 V, on the right | 3 V, on the left | 4.5 V, on the right | 4.5 | Battery 1 | Battery 3
+56 | 4.5 V, on the right | 4.5 V, on the right | 1.5 V, on the left | 1.5 V, on the right | 6 | Battery 4 | Battery 1
+57 | 4.5 V, on the right | 4.5 V, on the left | 1.5 V, on the right | 3 V, on the right | 13.5 | Battery 2 | Battery 1
+58 | 3 V, on the left | 4.5 V, on the right | 3 V, on the right | 1.5 V, on the right | 0 | Battery 3 | Battery 2
+59 | 4.5 V, on the right | 3 V, on the right | 1.5 V, on the left | 4.5 V, on the left | 7.5 | Battery 1 | –
+60 | 3 V, on the left | 4.5 V, on the left | 1.5 V, on the left | 3 V, on the right | 0 | Battery 1 | Battery 2
+61 | 4.5 V, on the right | 1.5 V, on the left | 3 V, on the right | 1.5 V, on the left | 1.5 | Battery 3 | –
+62 | 4.5 V, on the left | 3 V, on the left | 1.5 V, on the left | 1.5 V, on the left | 4.5 | Battery 2 | Battery 1
+63 | 3 V, on the left | 1.5 V, on the left | 4.5 V, on the right | 3 V, on the left | 0 | Battery 2 | Battery 1
+64 | 3 V, on the left | 1.5 V, on the right | 4.5 V, on the right | 3 V, on the right | 12 | Battery 1 | Battery 3
+65 | 1.5 V, on the left | 3 V, on the left | 1.5 V, on the right | 3 V, on the left | 9 | Battery 3 | Battery 2
+66 | 4.5 V, on the left | 3 V, on the right | 3 V, on the right | 3 V, on the left | 4.5 | Battery 4 | Battery 2
+67 | 4.5 V, on the right | 3 V, on the right | 1.5 V, on the right | 3 V, on the left | 0 | Battery 2 | Battery 1
 ```
 
 ### Exercise sq-pol
 
-- Task: Which plate in the circuit symbol of the battery is the plus pole?
+- Task: In the circuit diagram the battery stands upright on the left: the shorter thick line is at the top, the longer thin one at the bottom. To its right a branch leads from the top wire to the bottom wire with an LED on it, its triangle points down. Tim says: “The LED lights.” What is true?
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
-  - ✗ The short thick plate. – That is the other pole. Look in the text at “Plus pole and minus pole” to see how to tell them apart.
-  - ✓ The long thin plate. – The long thin plate is the plus pole, the short thick one the minus pole.
-  - ✗ The plate that is drawn on the left. – Where it is drawn tells you nothing. You recognise the poles by the length and thickness of the plates.
-- Solution: The long thin plate.
-- Explanation: Long and thin is the plus pole, short and thick the minus pole, however the battery lies in the drawing.
+  - ✗ Tim is right, because the current comes out of the positive terminal at the top. – At the top is the shorter thick line, the negative terminal. The current leaves the battery at the positive terminal.
+  - ✓ Tim is wrong, because the positive terminal is at the bottom and the current runs against the triangle. – The longer thin line at the bottom is the positive terminal. Outside, the current runs from bottom to top and so against the triangle.
+  - ✗ Tim is right, because the LED lets the current through both ways. – That is true of a bulb. An LED passes current only in the direction of its triangle.
+- Solution: Tim is wrong, because the positive terminal is at the bottom and the current runs against the triangle.
+- Explanation: Long and thin is the positive terminal. The current leaves the battery there and flows through the parts to the negative terminal.
 - Link: [../?via=tutor#sq-pol](../?via=tutor#sq-pol)
 
 ### Exercise sq-richtung
 
-- Task: Which direction is called the technical current direction?
+- Task: A circuit has a battery on the left and a lamp on the right. The longer thin line of the battery is at the bottom. Which way does the current flow through the lamp?
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
-  - ✗ From the minus pole through the load to the plus pole. – That is not how it is agreed. The agreement says where the current leaves the source. Look at “Technical current direction”.
-  - ✗ Always clockwise around the circuit. – The direction depends on how the source lies, not on clockwise. If you turn the source around, the current runs the other way.
-  - ✓ From the plus pole through the load to the minus pole. – That is how it is agreed. In the water picture the water leaves the outlet of the pump and flows through the pipes back to the pump.
-- Solution: From the plus pole through the load to the minus pole.
-- Explanation: Outside the source the current flows from the plus pole to the minus pole. If you turn the source around, the direction reverses.
+  - ✗ From top to bottom, because the current always flows clockwise. – The direction depends on where the poles are, not on clockwise.
+  - ✗ In no direction, because a bulb has no direction. – The lamp lights in both directions, but the current still flows through it in one particular direction.
+  - ✓ From bottom to top, because it leaves the battery at the positive terminal at the bottom. – The current comes out of the positive terminal at the bottom, runs along the bottom to the right, up through the lamp and back along the top to the negative terminal.
+- Solution: From bottom to top, because it leaves the battery at the positive terminal at the bottom.
+- Explanation: Outside the source the current flows from the positive terminal through the parts to the negative terminal. If the positive terminal is at the bottom, it flows out at the bottom.
 - Link: [../?via=tutor#sq-richtung](../?via=tutor#sq-richtung)
 
 ### Exercise sq-umdrehen
 
-- Task: In an experiment an incandescent bulb and an LED hang on the same battery. You turn the whole battery around. What happens?
+- Task: In an experiment an incandescent bulb and an LED are connected to the same battery. You turn the whole battery around. What happens?
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
-  - ✗ Both go on lighting. – The LED lets current through only in the direction of its triangle. After turning, it flows against it.
-  - ✓ The bulb goes on lighting, the LED stays dark. – An incandescent bulb lights with either current direction. The LED lets current through in one direction only.
+  - ✗ Both stay lit. – The LED lets current through only in the direction of its triangle. After turning, it flows against it.
+  - ✓ The bulb stays lit, the LED stays dark. – An incandescent bulb lights with either current direction. The LED lets current through in one direction only.
   - ✗ Both go out, because the battery lies the wrong way round. – For the bulb the direction does not matter. Only the LED notices which way the current flows.
-  - ✗ The bulb goes out, the LED goes on lighting. – It is the other way round. The bulb does not depend on the direction.
-- Solution: The bulb goes on lighting, the LED stays dark.
+  - ✗ The bulb goes out, the LED stays lit. – It is the other way round. The bulb does not depend on the direction.
+- Solution: The bulb stays lit, the LED stays dark.
 - Explanation: Only the LED depends on the current direction.
 - Link: [../?via=tutor#sq-umdrehen](../?via=tutor#sq-umdrehen)
 
 ### Exercise sq-einstellbar
 
-- Task: In the physics room you are to test a lamp one after the other with 3 V, 4.5 V and 6 V. Which source do you need?
+- Task: A garden light is to shine every night. There is no cable to the socket. What suits it best?
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
-  - ✗ A big, strong battery, because it can give any voltage. – Even a big battery has a fixed voltage. It only lasts longer, it cannot be adjusted.
-  - ✓ A power supply on which you set the voltage. – A power supply turns the socket into a small voltage that you can change.
-  - ✗ A solar module that you hold more or less toward the light. – A solar module gives voltage only as long as light falls on it. You do not set a particular voltage that way.
-- Solution: A power supply on which you set the voltage.
-- Explanation: Only a power supply can be adjusted.
+  - ✗ a solar module on its own that drives the lamp directly – Without light a solar module gives no voltage. At night the lamp would stay dark.
+  - ✗ a power supply that sets the voltage to fit – A power supply needs the socket. There is none here.
+  - ✓ a solar module that charges a rechargeable battery by day – By day the solar module charges the battery, at night the battery drives the lamp.
+  - ✗ a battery that charges itself by day – A battery is empty once its energy is used. Only a rechargeable battery can be charged, and not by itself.
+- Solution: a solar module that charges a rechargeable battery by day
+- Explanation: The solar module gives voltage only in the light; the rechargeable battery stores it for the night.
 - Link: [../?via=tutor#sq-einstellbar](../?via=tutor#sq-einstellbar)
 
 ### Exercise sq-steckdose
 
-- Task: The socket is not a voltage source, because it stores no energy.
-- Answer format: choose “true” or “false”
-- Solution: The statement is false.
-- Explanation: The socket drives the current. With 230 V it can kill.
+- Task: Ben says: “A solar module is not a voltage source, because it stores no energy.” What is true?
+- Answer format: choose one answer
+- Choices (✓ right, ✗ wrong, with the app's message):
+  - ✗ Ben is right, because only a battery is a voltage source. – A power supply and a solar module drive the current too. Look at the table of sources.
+  - ✓ Ben is wrong, because a source only has to drive the current. – The solar module drives the current as long as light falls on it. It does not need to store anything for that.
+  - ✗ Ben is wrong, because a solar module stores the light. – A solar module stores nothing. Without light there is no voltage at once.
+- Solution: Ben is wrong, because a source only has to drive the current.
+- Explanation: A voltage source drives the current. Whether it stores energy like a battery or converts it like a solar module does not matter.
 - Link: [../?via=tutor#sq-steckdose](../?via=tutor#sq-steckdose)

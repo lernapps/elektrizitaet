@@ -57,12 +57,13 @@ hang **one behind the other** like beads on a string.
 
 - **Series circuit**: In a series circuit the parts are connected one behind the other. There is only one path for the current.
 
-Picture: A circuit with a battery and two lamps that sit next to each other at the top, in the same wire. The current has only one path. Caption: The current has to pass through **both** lamps, one after the other. There is no other path. Labels: 1 battery, 2 lamp 1, 3 lamp 2.
+Picture: A circuit with a battery and two lamps that sit one after the other at the top, in the same wire. The current has only one path. Caption: The current has to pass through **both** lamps, one after the other. There is no other path. Labels: 1 battery, 2 lamp 1, 3 lamp 2.
 
 It follows that:
 - If **one** lamp is broken or unscrewed, the circuit is broken and **all** lamps go out.
 - A switch in the series switches **all** lamps on and off together.
-- The more lamps you connect in series, the dimmer they shine.
+- The **same** current flows through all lamps. No lamp uses it up: two identical lamps shine equally brightly, the first no brighter than the second.
+- The more lamps you connect in series, the dimmer they all shine.
 
 ### Example
 
@@ -83,10 +84,15 @@ the whole string goes out. Then you look for the broken bulb until the string li
 
 ### Exercise rs-ausfall
 
-- Task: In a series circuit of two lamps, the second keeps shining when the first is unscrewed.
-- Answer format: choose “true” or “false”
-- Solution: The statement is false.
-- Explanation: In a series circuit there is only one path for the current. If a lamp is missing, the circuit is open and the other goes out too.
+- Task: Two identical lamps are connected in series to a battery. Which one shines more brightly?
+- Answer format: choose one answer
+- Choices (✓ right, ✗ wrong, with the app's message):
+  - ✗ The first after the positive terminal, because it gets the current first. – The first lamp uses up no current. Just as much flows after it as before it.
+  - ✗ The second after the positive terminal, because the current builds up in front of it. – The current does not build up. It flows equally strongly everywhere in the circuit.
+  - ✓ Both shine equally brightly, because the same current flows through both. – In series there is only one path. The same current flows through both identical lamps.
+  - ✗ Neither shines, because in series they share the current. – They both shine, only more dimly than one lamp alone.
+- Solution: Both shine equally brightly, because the same current flows through both.
+- Explanation: The current is not used up in the lamp. The same current flows through all parts of the series.
 - Link: [../?via=tutor#rs-ausfall](../?via=tutor#rs-ausfall)
 
 ### Exercise rs-wege
