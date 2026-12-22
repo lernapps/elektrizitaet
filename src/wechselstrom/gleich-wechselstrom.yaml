@@ -44,7 +44,8 @@ blocks:
           de: >-
 
 
-            **Das siehst du:** oben den Stromkreis mit der Quelle links und LED 1 und LED 2, Punkte mit Pfeilspitzen für den
+            **Das siehst du:** oben den Stromkreis mit der Quelle links (die Batterie mit + oder die Wechselspannungsquelle: ein
+            Kreis mit einer Welle darin) und LED 1 und LED 2, Punkte mit Pfeilspitzen für den
             Strom, darunter ein Messgerät mit Zeiger und Skala für die Spannung, ganz unten die Kurve der Spannung über der Zeit.
 
             **Das bedienst du:** die Knöpfe für die Quelle, „Batterie umdrehen“, bei der Wechselspannungsquelle den Regler für die
@@ -52,7 +53,8 @@ blocks:
           en: >-
 
 
-            **What you see:** at the top the circuit with the source on the left and LED 1 and LED 2, dots with arrowheads for
+            **What you see:** at the top the circuit with the source on the left (the battery with + or the alternating-voltage
+            source: a circle with a wave in it) and LED 1 and LED 2, dots with arrowheads for
             the current, below it a meter with a needle and a scale for the voltage, at the bottom the curve of the voltage over
             time.
 
@@ -170,8 +172,8 @@ blocks:
           de: Wechselspannung und Wechselstrom
           en: Alternating voltage and alternating current
         explanation:
-          de: Bei Wechselspannung wechselt die Spannung immer wieder ihre Seite der Nulllinie, und der Strom wechselt mit ihr die Richtung.
-          en: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it.
+          de: Bei Wechselspannung wechselt die Spannung immer wieder ihre Seite der Nulllinie, und der Strom wechselt mit ihr die Richtung. Die Kurve kann eine Welle sein oder ein Rechteck, das zwischen oben und unten springt. Eine Spannung, die immer unter der Nulllinie bleibt, etwa bei einer umgedrehten Batterie, ist dagegen Gleichspannung mit der anderen Richtung.
+          en: With alternating voltage the voltage changes again and again to the other side of the zero line, and the current changes direction with it. The curve can be a wave or a rectangle that jumps between top and bottom. A voltage that always stays below the zero line, as with a battery turned around, is direct voltage in the other direction.
       - type: definition
         term:
           de: Frequenz
@@ -187,12 +189,14 @@ blocks:
           - type: text
             text:
               de: >-
-                Eine Schwingung ist ein ganzer Berg und ein ganzes Tal der Kurve. Zähle, wie viele ganze Schwingungen in die
+                Eine Schwingung ist ein ganzer Berg und ein ganzes Tal der Kurve, bei einem Rechteck ein Stück oben und ein Stück
+                unten. Zähle, wie viele ganze Schwingungen in die
                 gezeichnete Zeit passen, und teile durch die Zeit in Sekunden. Beispiel: 6 Schwingungen in 4 s sind 6 : 4 = 1,5
                 Schwingungen in jeder Sekunde, also 1,5 Hz. Dabei wechselt der Strom 2 · 6 = 12-mal die Richtung, in jeder
                 Sekunde 3-mal.
               en: >-
-                One cycle is a whole crest and a whole trough of the curve. Count how many whole cycles fit into the time drawn,
+                One cycle is a whole crest and a whole trough of the curve; for a rectangle, one piece at the top and one at the
+                bottom. Count how many whole cycles fit into the time drawn,
                 and divide by the time in seconds. Example: 6 cycles in 4 s are 6 : 4 = 1.5 cycles every second, that is
                 1.5 Hz. The current changes direction 2 · 6 = 12 times, 3 times every second.
       - type: table
@@ -815,6 +819,10 @@ blocks:
             message:
               de: Das sind die Schwingungen. Bei jeder Schwingung wechselt der Strom zweimal die Richtung, hin und zurück.
               en: That is the number of cycles. In every cycle the current changes direction twice, there and back.
+          - value: f
+            message:
+              de: Das ist die Frequenz selbst. Gefragt sind die Richtungswechsel in der ganzen Zeit, zwei je Schwingung.
+              en: That is the frequency itself. The question asks for the changes of direction in the whole time, two per cycle.
           - value: 2 * f
             message:
               de: Die Frage nennt eine andere Zeit als eine Sekunde.

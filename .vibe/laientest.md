@@ -145,3 +145,39 @@ ohne die Seite, dann mit ihr. Zwei Läufe brachen am Nutzungslimit ab und wurden
 `main`: alle Übungen der Seiten `spannungsquellen`, `gleich-wechselstrom`, `einfacher-stromkreis`, `sicherheit` und
 `schalter-schaltzeichen` beantwortet und geprüft, localStorage und sessionStorage übernommen, dann die neue Fassung geladen. Gespeichert
 war nur `lernapps:elektrizitaet:read` (gelesene Seiten), keine Antworten; die neuen Seiten laden ohne Fehler, alle Komponenten zeichnen.
+
+## Kapitel `groessen`, `schaltungen-messen`, `wechselstrom` (je ein Laientest, Klasse 8, 360 px)
+
+Funde, behoben:
+
+- `OhmLabor`: Bei 50 Ω und 100 Ω war der Strom am Zeiger nicht ablesbar, die Achse des Diagramms hatte krumme Werte. Das Diagramm hat
+  jetzt runde Achsenwerte und ein Gitter je Strich; die Punkte liegen auf den Linien.
+- `DrahtLabor`: Der Anfangsstrom lag unter dem ersten Strich. Ein gestrichelter Strich auf der Skala zeigt jetzt den Anfang; die Aufgabe
+  nennt ihn.
+- `StromMessen`: Die Kurzschluss-Rückmeldung („es fließt kein Strom durch das Gerät“) widersprach dem Zeiger am Anschlag.
+- Listen im Merke von `spannung` und `schaltungen-messen/reihenschaltung` standen als Fließtext mit Strichen.
+- `SchaltungVorhersage`: Rückmeldungen für „Spannung am anderen Widerstand“ und „Strom im anderen Zweig“ (vorher irreführend „nur einen
+  Widerstand benutzt“); Einleitungssatz auf `schaltungen-messen/parallelschaltung`.
+- `gleich-wechselstrom`: Wellenzeichen der Quelle benannt; Rechteck als Wechselspannung und Gleichspannung unter der Nulllinie im Merke;
+  Schwingung beim Rechteck; `gw-richtungswechsel` erkennt „nur die Frequenz“; Lösungstext ohne „1 Schwingungen“.
+
+## Bewusst gelassen, mit Grund (Runde 2)
+
+| Aufgabe | Grund |
+|---|---|
+| `sq-einstellbar`, `sq-steckdose` | Der Prüfer löste sie per Ausschluss (Gartenlampe, Ben und das Solarmodul). Beide sind Anwendungen der Tabelle „Drei Spannungsquellen“; der Orchestrator hat den Rest bestätigt. |
+| `sq-umdrehen` | Wiederholt bewusst, was „Ausprobieren“ zeigt (Glühlampe und LED beim Umdrehen); die Anwendung prüfen `zweig` und `sq-pol`. |
+| `ln-huelle` (Lea: nur Metalle), `ln-wasser` (Tim und der Bleistift) | Ein LLM-Prüfer löste sie durch Ausschluss und Logik. Ein Kind braucht dafür Graphit und die Prüfstrecke von der Seite; kalt kreuzte derselbe Prüfer bei `ln-leiter` falsch an. |
+| Bauaufgaben `SchaltungBauen` | Das Brett zeigt die Plätze, die eine Aufgabe braucht (Regel im Leitfaden), darum sind `eine` und `reihe` leicht. Sie üben das Bauen und Testen; die Deutung prüfen die Quizfragen. |
+| `ps-ausfall`, `ps-zuordnen`, `rs-wege`, `rs-schalterplatz` | Baustein „erkennen und unterscheiden“; `rs-wege` und `rs-schalterplatz` beantwortete der Prüfer kalt falsch. `ps-zuordnen` löste er per Ausschluss nach der Reihen-Seite. |
+| `sa-einbau`, `sa-umrechnen`, `sp-zuordnen`, `sp-anschluss`, `wd-laenge`, `wd-kleiner`, `wd-ordnen`, `og-doppelt` | Grundwissen des Bausteins (Einheit, Anschluss, Abhängigkeit des Widerstands); Prüfer lösten sie mit „milli“, Alltag oder dem Bild vom Schlauch. Anwendung prüfen die Komponenten und die `generated`-Aufgaben (`sa-rechnen`, `og-strom`, `og-widerstand`). Nach dem Auftrag nur harter, wo der Laientest es meldet; hier zur Zeitersparnis gelassen und dem Orchestrator gemeldet. |
+| `rr-*`, `pr-*` (`generated`) | Ein Prüfer, der R = U / I und Reihen- und Parallelschaltung mit Lampen kennt, löst sie: Das ist die Anwendung, die der Baustein verlangt. Naive Löser für diese älteren Blöcke wurden nicht ergänzt, weil ihre Generatoren unverändert sind. |
+| `StromMessen` (Widerstand vor der Widerstands-Seite), `SpannungMessen` (Spannungsteilung) | Beide sind Messübungen zum Probieren: Man findet das Ziel durch Messen. Die Rechnung dazu lehrt erst `ohmsches-gesetz` bzw. `schaltungen-messen`. |
+| `WechselAufgabe` `leds` mit Batterie | Mit dem Wissen der Seite `spannungsquellen` lösbar; das ist die Voraussetzung der Karte. Die Fälle mit Wechselspannung brauchen die Seite. |
+| `OhmLabor` nur 5 Aufgaben, `DrahtLabor` 18 | Der Generator gibt nicht mehr her (5 Widerstände; Kombinationen der Regler). Unverändert. |
+| Fachprüfung Klasse 7-8 | Brach am Nutzungslimit ab; danach nach Auftrag keine weiteren Sub-Agenten. Die Rechnungen der neuen Aufgaben prüfen Tests (Lösung und naive Löser über 67 Seeds). |
+
+## Stand Runde 2
+
+`lernapps check`: keine Fehler, nur Hinweise (zu wenige Übungsarten auf einzelnen Seiten, Textmenge). Tests: 187 grün. Jede geänderte
+Komponente bei 360 px mit mehreren Seeds angesehen.

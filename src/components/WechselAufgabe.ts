@@ -319,7 +319,7 @@ const WORDS: Record<
     none: "keine",
     frequenzTask:
       "Die Kurve ist {shape}. Die Zeitachse reicht von 0 bis {T} s; in dieser Zeit macht die Spannung {n} ganze Schwingungen (je ein Berg und ein Tal). Zur Wahl: {options}.",
-    frequenzSolution: "{n} Schwingungen in {T} s: {n} : {T} = {f} Schwingungen in jeder Sekunde, also {f} Hz.",
+    frequenzSolution: "{n} Schwingungen in {T} s: {n} : {T} = {f}. Die Frequenz ist {f} Hz.",
     shape: { sinus: "eine Welle", rechteck: "ein Rechteck, das hin und her springt" },
   },
   en: {
@@ -349,7 +349,7 @@ const WORDS: Record<
     none: "none",
     frequenzTask:
       "The curve is {shape}. The time axis runs from 0 to {T} s; in that time the voltage makes {n} whole cycles (a crest and a trough each). To choose from: {options}.",
-    frequenzSolution: "{n} cycles in {T} s: {n} : {T} = {f} cycles every second, that is {f} Hz.",
+    frequenzSolution: "{n} cycles in {T} s: {n} : {T} = {f}. The frequency is {f} Hz.",
     shape: { sinus: "a wave", rechteck: "a rectangle that jumps up and down" },
   },
 };
