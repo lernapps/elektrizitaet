@@ -76,6 +76,10 @@ Das Amperemeter zeigt 0,25 A. Das sind 0,25 · 1000 = 250 mA. Ein Lämpchen mit 
 
 ### Übung
 
+Stell dir vor, du willst wissen, wie viel Wasser durch ein Rohr fließt. Du baust eine Wasseruhr in das Rohr ein: Alles Wasser muss durch sie hindurch, und ihr Zeiger zeigt, wie viel in jeder Sekunde fließt. Genauso baust du ein Amperemeter in den Stromkreis ein.
+**Das siehst du:** einen Schaltplan mit Batterie (+ und Spannung), einem Widerstand und drei gestrichelten Stellen für das Amperemeter. Eingebaut ist es ein Kreis mit A. Darunter erscheint sein Zeiger mit Skala in Ampere: Du liest den Wert am Zeiger ab, eine Zahl gibt es nicht. Fließt Strom, laufen Punkte mit Pfeilspitzen durch die Leitungen.
+**Das bedienst du:** Tippe auf eine Stelle, um das Amperemeter einzubauen, wähle den Widerstand und schalte den Strom ein.
+
 - Aufgabe `strom-messen` (unten)
 
 - Aufgabe `sa-einbau` (unten)

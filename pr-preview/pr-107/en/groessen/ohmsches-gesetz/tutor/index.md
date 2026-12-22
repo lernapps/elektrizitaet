@@ -80,6 +80,10 @@ A resistor of 20 Ω is connected to 6 V. We want the current: $I = \frac{U}{R} =
 
 ### Practice
 
+Imagine a resistor lies on your table whose printed value has rubbed off. You want to find out how large it is. For that you measure the current at several voltages and plot the pairs in a diagram.
+**What you see:** the circuit with the unknown resistor “?”, the voltmeter (circle with V) and the ammeter (circle with A), below them their two needles with scales, and an empty diagram with U to the right and I upwards.
+**What you do:** the slider for the voltage, “Record a measuring point” for each point in the diagram, and the field for the resistance.
+
 - Exercise `ohm-labor` (below)
 
 - Exercise `og-strom` (below)

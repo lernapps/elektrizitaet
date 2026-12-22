@@ -80,6 +80,10 @@ Ein Widerstand von 20 Ω liegt an 6 V. Gesucht ist die Stromstärke: $I = \frac{
 
 ### Übung
 
+Stell dir vor, auf deinem Tisch liegt ein Widerstand, dessen Aufdruck abgerieben ist. Du willst herausfinden, wie groß er ist. Dafür misst du bei mehreren Spannungen den Strom und trägst die Paare in ein Diagramm ein.
+**Das siehst du:** den Stromkreis mit dem unbekannten Widerstand „?“, das Voltmeter (Kreis mit V) und das Amperemeter (Kreis mit A), darunter ihre zwei Zeiger mit Skala, und ein leeres Diagramm mit U nach rechts und I nach oben.
+**Das bedienst du:** den Regler für die Spannung, „Messpunkt setzen“ für jeden Punkt im Diagramm, und das Feld für den Widerstand.
+
 - Aufgabe `ohm-labor` (unten)
 
 - Aufgabe `og-strom` (unten)
