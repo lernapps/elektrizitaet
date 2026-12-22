@@ -91,3 +91,57 @@ zwei gegeneinander (sonst wäre die Summe aller richtig): Die Aufgabe mit drei B
 
 `lernapps check`: keine Fehler, keine Hinweise zu den neuen Seiten (14 Hinweise wie vorher, alle zu älteren Seiten). Tests: 168 grün
 (Komponenten, naiver Löser je Aufgabenart und für `gw-richtungswechsel`, Echtzeit). Drei Runden Laientest sind durch. Offen sind nur die Einträge der Tabelle oben.
+
+# Runde 2 (Epic lernapps/apps#376): ganze App
+
+Prüfer: frische Sub-Agenten ohne Kontext, mit der Brief-Vorlage des Skills `lernapps-learner-check` (Adresse, Klassenstufe, Vorwissen
+der Karte), je Kapitel nach der ersten überarbeiteten Seite; Fachprüfung durch einen zweiten Sub-Agenten (Kapitel `stromkreis`,
+`schaltungen`, `alltag`). Seit dem Nachtrag des Orchestrators höchstens ein Laientest je Kapitel. Die Prüfer lösten die Übungen zuerst
+ohne die Seite, dann mit ihr. Zwei Läufe brachen am Nutzungslimit ab und wurden frisch wiederholt.
+
+## Was geändert wurde (für alle Kapitel)
+
+- Eine Komponente je Bauart: Messgeräte sind überall `Skalenzeiger` (Zeiger und Skala, keine Zahl); Text unter dem Bild nur „Lies am
+  Zeiger ab“, für Screenreader ein versteckter Satz mit Wert, Skalenende und Strichabstand. Strom überall als Punkte mit
+  Pfeilspitze in Seitenfarben, Batterie überall mit + und Spannung (auch in den Zeichnungen), Schalter überall mit zwei Punkten
+  und Hebel. Zahlenfelder lesen „+6“, „−2“, Komma und Einheit.
+- Vor dem ersten Einsatz jeder der zehn Komponenten eine Geschichte, dann „Das siehst du“ und „Das bedienst du“ als eigene Absätze.
+
+## Kapitel `stromkreis` (drei Prüfer-Runden auf der Musterseite, zwei auf den älteren Seiten)
+
+- Fachfehler behoben: „Der Verbraucher wandelt den Strom in Licht um“ → Energie; der Strom wird nicht verbraucht.
+- `einfacher-stromkreis`, `leiter-nichtleiter`: alle sechs Übungen waren ohne Seite lösbar. Neu: Kasten „Zwei Anschlüsse an der Lampe“
+  mit Zeichnung `gluehlampe.svg`, Prüfstrecke, Graphit, Leitungswasser leitet schwach. Übungen: vier Aufbauten (wessen Lampe
+  leuchtet), was fehlt Lea, Strom hin und zurück, Ben an der Prüfstrecke, Lea „nur Metalle“, Tim mit dem Bleistift.
+- `spannungsquellen`: neue Arten `zweig` (zwei LEDs auf einem Weg) und `ziel` (welche Batterie umdrehen), je mit Lehrkasten; `sq-pol`
+  als Fehler finden, `sq-richtung` als Vorhersage, `sq-einstellbar` (Gartenlampe), `sq-steckdose` (Ben und das Solarmodul).
+  Kalt lösten die Prüfer `zweig` nicht und `ziel` nur mit Glück (das Modell „Summe minus umgedrehte“ trifft jetzt höchstens selten).
+
+## Kapitel `schaltungen`
+
+- `schalter-schaltzeichen`: alle drei Quizfragen waren ohne Seite lösbar. Neu: Zeichnung `schaltplaene.svg` mit vier Plänen; die
+  Übungen lesen die Pläne (Lampe in Plan 1 bis 3, zwei Schalter hintereinander, Tims falsche Zeichen). Schaltzeichen des Schalters
+  wie im Baubrett (zwei Punkte, Hebel), damit ein geschlossener Schalter nicht wie ein Kabel aussieht.
+- `reihenschaltung`: `rs-ausfall` fragt jetzt, welche von zwei gleichen Lampen heller leuchtet (Merke: derselbe Strom durch alle).
+- `parallelschaltung`: `ps-haus` ist der Fall Familie Kaya (Föhn, Sicherung); Merke sagt, dass ein leerer Zweig ein Kurzschluss ist und
+  dass in der gemeinsamen Leitung der Strom aller Zweige fließt. „gleich hell“ → „fast gleich hell“ (Fachprüfung: echte Batterie).
+- `SchaltungBauen` nennt ohne Zweige einen eigenen Kurzschluss-Text.
+
+## Kapitel `alltag`
+
+- Alle sechs Übungen waren ohne Seite lösbar. `wirkungen`: Tabelle mit zwei Spalten (bei 360 px abgeschnitten), Spule und
+  Elektromagnet, Glühlampe gegen LED, dünnes Kabel, Klingel mit Unterbrecher; Übungen: Glühlampe/LED/umwickelter Nagel, Föhnkabel,
+  gleich helle Lampen. `sicherheit` (Fachfehler): Batterie gibt keinen Stromschlag, aber nie kurzschließen; Sicherung schützt Kabel,
+  FI-Schutzschalter Menschen; Auto bei Gewitter (nicht die Reifen); Übungen: Sicherung überbrücken, Auto, Föhn in der Wanne.
+
+## Kapitel `wechselstrom`
+
+- Neue Art `frequenz` (Frequenz an der Kurve ablesen, Kasten „Die Frequenz an einer Kurve ablesen“), neues `gw-frequenz`, die
+  LED-Aufgabe hat fünf gleich häufige Antworten (Dreiecke gleich oder entgegengesetzt).
+
+## Alter Stand im Browser
+
+Übungs-IDs blieben, auch wo die Art wechselte (`led` → `zweig`, `kette` → `ziel`, true-false → Auswahl). Geprüft mit der Fassung von
+`main`: alle Übungen der Seiten `spannungsquellen`, `gleich-wechselstrom`, `einfacher-stromkreis`, `sicherheit` und
+`schalter-schaltzeichen` beantwortet und geprüft, localStorage und sessionStorage übernommen, dann die neue Fassung geladen. Gespeichert
+war nur `lernapps:elektrizitaet:read` (gelesene Seiten), keine Antworten; die neuen Seiten laden ohne Fehler, alle Komponenten zeichnen.
